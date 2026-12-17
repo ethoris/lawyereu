@@ -1,0 +1,41 @@
+-- Tematy i ich słowa kluczowe ISAP (wszystkie zweryfikowane ze słownikiem GET /eli/keywords, 2026-12-17).
+-- Słowa kluczowe dają pierwsze, tanie przypisanie tematu; niepewne akty kategoryzuje Claude Haiku.
+
+insert into public.topics (slug, name, description, isap_keywords, sort_order) values
+('praca', 'Praca', 'Zatrudnienie, wynagrodzenia, urlopy, czas pracy',
+  array['praca','kodeks pracy','czas pracy','umowa o pracę','pracodawca','pracownicy','praca zdalna','urlopy pracownicze',
+        'wynagrodzenia','wynagrodzenia minimalne','bezrobocie','agencje zatrudnienia','Inspekcja Pracy','bhp','dni wolne od pracy'], 10),
+('podatki', 'Podatki', 'PIT, CIT, VAT, akcyza, ordynacja podatkowa',
+  array['podatki','ordynacja podatkowa','podatek dochodowy od osób fizycznych','podatek dochodowy od osób prawnych',
+        'podatek od towarów i usług','podatek akcyzowy','akcyza','podatek od nieruchomości','podatek od spadków i darowizn',
+        'podatek od czynności cywilnoprawnych','deklaracja podatkowa','ryczałt podatkowy','opłaty lokalne','podatki i opłaty terenowe'], 20),
+('kierowcy', 'Kierowcy i drogi', 'Ruch drogowy, pojazdy, prawo jazdy, paliwa',
+  array['kierowcy','ruch drogowy','prawo o ruchu drogowym','drogi publiczne','pojazdy mechaniczne','pojazdy elektryczne',
+        'transport drogowy','kontrola ruchu drogowego','paliwa','opłata paliwowa'], 30),
+('rodzina', 'Rodzina', 'Dzieci, alimenty, świadczenia rodzinne, opieka',
+  array['kodeks rodzinny i opiekuńczy','rodzinne i opiekuńcze prawo','dzieci','alimenty','fundusz alimentacyjny',
+        'pomoc dla rodzin','zasiłek rodzinny','przedszkola','żłobki'], 40),
+('mieszkanie', 'Mieszkanie i budownictwo', 'Najem, lokale, budownictwo, nieruchomości',
+  array['najem','lokal','lokalowe prawo','budownictwo mieszkaniowe','spółdzielczość mieszkaniowa','dodatki mieszkaniowe',
+        'czynsze','nieruchomości','budowlane prawo','kredyt mieszkaniowy'], 50),
+('karne', 'Prawo karne', 'Przestępstwa, wykroczenia, postępowanie karne',
+  array['kodeks karny','karne prawo','kodeks postępowania karnego','karne postępowanie','kodeks wykroczeń','wykroczenia',
+        'kodeks karny skarbowy','karne prawo wykonawcze','prokuratura','mandaty karne'], 60),
+('cywilne', 'Prawo cywilne i konsumenci', 'Umowy, spadki, własność, prawa konsumenta',
+  array['kodeks cywilny','cywilne prawo','kodeks postępowania cywilnego','cywilne postępowanie','spadki','umowy','własność',
+        'Urząd Ochrony Konkurencji i Konsumentów','odpowiedzialność cywilna','koszty sądowe w sprawach cywilnych'], 70),
+('zdrowie', 'Zdrowie', 'Leczenie, NFZ, leki, zawody medyczne',
+  array['ochrona zdrowia','opieka zdrowotna','ubezpieczenia zdrowotne','działalność lecznicza','lekarze',
+        'leki i artykuły sanitarne','Rzecznik Praw Pacjenta','dokumentacja medyczna','ochrona zdrowia psychicznego'], 80),
+('firma', 'Firma i działalność gospodarcza', 'Przedsiębiorcy, spółki, handel, rachunkowość',
+  array['działalność gospodarcza','spółki','kodeks spółek handlowych','spółki kapitałowe','spółki osobowe','rachunkowość',
+        'handel','zamówienia publiczne','upadłościowe prawo','restrukturyzacja'], 90),
+('emerytury', 'Emerytury i ZUS', 'Emerytury, renty, ubezpieczenia społeczne',
+  array['emerytury i renty','ubezpieczenia społeczne','fundusze emerytalne','pracownicze programy emerytalne','renta rodzinna',
+        'renta socjalna','świadczenia przedemerytalne','Fundusz Ubezpieczeń Społecznych'], 100),
+('edukacja', 'Edukacja', 'Szkoły, nauczyciele, studia',
+  array['oświata i wychowanie','szkolnictwo','szkolnictwo wyższe','nauczyciele','Karta Nauczyciela','obowiązek szkolny',
+        'przedszkola','szkolnictwo zawodowe'], 110)
+on conflict (slug) do update set
+  name = excluded.name, description = excluded.description,
+  isap_keywords = excluded.isap_keywords, sort_order = excluded.sort_order;
