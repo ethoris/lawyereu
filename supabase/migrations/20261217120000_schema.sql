@@ -180,6 +180,8 @@ create table public.source_texts (
   raw_text        text not null,
   clean_text      text not null,
   page_offsets    jsonb,                         -- [{page, start, end}] w clean_text
+  footnotes       jsonb not null default '[]',   -- przypisy wycięte z clean_text: [{label, page, pages, text}]
+  warnings        jsonb not null default '[]',   -- ostrzeżenia czyszczenia (do przeglądu)
   extracted_at    timestamptz not null default now(),
   unique (source_file_id, extractor, cleaner_version)
 );
