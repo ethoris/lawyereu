@@ -47,7 +47,10 @@ Zasada: zanim napiszesz klienta dla jakiegoś API, wyślij zwiadowcę po prawdzi
 
 ## Status
 
-- [ ] Etap 0 – rozpoznanie API (zwiadowca)
+- [x] Etap 0 – rozpoznanie API (zwiadowca) – 2026-12-17. Próbki w `data/samples/`, ustalenia w `data/sources.md`.
+  Najważniejsze: akty DU od 2025 r. nie mają HTML ani `/struct` w API ELI – treść tylko w PDF
+  (dotyczy streszczeń „Weszło” i aktualnych tekstów jednolitych kodeksów). Parametry dat (`since`, `modifiedSince`)
+  wymagają formatu `yyyy-MM-ddTHH:mm:ss`.
 - [ ] Etap 1 – backend: pobieranie dzienne
 - [ ] Etap 2 – aplikacja: W drodze / Weszło
 - [ ] Etap 3 – Kodeksy + objaśnienia
