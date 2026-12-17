@@ -18,6 +18,7 @@ describe('processToRow', () => {
       passed: true,
       current_step: 'published',
       closed_outcome: null,
+      closed_kind: null,
       eli: 'DU/2026/1686',
       urgency_status: 'NORMAL',
       process_start_date: '2024-01-22',
@@ -47,6 +48,7 @@ describe('processToRow', () => {
       passed: false,
       current_step: 'first_reading',
       closed_outcome: 'Odrzucono',
+      closed_kind: 'rejected',
       closure_date: '2026-12-03',
     });
   });
@@ -60,6 +62,7 @@ describe('processToRow', () => {
     const a = processToRow(withoutEli, { fetchedAt });
     expect('current_step' in a).toBe(false);
     expect('closed_outcome' in a).toBe(false);
+    expect('closed_kind' in a).toBe(false);
     expect(a.raw).toBe(withoutEli);
     expect(a.source_url).toBe('https://api.sejm.gov.pl/sejm/term10/processes/223');
 
