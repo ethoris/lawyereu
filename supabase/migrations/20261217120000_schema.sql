@@ -100,6 +100,7 @@ create table public.processes (
   current_step       public.legislative_step not null default 'submitted',
   -- zakończony bez publikacji (odrzucony, wycofany, weto nieodrzucone…) – opis z ostatniego etapu
   closed_outcome     text,
+  closed_kind        text check (closed_kind in ('rejected', 'withdrawn', 'veto_upheld', 'other')),
   eli                text,                       -- akt w Dz.U. po publikacji (bez FK – może nie być pobrany)
   urgency_status     text,
   process_start_date date,
