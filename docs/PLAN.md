@@ -96,8 +96,12 @@ Numer kadencji Sejmu trzymaj w konfiguracji (obecnie 10).
 - `act_references` – from_eli, to_eli, ref_type, date
 - `processes` – term, number, title, document_type, passed, current_stage, eli, summary_ai, topics[], modified_at
 - `process_stages` – process_id, stage_name, stage_type, date
-- `code_units` – code_eli, path (np. `art=22/par=1`), text, version_date
-- `explanations` – code_unit_id, kind (`official` | `case_law` | `ai`), content, source_url, generated_at, model
+- `source_files` – eli, text_type (O/T/U/H), file_name, storage_path, sha256, source_url, fetched_at (PDF w Supabase Storage)
+- `source_texts` – source_file_id, extractor, cleaner_version, raw_text, clean_text, page_offsets
+- `code_versions` – code_eli, tj_eli, source_text_id, parser_version, valid_from, is_current
+- `code_units` – code_version_id, parent_id, unit_type, label, path (np. `art=22^1/par=1`), text, is_repealed, content_hash
+  (warstwy PDF → tekst → struktura, każda odtwarzalna z poprzedniej – zob. `docs/decyzje/001-teksty-aktow-z-pdf.md`)
+- `explanations` – code_eli, path, content_hash (zamiast code_unit_id – interpretacja przeżywa nową wersję kodeksu, jeśli artykuł się nie zmienił), kind (`official` | `case_law` | `ai`), content, source_url, generated_at, model
 - `topics`, `user_topics`, `user_watched_acts`, `push_tokens`
 
 ---
