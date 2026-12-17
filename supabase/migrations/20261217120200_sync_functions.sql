@@ -16,14 +16,16 @@ begin
   insert into public.processes as t (
     term, number, title, title_final, document_type, document_type_enum, passed,
     current_step, closed_outcome, closed_kind, eli, urgency_status,
-    process_start_date, closure_date, change_date, source_url, raw, fetched_at
+    process_start_date, closure_date, change_date, source_url, raw, fetched_at, summary_status
   ) values (
     (p->>'term')::int, p->>'number', p->>'title', p->>'title_final', p->>'document_type',
     p->>'document_type_enum', (p->>'passed')::boolean,
     coalesce((p->>'current_step')::public.legislative_step, 'submitted'),
     p->>'closed_outcome', p->>'closed_kind', p->>'eli', p->>'urgency_status',
     (p->>'process_start_date')::date, (p->>'closure_date')::date, (p->>'change_date')::timestamptz,
-    p->>'source_url', p->'raw', coalesce((p->>'fetched_at')::timestamptz, now())
+    p->>'source_url', p->'raw', coalesce((p->>'fetched_at')::timestamptz, now()),
+    -- streszczamy tylko projekty ustaw; uchwały, wnioski, informacje rządowe – pomijamy
+    case when p->>'document_type_enum' = 'BILL' then 'pending' else 'skipped' end
   )
   on conflict (term, number) do update set
     title = excluded.title,
@@ -70,7 +72,8 @@ begin
   insert into public.acts as t (
     eli, publisher, year, position, title, type, status, announcement_date, promulgation_date,
     entry_into_force, staged_entry_dates, entry_into_force_notes, valid_from, display_address,
-    in_force, repeal_date, keywords, has_html, has_pdf, source_url, isap_url, change_date, raw, fetched_at
+    in_force, repeal_date, keywords, has_html, has_pdf, source_url, isap_url, change_date, raw, fetched_at,
+    text_status
   ) values (
     a->>'eli', a->>'publisher', (a->>'year')::int, (a->>'position')::int, a->>'title', a->>'type',
     a->>'status', (a->>'announcement_date')::date, (a->>'promulgation_date')::date,
@@ -80,7 +83,9 @@ begin
     coalesce(array(select jsonb_array_elements_text(a->'keywords')), '{}'),
     coalesce((a->>'has_html')::boolean, false), coalesce((a->>'has_pdf')::boolean, false),
     a->>'source_url', a->>'isap_url', (a->>'change_date')::timestamptz, a->'raw',
-    coalesce((a->>'fetched_at')::timestamptz, now())
+    coalesce((a->>'fetched_at')::timestamptz, now()),
+    -- treść i streszczenie tylko dla świeżych aktów; stare akty pojawiają się w zmianach np. po uchyleniu
+    case when (a->>'announcement_date')::date >= current_date - 60 then 'pending' else 'skipped' end
   )
   on conflict (eli) do update set
     title = excluded.title,
@@ -113,8 +118,70 @@ begin
 end;
 $$;
 
+-- ---------------------------------------------------------------------------
+-- Kolejki: pobranie jednej pozycji do przetworzenia (bezpieczne przy równoległych wywołaniach)
+-- ---------------------------------------------------------------------------
+
+-- Następny akt do przetworzenia treści: pending, nieudany (poniżej limitu prób) lub zawieszony
+-- w 'processing' dłużej niż stale_after (funkcja padła w trakcie). Najnowsze akty najpierw.
+create or replace function public.claim_next_act_text(
+  max_attempts int default 3,
+  stale_after interval default interval '15 minutes'
+)
+returns setof public.acts
+language sql
+security invoker
+set search_path = ''
+as $$
+  update public.acts a
+     set text_status = 'processing',
+         text_attempts = a.text_attempts + 1,
+         text_claimed_at = now()
+   where a.eli = (
+     select c.eli
+       from public.acts c
+      where (c.text_status = 'pending')
+         or (c.text_status = 'failed' and c.text_attempts < max_attempts)
+         or (c.text_status = 'processing' and c.text_claimed_at < now() - stale_after and c.text_attempts < max_attempts)
+      order by c.announcement_date desc nulls last, c.eli
+      limit 1
+      for update skip locked
+   )
+  returning a.*;
+$$;
+
+create or replace function public.claim_next_process_summary(
+  max_attempts int default 3,
+  stale_after interval default interval '15 minutes'
+)
+returns setof public.processes
+language sql
+security invoker
+set search_path = ''
+as $$
+  update public.processes p
+     set summary_status = 'processing',
+         summary_attempts = p.summary_attempts + 1,
+         summary_claimed_at = now()
+   where (p.term, p.number) = (
+     select c.term, c.number
+       from public.processes c
+      where (c.summary_status = 'pending')
+         or (c.summary_status = 'failed' and c.summary_attempts < max_attempts)
+         or (c.summary_status = 'processing' and c.summary_claimed_at < now() - stale_after and c.summary_attempts < max_attempts)
+      order by c.process_start_date desc nulls last, c.number
+      limit 1
+      for update skip locked
+   )
+  returning p.*;
+$$;
+
 -- Tylko backend (service_role) może wywoływać funkcje zapisu.
 revoke execute on function public.sync_process(jsonb, jsonb) from public, anon, authenticated;
 revoke execute on function public.sync_act(jsonb, jsonb) from public, anon, authenticated;
 grant execute on function public.sync_process(jsonb, jsonb) to service_role;
 grant execute on function public.sync_act(jsonb, jsonb) to service_role;
+revoke execute on function public.claim_next_act_text(int, interval) from public, anon, authenticated;
+revoke execute on function public.claim_next_process_summary(int, interval) from public, anon, authenticated;
+grant execute on function public.claim_next_act_text(int, interval) to service_role;
+grant execute on function public.claim_next_process_summary(int, interval) to service_role;

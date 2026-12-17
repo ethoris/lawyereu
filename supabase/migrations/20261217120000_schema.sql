@@ -49,6 +49,13 @@ create table public.acts (
   summary_model     text,
   summary_prompt_version text,
   summary_generated_at timestamptz,
+  -- kolejka przetwarzania treści (PDF → tekst → streszczenie), po jednym akcie na wywołanie funkcji
+  -- (limit 2 s CPU w Edge Functions). 'deferred' = za duży na Edge Function, do skryptu offline.
+  text_status       text not null default 'pending'
+                    check (text_status in ('pending', 'processing', 'done', 'failed', 'deferred', 'skipped')),
+  text_attempts     int  not null default 0,
+  text_error        text,
+  text_claimed_at   timestamptz,
   source_url        text not null,               -- https://api.sejm.gov.pl/eli/acts/DU/2026/1245
   isap_url          text,
   change_date       timestamptz,                 -- changeDate z API (do synchronizacji)
@@ -61,6 +68,7 @@ create index acts_announcement_date_idx on public.acts (announcement_date desc);
 create index acts_entry_into_force_idx  on public.acts (entry_into_force);
 create index acts_topics_idx            on public.acts using gin (topics);
 create index acts_title_trgm_idx        on public.acts using gin (title extensions.gin_trgm_ops);
+create index acts_text_queue_idx        on public.acts (announcement_date desc) where text_status in ('pending', 'failed', 'processing');
 
 create table public.act_references (
   id        bigint generated always as identity primary key,
@@ -113,6 +121,11 @@ create table public.processes (
   summary_model      text,
   summary_prompt_version text,
   summary_generated_at timestamptz,
+  summary_status     text not null default 'pending'
+                     check (summary_status in ('pending', 'processing', 'done', 'failed', 'skipped')),
+  summary_attempts   int  not null default 0,
+  summary_error      text,
+  summary_claimed_at timestamptz,
   source_url         text not null,
   raw                jsonb not null,
   fetched_at         timestamptz not null default now(),
