@@ -1,0 +1,54 @@
+# Radar Przepisów — instrukcje dla Claude Code
+
+Aplikacja mobilna (Android + iOS), która śledzi polskie prawo:
+1. **W drodze** – projekty ustaw w Sejmie i ich etapy.
+2. **Weszło** – nowe akty w Dzienniku Ustaw, z datą wejścia w życie.
+3. **Kodeksy** – teksty obowiązujących kodeksów (pracy, karny, cywilny itd.) z objaśnieniami.
+
+Pełna specyfikacja: `docs/PLAN.md`. Przeczytaj ją przed rozpoczęciem pracy.
+
+## Podział pracy (agenci)
+
+- **Główna sesja = Opus** (uruchamiaj `claude --model opus`). Projektuje, pisze kod, testuje, podejmuje decyzje.
+- **`zwiadowca-danych` (Haiku)** – `.claude/agents/zwiadowca-danych.md`. Deleguj do niego WSZYSTKO, co polega na:
+  - przeszukiwaniu dokumentacji i stron (API Sejmu/ELI, SAOS, gov.pl),
+  - pobieraniu plików (JSON z API, teksty aktów, przykładowe odpowiedzi) do `data/samples/`,
+  - sprawdzaniu, czy endpoint działa i jak wygląda jego odpowiedź.
+  Zwiadowca nie pisze kodu aplikacji. Zwraca krótki raport + ścieżki zapisanych plików.
+- **`budowniczy` (Opus)** – `.claude/agents/budowniczy.md`. Do równoległego budowania niezależnych modułów (np. backend i ekran aplikacji naraz).
+
+**Limit: maksymalnie 5 agentów (subagentów) naraz.** Nie uruchamiaj szóstego, dopóki któryś z działających nie skończy. Zwykle wystarczą 1–2 zwiadowców i 1–3 budowniczych.
+
+Zasada: zanim napiszesz klienta dla jakiegoś API, wyślij zwiadowcę po prawdziwe przykładowe odpowiedzi. Kod piszemy pod rzeczywiste dane, nie pod domysły.
+
+## Stos technologiczny (domyślny – zmień tylko z ważnego powodu)
+
+- Aplikacja: **Expo (React Native) + TypeScript**, Expo Router, powiadomienia: `expo-notifications`.
+- Backend: **Supabase** (Postgres, Edge Functions, `pg_cron` do zadania dziennego, Auth anonimowy).
+- AI w działającej aplikacji: Claude API – `claude-haiku-5-5` do kategoryzacji i streszczeń, `claude-sonnet-5-5` do objaśnień przepisów. Model trzymaj w konfiguracji, nie na sztywno w kodzie.
+- Klucze API tylko w zmiennych środowiskowych / sekretach Supabase. Nigdy w repo ani w aplikacji mobilnej.
+
+## Twarde zasady prawne i treściowe
+
+1. **Każde objaśnienie wygenerowane przez AI** musi mieć widoczną etykietę:
+   „Wolna interpretacja (AI) — nie jest poradą prawną. Sprawdź tekst przepisu lub skonsultuj się z prawnikiem.”
+   Interpretacja zawsze podaje artykuł/paragraf i link do tekstu źródłowego w ISAP.
+2. **Nie kopiujemy komentarzy prawniczych** z LEX, Legalis, blogów kancelarii ani artykułów – są chronione prawem autorskim. Wolno: link + tytuł + własne jednozdaniowe streszczenie.
+3. Wolno pobierać i pokazywać w całości: **teksty aktów prawnych i orzeczenia sądów** (nie są przedmiotem prawa autorskiego – art. 4 ustawy o prawie autorskim) oraz oficjalne materiały urzędowe.
+4. Streszczenia projektów ustaw: neutralne, bez ocen politycznych, bez przymiotników wartościujących.
+5. Każda informacja ma źródło (URL/ELI) i datę pobrania.
+
+## Konwencje
+
+- Kod i nazwy w kodzie po angielsku, teksty w UI po polsku.
+- Testy dla parserów odpowiedzi API (na plikach z `data/samples/`).
+- Małe commity, opis po polsku lub angielsku – byle konsekwentnie.
+- Po każdym etapie z `docs/PLAN.md` zaktualizuj sekcję „Status” w tym pliku.
+
+## Status
+
+- [ ] Etap 0 – rozpoznanie API (zwiadowca)
+- [ ] Etap 1 – backend: pobieranie dzienne
+- [ ] Etap 2 – aplikacja: W drodze / Weszło
+- [ ] Etap 3 – Kodeksy + objaśnienia
+- [ ] Etap 4 – powiadomienia i tematy
