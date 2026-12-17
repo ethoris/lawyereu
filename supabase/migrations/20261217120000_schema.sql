@@ -32,7 +32,12 @@ create table public.acts (
   announcement_date date,
   promulgation_date date,
   entry_into_force  date,                        -- brak dla obwieszczeń
-  in_force          text,                        -- 'IN_FORCE' | 'NOT_IN_FORCE' | null
+  -- etapowe wejście w życie z pola comments: [{date, provisions}] (np. „art. 1 pkt 3 … z dniem 1 stycznia 2027 r.”)
+  staged_entry_dates jsonb not null default '[]',
+  entry_into_force_notes text,                   -- pełny tekst comments
+  valid_from        date,
+  display_address   text,                        -- np. 'Dz.U. 2024 poz. 1562'
+  in_force          text,                        -- 'IN_FORCE' | 'NOT_IN_FORCE' | 'UNKNOWN' | null
   repeal_date       date,
   keywords          text[] not null default '{}',
   has_html          boolean not null default false,
@@ -40,7 +45,9 @@ create table public.acts (
   topics            text[] not null default '{}',
   topics_source     text check (topics_source in ('keywords', 'ai', 'manual')),
   summary_ai        text,
+  summary_details   jsonb,                       -- {key_changes[], affected[], input_truncated, usage}
   summary_model     text,
+  summary_prompt_version text,
   summary_generated_at timestamptz,
   source_url        text not null,               -- https://api.sejm.gov.pl/eli/acts/DU/2026/1245
   isap_url          text,
@@ -101,7 +108,9 @@ create table public.processes (
   topics             text[] not null default '{}',
   topics_source      text check (topics_source in ('keywords', 'ai', 'manual')),
   summary_ai         text,
+  summary_details    jsonb,
   summary_model      text,
+  summary_prompt_version text,
   summary_generated_at timestamptz,
   source_url         text not null,
   raw                jsonb not null,

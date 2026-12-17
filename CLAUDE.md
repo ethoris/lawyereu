@@ -42,6 +42,9 @@ Zasada: zanim napiszesz klienta dla jakiegoś API, wyślij zwiadowcę po prawdzi
 
 - Kod i nazwy w kodzie po angielsku, teksty w UI po polsku.
 - Testy dla parserów odpowiedzi API (na plikach z `data/samples/`).
+- Kod wspólny backendu: `supabase/functions/_shared/` – działa w Deno (Edge Functions) i w Node (Vitest: `npm test`, `npm run typecheck`).
+  Importy względne z rozszerzeniem `.ts`. Paczki npm importujemy gołą nazwą (`'@anthropic-ai/sdk'`, `'zod'`, `'unpdf'`) –
+  wersja musi być taka sama w `package.json` i w `deno.json` każdej funkcji, która ich używa. Moduły parserów (eli, sejm, text) nie importują paczek wcale.
 - Małe commity, opis po polsku lub angielsku – byle konsekwentnie.
 - Po każdym etapie z `docs/PLAN.md` zaktualizuj sekcję „Status” w tym pliku.
 
