@@ -1,6 +1,6 @@
 # Decyzja 001: teksty aktów z PDF – przechowywanie i odtwarzanie
 
-Status: **propozycja do rozważenia** (2026-12-17)
+Status: **przyjęta** (2026-12-17; kierunek zaakceptowany, uzupełnienie o limicie CPU niżej)
 
 ## Problem
 
@@ -91,6 +91,18 @@ Postgres nie ma wbudowanego słownika polskiego do pełnotekstowego wyszukiwania
 ## Otwarte kwestie
 
 1. Czy plik `U` (tekst ujednolicony ISAP) jest wiarygodniejszy niż T – potwierdzić na przykładzie (różnice z T).
-2. Przypisy na dole stron – sprawdzić format i czy je zachowujemy (np. informacja o wejściu zmian w życie).
+2. ~~Przypisy na dole stron~~ – rozstrzygnięte: wycinamy je z `clean_text` i zapisujemy w `source_texts.footnotes`
+   (odwołania w tekście jako `¹⁴⁾`).
 3. Limit Storage w wybranym planie Supabase – sprawdzić przed decyzją, czy zapisujemy PDF-y wszystkich nowych aktów.
 4. Czy aplikacja mobilna ma mieć kodeksy offline (pobranie `code_units` na telefon).
+
+## Uzupełnienie: limit CPU Edge Functions (2026-12-17)
+
+Edge Function ma **2 s czasu CPU na wywołanie**. Pomiar: wyciągnięcie tekstu z PDF Kodeksu pracy (97 stron, 1,2 MB)
+to ok. 1,6 s CPU, czyszczenie ok. 0,2 s; mała ustawa – ok. 0,3 s razem z rozgrzewką. Dlatego:
+
+- **Nowe akty** przetwarza funkcja `process-queue` (pg_cron co 2 min), **jeden akt na wywołanie**: PDF → Storage +
+  `source_files` → `source_texts` → streszczenie AI. Stan w `acts.text_status`.
+- PDF większy niż 600 KB dostaje status `deferred` (plik jest już zapisany w Storage) – dokańcza go skrypt offline.
+- **Kodeksy** (teksty jednolite, setki stron) parsujemy **poza Edge Functions**: skryptem Node (lokalnie lub w GitHub
+  Actions) z tym samym kodem z `_shared/text`, a wynik (warstwy 2–3) zapisujemy do bazy kluczem secret.

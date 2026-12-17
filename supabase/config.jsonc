@@ -468,6 +468,9 @@
   "functions": {
     "daily-sync": {
       "verify_jwt": false
+    },
+    "process-queue": {
+      "verify_jwt": false
     }
   },
 

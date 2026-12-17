@@ -23,7 +23,8 @@ select cron.schedule(
       'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'secret_key')
     ),
     body := jsonb_build_object('trigger', 'cron', 'scheduled_at', now()),
-    timeout_milliseconds := 5000
+    -- pg_net działa w tle, długi limit nie blokuje crona; krótki mógłby zerwać połączenie w trakcie synchronizacji
+    timeout_milliseconds := 150000
   ) as request_id;
   $$
 );
