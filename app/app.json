@@ -35,7 +35,18 @@
           "resizeMode": "contain",
           "backgroundColor": "#ffffff"
         }
+      ],
+      [
+        "expo-notifications",
+        {
+          "defaultChannel": "default",
+          "color": "#1D4ED8"
+        }
       ]
-    ]
+    ],
+    "extra": {
+      "privacyPolicyUrl": "https://example.com/radar-przepisow/polityka-prywatnosci",
+      "contactEmail": "kontakt@example.com"
+    }
   }
 }

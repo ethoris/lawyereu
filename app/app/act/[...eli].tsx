@@ -21,6 +21,7 @@ import { EmptyView, ErrorView, LoadingView } from '@/src/ui/States';
 import { ProcessStatusBadge } from '@/src/ui/StepBar';
 import { AppText } from '@/src/ui/Text';
 import { radius, spacing, useTheme } from '@/src/ui/theme';
+import { WatchButton } from '@/src/ui/WatchButton';
 
 /** Kolejność i limit typów powiązań pokazywanych w szczegółach. */
 const REFERENCE_ORDER = ['Akty zmienione', 'Akty uchylone', 'Akty uznane za uchylone', 'Podstawa prawna', 'Akty wykonawcze'];
@@ -82,6 +83,7 @@ export default function ActScreen() {
         </AppText>
         <AppText variant="title">{act.title}</AppText>
         {act.status ? <StatusChip text={act.status} /> : null}
+        <WatchButton kind="act" eli={act.eli} />
       </View>
 
       <EntrySection act={act} today={today} />

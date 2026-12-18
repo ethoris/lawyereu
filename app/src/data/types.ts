@@ -116,3 +116,39 @@ export const STAGE_COLUMNS =
   'term,number,ordinal,parent_ordinal,stage_name,stage_type,stage_date,sitting_num,decision,step';
 
 export const REFERENCE_COLUMNS = 'from_eli,to_eli,ref_type,art,ref_date';
+
+// ---------------------------------------------------------------------------
+// Dane użytkownika (supabase/migrations/20261218110000_notifications.sql; RLS „own rows”)
+// ---------------------------------------------------------------------------
+
+/** Obserwowany akt (user_watched_acts) z danymi aktu; act = null, gdy aktu nie ma (jeszcze) w bazie. */
+export interface WatchedAct {
+  eli: string;
+  created_at: string;
+  act: Act | null;
+}
+
+/** Obserwowany projekt (user_watched_processes) z danymi projektu. */
+export interface WatchedProcess {
+  term: number;
+  number: string;
+  created_at: string;
+  process: Process | null;
+}
+
+export interface WatchedItems {
+  acts: WatchedAct[];
+  processes: WatchedProcess[];
+}
+
+/** Wiersz notification_log (historia powiadomień; zapis wyłącznie backend). */
+export interface NotificationLogEntry {
+  id: number;
+  event_key: string;
+  reason: string;
+  topic_slug: string | null;
+  status: string;
+  created_at: string;
+}
+
+export const NOTIFICATION_LOG_COLUMNS = 'id,event_key,reason,topic_slug,status,created_at';

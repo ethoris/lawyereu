@@ -3,6 +3,9 @@ import { StatusBar } from 'expo-status-bar';
 import 'react-native-reanimated';
 
 import { DataProvider } from '@/src/data/DataProvider';
+import { UserPrefsProvider } from '@/src/data/UserPrefs';
+import { PushProvider } from '@/src/push/PushProvider';
+import { useNotificationObserver } from '@/src/push/useNotificationObserver';
 import { useTheme } from '@/src/ui/theme';
 
 export {
@@ -17,6 +20,8 @@ export const unstable_settings = {
 
 export default function RootLayout() {
   const { colors, scheme } = useTheme();
+  // Kliknięcie powiadomienia → ekran z data.url (także przy zimnym starcie).
+  useNotificationObserver();
   const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
   const navTheme = {
     ...base,
@@ -32,15 +37,21 @@ export default function RootLayout() {
 
   return (
     <DataProvider>
-      <ThemeProvider value={navTheme}>
-        <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
-        <Stack screenOptions={{ headerBackTitle: 'Wstecz' }}>
-          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-          <Stack.Screen name="act/[...eli]" options={{ title: 'Akt prawny' }} />
-          <Stack.Screen name="process/[term]/[number]" options={{ title: 'Projekt ustawy' }} />
-          <Stack.Screen name="+not-found" options={{ title: 'Nie znaleziono' }} />
-        </Stack>
-      </ThemeProvider>
+      <UserPrefsProvider>
+        <PushProvider>
+          <ThemeProvider value={navTheme}>
+            <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
+            <Stack screenOptions={{ headerBackTitle: 'Wstecz' }}>
+              <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+              <Stack.Screen name="act/[...eli]" options={{ title: 'Akt prawny' }} />
+              <Stack.Screen name="process/[term]/[number]" options={{ title: 'Projekt ustawy' }} />
+              <Stack.Screen name="powiadomienia" options={{ title: 'Historia powiadomień' }} />
+              <Stack.Screen name="o-aplikacji" options={{ title: 'O aplikacji' }} />
+              <Stack.Screen name="+not-found" options={{ title: 'Nie znaleziono' }} />
+            </Stack>
+          </ThemeProvider>
+        </PushProvider>
+      </UserPrefsProvider>
     </DataProvider>
   );
 }

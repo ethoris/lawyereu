@@ -1,7 +1,16 @@
 // Interfejs warstwy danych. Dwie implementacje: Supabase (produkcja) i mock (dane z data/samples/).
 // Ekrany korzystają wyłącznie z tego interfejsu (przez useRepository()).
 
-import type { Act, ActReference, IsoDate, Process, ProcessStage, Topic } from './types';
+import type {
+  Act,
+  ActReference,
+  IsoDate,
+  NotificationLogEntry,
+  Process,
+  ProcessStage,
+  Topic,
+  WatchedItems,
+} from './types';
 
 export interface Page {
   limit: number;
@@ -11,12 +20,16 @@ export interface Page {
 export interface ActListQuery extends Partial<Page> {
   /** Slug tematu (acts.topics zawiera slug). */
   topic?: string | null;
+  /** Którykolwiek z tematów (acts.topics && topics) – „Twoje tematy” w Moim radarze. */
+  anyTopics?: readonly string[];
   /** Tylko akty ogłoszone w Dz.U. od tej daty (promulgation_date >= since). */
   publishedSince?: IsoDate;
 }
 
 export interface BillListQuery extends Partial<Page> {
   topic?: string | null;
+  /** Którykolwiek z tematów (processes.topics && topics). */
+  anyTopics?: readonly string[];
   /** Tylko projekty zmienione od tej chwili (change_date >= since, ISO timestamp). */
   changedSince?: string;
 }
@@ -60,4 +73,32 @@ export interface Repository {
   listBills(query?: BillListQuery): Promise<Process[]>;
   getProcess(term: number, number: string): Promise<Process | null>;
   listProcessStages(term: number, number: string): Promise<ProcessStage[]>;
+
+  /** Akty o podanych ELI (kolejność dowolna; brakujących nie ma w wyniku). */
+  getActsByElis(elis: readonly string[]): Promise<Act[]>;
+  /** Projekty o podanych kluczach (kolejność dowolna). */
+  getProcessesByKeys(keys: readonly ProcessKey[]): Promise<Process[]>;
+
+  // --- Dane użytkownika (sesja anonimowa; w trybie mock – w pamięci) ---
+
+  /** Slugi tematów wybranych przez użytkownika (user_topics). */
+  listMyTopics(): Promise<string[]>;
+  setTopicFollowed(slug: string, followed: boolean): Promise<void>;
+  /** Obserwowane akty i projekty, od ostatnio dodanych. */
+  listWatched(): Promise<WatchedItems>;
+  setActWatched(eli: string, watched: boolean): Promise<void>;
+  setProcessWatched(term: number, number: string, watched: boolean): Promise<void>;
+  /** RPC register_push_token – po zalogowaniu i przy każdym starcie, gdy powiadomienia są włączone. */
+  registerPushToken(token: string, platform: 'android' | 'ios'): Promise<void>;
+  /** Wyrejestrowanie: token tego urządzenia albo (null) wszystkie tokeny użytkownika. */
+  unregisterPushToken(token: string | null): Promise<void>;
+  /** Historia powiadomień (notification_log), od najnowszych. */
+  listNotificationLog(page?: Partial<Page>): Promise<NotificationLogEntry[]>;
+  /** RPC delete_my_data – usuwa konto anonimowe i wszystkie dane użytkownika (kaskady w bazie). */
+  deleteMyData(): Promise<void>;
+}
+
+export interface ProcessKey {
+  term: number;
+  number: string;
 }

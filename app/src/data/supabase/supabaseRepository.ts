@@ -9,19 +9,24 @@ import {
   WESZLO_PUBLISHER,
   type ActListQuery,
   type BillListQuery,
+  type Page,
+  type ProcessKey,
   type Repository,
   type UpcomingQuery,
 } from '../repository';
 import {
   ACT_COLUMNS,
+  NOTIFICATION_LOG_COLUMNS,
   PROCESS_COLUMNS,
   REFERENCE_COLUMNS,
   STAGE_COLUMNS,
   type Act,
   type ActReference,
+  type NotificationLogEntry,
   type Process,
   type ProcessStage,
   type Topic,
+  type WatchedItems,
 } from '../types';
 
 /** Górny limit kandydatów do „wchodzą w życie w ciągu 30 dni” (na zapytanie). */
@@ -56,6 +61,18 @@ const range = (q: { limit?: number; offset?: number } | undefined): [number, num
 /** PostgREST: lista wartości dla operatora in – w cudzysłowach (typy aktów mają spacje i polskie znaki). */
 const inList = (values: readonly string[]): string => `(${values.map((v) => `"${v.replace(/"/g, '\\"')}"`).join(',')})`;
 
+/** Wartość w filtrze PostgREST `or=(…)` – w cudzysłowach (numery druków mogą mieć np. „-z”). */
+const quoted = (v: string): string => `"${v.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`;
+
+/** Ile kluczy w jednym zapytaniu `in` / `or` (długość adresu URL). */
+const BATCH = 80;
+
+const chunks = <T>(items: readonly T[], size: number): T[][] => {
+  const out: T[][] = [];
+  for (let i = 0; i < items.length; i += size) out.push(items.slice(i, i + size));
+  return out;
+};
+
 export class SupabaseRepository implements Repository {
   readonly kind = 'supabase' as const;
 
@@ -80,6 +97,7 @@ export class SupabaseRepository implements Repository {
 
   async listActs(q?: ActListQuery): Promise<Act[]> {
     let query = this.actsQuery(q?.topic);
+    if (q?.anyTopics?.length) query = query.overlaps('topics', [...q.anyTopics]);
     if (q?.publishedSince) query = query.gte('promulgation_date', q.publishedSince);
     const [from, to] = range(q);
     const result = await query
@@ -137,6 +155,7 @@ export class SupabaseRepository implements Repository {
   async listBills(q?: BillListQuery): Promise<Process[]> {
     let query = this.db.from('processes').select(PROCESS_COLUMNS).eq('document_type_enum', BILL_DOCUMENT_TYPE);
     if (q?.topic) query = query.contains('topics', [q.topic]);
+    if (q?.anyTopics?.length) query = query.overlaps('topics', [...q.anyTopics]);
     if (q?.changedSince) query = query.gte('change_date', q.changedSince);
     const [from, to] = range(q);
     const result = await query
@@ -164,5 +183,125 @@ export class SupabaseRepository implements Repository {
       .eq('number', number)
       .order('ordinal', { ascending: true });
     return unwrap(result) as unknown as ProcessStage[];
+  }
+
+  async getActsByElis(elis: readonly string[]): Promise<Act[]> {
+    const unique = [...new Set(elis)];
+    const results = await Promise.all(
+      chunks(unique, BATCH).map(async (batch) => unwrap(await this.db.from('acts').select(ACT_COLUMNS).in('eli', batch))),
+    );
+    return results.flat() as unknown as Act[];
+  }
+
+  async getProcessesByKeys(keys: readonly ProcessKey[]): Promise<Process[]> {
+    const unique = [...new Map(keys.map((k) => [`${k.term}/${k.number}`, k])).values()];
+    const results = await Promise.all(
+      chunks(unique, BATCH).map(async (batch) =>
+        unwrap(
+          await this.db
+            .from('processes')
+            .select(PROCESS_COLUMNS)
+            .or(batch.map((k) => `and(term.eq.${Math.trunc(k.term)},number.eq.${quoted(k.number)})`).join(',')),
+        ),
+      ),
+    );
+    return results.flat() as unknown as Process[];
+  }
+
+  // --- Dane użytkownika. Tabele nie mają domyślnego user_id = auth.uid(), więc podajemy go jawnie
+  //     (RLS „own rows” i tak odrzuci cudzy identyfikator). ---
+
+  private async userId(): Promise<string> {
+    const { data, error } = await this.db.auth.getSession();
+    if (error) throw new DataError(error.message);
+    const id = data.session?.user.id;
+    if (!id) throw new DataError('Brak sesji – ustawienia są niedostępne bez połączenia z serwerem.', 'no-session');
+    return id;
+  }
+
+  async listMyTopics(): Promise<string[]> {
+    const rows = unwrap(await this.db.from('user_topics').select('topic_slug').order('created_at', { ascending: true }));
+    return rows.map((r: { topic_slug: string }) => r.topic_slug);
+  }
+
+  async setTopicFollowed(slug: string, followed: boolean): Promise<void> {
+    const user_id = await this.userId();
+    const result = followed
+      ? await this.db
+          .from('user_topics')
+          .upsert({ user_id, topic_slug: slug }, { onConflict: 'user_id,topic_slug', ignoreDuplicates: true })
+      : await this.db.from('user_topics').delete().eq('user_id', user_id).eq('topic_slug', slug);
+    if (result.error) throw new DataError(result.error.message, result.error.code);
+  }
+
+  async listWatched(): Promise<WatchedItems> {
+    const [acts, processes] = await Promise.all([
+      this.db.from('user_watched_acts').select('eli,created_at').order('created_at', { ascending: false }),
+      // user_watched_processes ma klucz obcy do processes – jedno zapytanie z osadzeniem.
+      this.db
+        .from('user_watched_processes')
+        .select(`term,number,created_at,process:processes(${PROCESS_COLUMNS})`)
+        .order('created_at', { ascending: false }),
+    ]);
+    const actRows = unwrap(acts) as { eli: string; created_at: string }[];
+    const processRows = unwrap(processes) as unknown as {
+      term: number;
+      number: string;
+      created_at: string;
+      process: Process | null;
+    }[];
+    // user_watched_acts nie ma klucza obcego (można obserwować akt, którego jeszcze nie pobraliśmy).
+    const found = new Map((await this.getActsByElis(actRows.map((r) => r.eli))).map((a) => [a.eli, a]));
+    return {
+      acts: actRows.map((r) => ({ ...r, act: found.get(r.eli) ?? null })),
+      processes: processRows.map((r) => ({ ...r, process: r.process ?? null })),
+    };
+  }
+
+  async setActWatched(eli: string, watched: boolean): Promise<void> {
+    const user_id = await this.userId();
+    const result = watched
+      ? await this.db.from('user_watched_acts').upsert({ user_id, eli }, { onConflict: 'user_id,eli', ignoreDuplicates: true })
+      : await this.db.from('user_watched_acts').delete().eq('user_id', user_id).eq('eli', eli);
+    if (result.error) throw new DataError(result.error.message, result.error.code);
+  }
+
+  async setProcessWatched(term: number, number: string, watched: boolean): Promise<void> {
+    const user_id = await this.userId();
+    const result = watched
+      ? await this.db
+          .from('user_watched_processes')
+          .upsert({ user_id, term, number }, { onConflict: 'user_id,term,number', ignoreDuplicates: true })
+      : await this.db.from('user_watched_processes').delete().eq('user_id', user_id).eq('term', term).eq('number', number);
+    if (result.error) throw new DataError(result.error.message, result.error.code);
+  }
+
+  async registerPushToken(token: string, platform: 'android' | 'ios'): Promise<void> {
+    const { error } = await this.db.rpc('register_push_token', { p_token: token, p_platform: platform });
+    if (error) throw new DataError(error.message, error.code);
+  }
+
+  async unregisterPushToken(token: string | null): Promise<void> {
+    const user_id = await this.userId();
+    let query = this.db.from('push_tokens').delete().eq('user_id', user_id);
+    if (token) query = query.eq('token', token);
+    const { error } = await query;
+    if (error) throw new DataError(error.message, error.code);
+  }
+
+  async listNotificationLog(q?: Partial<Page>): Promise<NotificationLogEntry[]> {
+    const [from, to] = range(q);
+    const result = await this.db
+      .from('notification_log')
+      .select(NOTIFICATION_LOG_COLUMNS)
+      .order('created_at', { ascending: false })
+      .order('id', { ascending: false })
+      .range(from, to);
+    return unwrap(result) as unknown as NotificationLogEntry[];
+  }
+
+  async deleteMyData(): Promise<void> {
+    const { error } = await this.db.rpc('delete_my_data');
+    if (error) throw new DataError(error.message, error.code);
   }
 }

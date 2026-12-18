@@ -1,5 +1,5 @@
 import { Link, type Href } from 'expo-router';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { radius, spacing, useTheme } from './theme';
@@ -23,6 +23,7 @@ export function Card({
   style?: StyleProp<ViewStyle>;
 }) {
   const { colors } = useTheme();
+  const [pressed, setPressed] = useState(false);
   const box = [styles.card, { backgroundColor: colors.surface, borderColor: colors.border }, style];
   if (!href) {
     return (
@@ -34,12 +35,16 @@ export function Card({
   }
   return (
     <View style={box}>
+      {/* Link asChild (Slot) scala styl jako obiekt: styl-funkcja (pressed) ginął, a tablica w dev rzuca błąd –
+          stąd spłaszczony obiekt i stan wciśnięcia z onPressIn/onPressOut. */}
       <Link href={href} asChild>
         <Pressable
           accessibilityRole="link"
           accessibilityLabel={accessibilityLabel}
           accessibilityHint="Otwiera szczegóły"
-          style={({ pressed }) => [styles.padded, pressed && { backgroundColor: colors.surfaceAlt }]}
+          onPressIn={() => setPressed(true)}
+          onPressOut={() => setPressed(false)}
+          style={StyleSheet.flatten([styles.padded, pressed && { backgroundColor: colors.surfaceAlt }])}
         >
           {children}
         </Pressable>

@@ -130,7 +130,7 @@ create unique index explanations_case_law_unique_idx
 -- ---------------------------------------------------------------------------
 
 create table public.explain_usage (
-  user_id     uuid not null references auth.users (id) on delete cascade,  -- „Usuń moje dane” czyści też zużycie
+  user_id     uuid not null,  -- bez FK: delete_my_data() przenosi dzisiejsze zużycie do koszyka (nil UUID), resztę kasuje
   day         date not null,
   generations int  not null default 0,
   primary key (user_id, day)

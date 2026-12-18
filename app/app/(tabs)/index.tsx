@@ -4,9 +4,11 @@ import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, V
 
 import { useRepository } from '@/src/data/DataProvider';
 import { useAsync, type AsyncState } from '@/src/data/hooks';
-import type { Act } from '@/src/data/types';
+import type { Act, Process } from '@/src/data/types';
+import { useUserPrefs } from '@/src/data/UserPrefs';
 import { addDays, formatDatePl, warsawToday } from '@/src/lib/dates';
-import { actPath, eliDisplay } from '@/src/lib/eli';
+import { actPath, eliDisplay, processPath } from '@/src/lib/eli';
+import { MY_TOPICS_DAYS, MY_TOPICS_LIMIT, processKey, topicFeed, type FeedItem } from '@/src/lib/myRadar';
 import {
   RADAR_CHANGED_BILLS_DAYS,
   RADAR_NEW_ACTS_DAYS,
@@ -53,11 +55,38 @@ export default function RadarScreen() {
     [repo, today],
   );
 
-  const refreshing = upcoming.refreshing || newActs.refreshing || changedBills.refreshing;
+  const prefs = useUserPrefs();
+  const topicsKey = [...prefs.topics].sort().join(',');
+  const watchedKey = [
+    ...prefs.watched.acts.map((w) => w.eli),
+    ...prefs.watched.processes.map((w) => processKey(w.term, w.number)),
+  ].join(',');
+  const topicNews = useAsync(async () => {
+    if (prefs.topics.length === 0) return [];
+    const [acts, bills] = await Promise.all([
+      repo.listActs({ anyTopics: prefs.topics, publishedSince: addDays(today, -MY_TOPICS_DAYS), limit: MY_TOPICS_LIMIT * 2 }),
+      repo.listBills({
+        anyTopics: prefs.topics,
+        changedSince: sinceTimestamp(today, MY_TOPICS_DAYS),
+        limit: MY_TOPICS_LIMIT * 2,
+      }),
+    ]);
+    return topicFeed(acts, bills, {
+      topics: prefs.topics,
+      watchedElis: prefs.watched.acts.map((w) => w.eli),
+      watchedProcesses: prefs.watched.processes.map((w) => processKey(w.term, w.number)),
+      limit: MY_TOPICS_LIMIT,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [repo, today, topicsKey, watchedKey]);
+
+  const refreshing = upcoming.refreshing || newActs.refreshing || changedBills.refreshing || topicNews.refreshing;
   const refreshAll = () => {
     upcoming.refresh();
     newActs.refresh();
     changedBills.refresh();
+    topicNews.refresh();
+    prefs.reload();
   };
 
   return (
@@ -71,8 +100,7 @@ export default function RadarScreen() {
         Dziś jest {formatDatePl(today)}.
       </AppText>
 
-      {/* Miejsce na skrót z tematów użytkownika – pojawi się razem z ekranem Tematy (Etap 4). */}
-      <MyTopicsPlaceholder />
+      <MyTopicsSection news={topicNews} today={today} />
 
       <Section
         title={`Wchodzą w życie w ciągu ${RADAR_UPCOMING_DAYS} dni`}
@@ -197,17 +225,95 @@ function MoreLink({ href, label }: { href: '/weszlo' | '/w-drodze' | '/tematy'; 
   );
 }
 
-function MyTopicsPlaceholder() {
+type TopicNews = AsyncState<FeedItem<Act, Process>[]>;
+
+/** „Twoje tematy”: obserwowane akty i projekty + nowości z wybranych tematów (ostatnie 30 dni). */
+function MyTopicsSection({ news, today }: { news: TopicNews; today: string }) {
+  const prefs = useUserPrefs();
+  const repo = useRepository();
   const { colors } = useTheme();
+  const topicList = useAsync(() => repo.listTopics(), [repo]);
+  const { acts, processes } = prefs.watched;
+  const hasWatched = acts.length > 0 || processes.length > 0;
+
+  if (prefs.status === 'loading') {
+    return (
+      <Section title="Twoje tematy">
+        <ActivityIndicator color={colors.primary} />
+      </Section>
+    );
+  }
+
+  if (prefs.topics.length === 0 && !hasWatched) {
+    return (
+      <View style={[styles.placeholder, { borderColor: colors.border }]}>
+        <AppText variant="bodyStrong">Twoje tematy</AppText>
+        <AppText variant="caption" muted>
+          {prefs.status === 'unavailable'
+            ? 'Wybór tematów wymaga połączenia z serwerem. Na razie widzisz wszystkie nowości.'
+            : 'Wybierz tematy (np. praca, podatki, kierowcy) albo obserwuj konkretne akty i projekty, a radar pokaże tu to, co Cię dotyczy. Na razie widzisz wszystkie nowości.'}
+        </AppText>
+        <MoreLink href="/tematy" label="Wybierz tematy" />
+      </View>
+    );
+  }
+
+  const names = new Map((topicList.data ?? []).map((t) => [t.slug, t.name]));
+  const chosen = prefs.topics.map((slug) => names.get(slug) ?? slug).join(', ');
+
   return (
-    <View style={[styles.placeholder, { borderColor: colors.border }]}>
-      <AppText variant="bodyStrong">Twoje tematy</AppText>
-      <AppText variant="caption" muted>
-        Wkrótce wybierzesz tematy (np. praca, podatki, kierowcy), a radar pokaże tylko to, co Cię dotyczy. Na razie
-        widzisz wszystkie nowości.
-      </AppText>
-      <MoreLink href="/tematy" label="Tematy" />
-    </View>
+    <Section
+      title="Twoje tematy"
+      subtitle={prefs.topics.length > 0 ? `Wybrane: ${chosen}.` : 'Nie wybrano tematów – tylko obserwowane.'}
+    >
+      {hasWatched ? (
+        <View style={styles.items}>
+          <AppText variant="label" muted>
+            Obserwowane
+          </AppText>
+          {processes.slice(0, SECTION_LIMIT).map((w) =>
+            w.process ? (
+              <ProcessCard key={`p:${w.term}/${w.number}`} process={w.process} />
+            ) : (
+              <Card key={`p:${w.term}/${w.number}`} href={processPath(w.term, w.number)}>
+                <AppText variant="bodyStrong">Projekt ustawy – druk nr {w.number}</AppText>
+              </Card>
+            ),
+          )}
+          {acts.slice(0, SECTION_LIMIT).map((w) =>
+            w.act ? (
+              <ActCard key={`a:${w.eli}`} act={w.act} today={today} />
+            ) : (
+              <Card key={`a:${w.eli}`} href={actPath(w.eli)}>
+                <AppText variant="bodyStrong">{eliDisplay(w.eli)}</AppText>
+              </Card>
+            ),
+          )}
+        </View>
+      ) : null}
+
+      {prefs.topics.length > 0 ? (
+        <View style={styles.items}>
+          <AppText variant="label" muted>
+            {`Nowe w Twoich tematach – ostatnie ${MY_TOPICS_DAYS} dni`}
+          </AppText>
+          <SectionBody state={news} empty={`W ostatnich ${MY_TOPICS_DAYS} dniach nic nowego w wybranych tematach.`}>
+            {(items) => (
+              <>
+                {items.map((f) =>
+                  f.kind === 'act' ? (
+                    <ActCard key={f.key} act={f.item} today={today} />
+                  ) : (
+                    <ProcessCard key={f.key} process={f.item} />
+                  ),
+                )}
+              </>
+            )}
+          </SectionBody>
+        </View>
+      ) : null}
+      <MoreLink href="/tematy" label="Zmień tematy i obserwowane" />
+    </Section>
   );
 }
 

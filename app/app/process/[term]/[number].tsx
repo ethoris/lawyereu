@@ -17,6 +17,7 @@ import { EmptyView, ErrorView, LoadingView } from '@/src/ui/States';
 import { ProcessStatusBadge, StepBar } from '@/src/ui/StepBar';
 import { AppText } from '@/src/ui/Text';
 import { spacing, useTheme } from '@/src/ui/theme';
+import { WatchButton } from '@/src/ui/WatchButton';
 
 const URGENCY_LABELS: Record<string, string> = {
   URGENT: 'pilny',
@@ -64,6 +65,7 @@ export default function ProcessScreen() {
         </AppText>
         <AppText variant="title">{process.title}</AppText>
         <ProcessStatusBadge process={process} />
+        <WatchButton kind="process" term={process.term} number={process.number} />
       </View>
 
       <Section title="Postęp prac">

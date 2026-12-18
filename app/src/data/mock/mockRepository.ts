@@ -8,10 +8,12 @@ import {
   WESZLO_PUBLISHER,
   type ActListQuery,
   type BillListQuery,
+  type Page,
+  type ProcessKey,
   type Repository,
   type UpcomingQuery,
 } from '../repository';
-import type { Act, ActReference, Process, ProcessStage, Topic } from '../types';
+import type { Act, ActReference, NotificationLogEntry, Process, ProcessStage, Topic, WatchedItems } from '../types';
 import { fixtures, type Fixtures } from './fixtures';
 
 const byPublishedDesc = (a: Act, b: Act): number =>
@@ -26,6 +28,58 @@ const page = <T>(items: T[], q: { limit?: number; offset?: number } | undefined)
 
 const hasTopic = (topics: readonly string[], topic: string | null | undefined): boolean => !topic || topics.includes(topic);
 
+const hasAnyTopic = (topics: readonly string[], any: readonly string[] | undefined): boolean =>
+  !any || any.length === 0 || topics.some((t) => any.includes(t));
+
+/** Dane użytkownika w pamięci (tryb bez serwera). Znika po zamknięciu aplikacji. */
+export interface MockUserState {
+  topics: { slug: string; created_at: string }[];
+  watchedActs: { eli: string; created_at: string }[];
+  watchedProcesses: { term: number; number: string; created_at: string }[];
+  pushTokens: { token: string; platform: 'android' | 'ios' }[];
+  notificationLog: NotificationLogEntry[];
+}
+
+export const emptyUserState = (): MockUserState => ({
+  topics: [],
+  watchedActs: [],
+  watchedProcesses: [],
+  pushTokens: [],
+  notificationLog: [],
+});
+
+/**
+ * Przykładowa historia powiadomień dla trybu mock – klucze zdarzeń w formacie backendu
+ * (notification_events.event_key), dotyczą prawdziwych pozycji z danych przykładowych.
+ */
+export function sampleNotificationLog(data: Fixtures = fixtures): NotificationLogEntry[] {
+  const day = data.meta.fetched_at.slice(0, 10);
+  const entry = (id: number, event_key: string, time: string, extra: Partial<NotificationLogEntry> = {}) => ({
+    id,
+    event_key,
+    reason: 'watched',
+    topic_slug: null,
+    status: 'sent',
+    created_at: `${day}T${time}:00Z`,
+    ...extra,
+  });
+  const entries: NotificationLogEntry[] = [];
+  const newest = data.acts.filter(isWeszloAct).sort(byPublishedDesc)[0];
+  if (newest) {
+    const topic = newest.topics[0] ?? null;
+    entries.push(
+      entry(3, `act_published:${newest.eli}`, '07:15', topic ? { reason: 'topic', topic_slug: topic } : {}),
+    );
+  }
+  const published = data.processes.find((p) => p.eli !== null && p.current_step === 'published');
+  if (published) entries.push(entry(2, `process_step:${published.term}/${published.number}:published`, '06:45'));
+  const upcoming = data.acts.find((a) => a.publisher === 'DU' && a.entry_into_force !== null && a.entry_into_force > day);
+  if (upcoming) {
+    entries.push(entry(1, `act_entry:${upcoming.eli}:${upcoming.entry_into_force}`, '05:30', { status: 'no_token' }));
+  }
+  return entries;
+}
+
 const isWeszloAct = (a: Act): boolean =>
   a.publisher === WESZLO_PUBLISHER && !WESZLO_EXCLUDED_TYPES.includes(a.type ?? '');
 
@@ -36,7 +90,13 @@ export class MockRepository implements Repository {
     private readonly data: Fixtures = fixtures,
     /** Sztuczne opóźnienie (ms), żeby w trybie mock było widać stany ładowania. */
     private readonly latencyMs = 0,
+    private user: MockUserState = emptyUserState(),
   ) {}
+
+  /** Stan użytkownika (testy). */
+  get userState(): MockUserState {
+    return this.user;
+  }
 
   private async delay<T>(value: T): Promise<T> {
     if (this.latencyMs > 0) await new Promise((r) => setTimeout(r, this.latencyMs));
@@ -52,6 +112,7 @@ export class MockRepository implements Repository {
     const items = this.data.acts
       .filter(isWeszloAct)
       .filter((a) => hasTopic(a.topics, q?.topic))
+      .filter((a) => hasAnyTopic(a.topics, q?.anyTopics))
       .filter((a) => !since || (a.promulgation_date !== null && a.promulgation_date >= since))
       .sort(byPublishedDesc);
     return this.delay(page(items, q));
@@ -89,6 +150,7 @@ export class MockRepository implements Repository {
     const items = this.data.processes
       .filter((p) => p.document_type_enum === BILL_DOCUMENT_TYPE)
       .filter((p) => hasTopic(p.topics, q?.topic))
+      .filter((p) => hasAnyTopic(p.topics, q?.anyTopics))
       .filter((p) => !since || (p.change_date !== null && new Date(p.change_date) >= new Date(since)))
       .sort(byChangeDesc);
     return this.delay(page(items, q));
@@ -102,5 +164,91 @@ export class MockRepository implements Repository {
     return this.delay(
       this.data.processStages.filter((s) => s.term === term && s.number === number).sort((a, b) => a.ordinal - b.ordinal),
     );
+  }
+
+  getActsByElis(elis: readonly string[]): Promise<Act[]> {
+    const wanted = new Set(elis);
+    return this.delay(this.data.acts.filter((a) => wanted.has(a.eli)));
+  }
+
+  getProcessesByKeys(keys: readonly ProcessKey[]): Promise<Process[]> {
+    const wanted = new Set(keys.map((k) => `${k.term}/${k.number}`));
+    return this.delay(this.data.processes.filter((p) => wanted.has(`${p.term}/${p.number}`)));
+  }
+
+  // --- Dane użytkownika w pamięci; zachowanie jak w bazie (klucze główne, kolejność, klucz obcy procesu). ---
+
+  private now(): string {
+    return new Date().toISOString();
+  }
+
+  listMyTopics(): Promise<string[]> {
+    return this.delay(this.user.topics.map((t) => t.slug));
+  }
+
+  setTopicFollowed(slug: string, followed: boolean): Promise<void> {
+    if (followed && !this.data.topics.some((t) => t.slug === slug)) {
+      return Promise.reject(new Error(`Nieznany temat: ${slug}`));
+    }
+    const rest = this.user.topics.filter((t) => t.slug !== slug);
+    const existing = this.user.topics.find((t) => t.slug === slug);
+    this.user.topics = followed ? [...rest, existing ?? { slug, created_at: this.now() }] : rest;
+    return this.delay(undefined);
+  }
+
+  listWatched(): Promise<WatchedItems> {
+    const byNewest = <T extends { created_at: string }>(a: T, b: T) => b.created_at.localeCompare(a.created_at);
+    return this.delay({
+      acts: [...this.user.watchedActs].sort(byNewest).map((w) => ({
+        ...w,
+        act: this.data.acts.find((a) => a.eli === w.eli) ?? null,
+      })),
+      processes: [...this.user.watchedProcesses].sort(byNewest).map((w) => ({
+        ...w,
+        process: this.data.processes.find((p) => p.term === w.term && p.number === w.number) ?? null,
+      })),
+    });
+  }
+
+  setActWatched(eli: string, watched: boolean): Promise<void> {
+    const rest = this.user.watchedActs.filter((w) => w.eli !== eli);
+    const existing = this.user.watchedActs.find((w) => w.eli === eli);
+    this.user.watchedActs = watched ? [...rest, existing ?? { eli, created_at: this.now() }] : rest;
+    return this.delay(undefined);
+  }
+
+  setProcessWatched(term: number, number: string, watched: boolean): Promise<void> {
+    if (watched && !this.data.processes.some((p) => p.term === term && p.number === number)) {
+      // jak klucz obcy user_watched_processes → processes
+      return Promise.reject(new Error(`Nie ma projektu ${term}/${number}`));
+    }
+    const same = (w: { term: number; number: string }) => w.term === term && w.number === number;
+    const rest = this.user.watchedProcesses.filter((w) => !same(w));
+    const existing = this.user.watchedProcesses.find(same);
+    this.user.watchedProcesses = watched ? [...rest, existing ?? { term, number, created_at: this.now() }] : rest;
+    return this.delay(undefined);
+  }
+
+  registerPushToken(token: string, platform: 'android' | 'ios'): Promise<void> {
+    if (!/^Expo(nent)?PushToken\[[^\]]+\]$/.test(token)) return Promise.reject(new Error('nieprawidłowy token Expo'));
+    this.user.pushTokens = [...this.user.pushTokens.filter((t) => t.token !== token), { token, platform }];
+    return this.delay(undefined);
+  }
+
+  unregisterPushToken(token: string | null): Promise<void> {
+    this.user.pushTokens = token ? this.user.pushTokens.filter((t) => t.token !== token) : [];
+    return this.delay(undefined);
+  }
+
+  listNotificationLog(q?: Partial<Page>): Promise<NotificationLogEntry[]> {
+    const items = [...this.user.notificationLog].sort(
+      (a, b) => b.created_at.localeCompare(a.created_at) || b.id - a.id,
+    );
+    return this.delay(page(items, q));
+  }
+
+  deleteMyData(): Promise<void> {
+    this.user = emptyUserState();
+    return this.delay(undefined);
   }
 }
