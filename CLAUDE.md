@@ -54,7 +54,10 @@ Zasada: zanim napiszesz klienta dla jakiegoś API, wyślij zwiadowcę po prawdzi
   Najważniejsze: akty DU od 2025 r. nie mają HTML ani `/struct` w API ELI – treść tylko w PDF
   (dotyczy streszczeń „Weszło” i aktualnych tekstów jednolitych kodeksów). Parametry dat (`since`, `modifiedSince`)
   wymagają formatu `yyyy-MM-ddTHH:mm:ss`.
-- [ ] Etap 1 – backend: pobieranie dzienne
+- [x] Etap 1 – backend: pobieranie dzienne – 2026-12-18. `daily-sync` (metadane ELI + procesy Sejmu, codziennie 05:00 UTC)
+  i `process-queue` (co 2 min: jeden akt PDF → Storage → tekst → streszczenie Haiku, jeden projekt). Sprawdzone na lokalnym
+  Supabase: 187 aktów i 63 projekty bez błędów, PDF → tekst działa. Streszczenia AI czekają na klucz `ANTHROPIC_API_KEY`.
+  Lokalnie: `npx supabase start`, `npx supabase functions serve`; sekrety Vault – komentarz w migracji `..._daily_sync_cron.sql`.
 - [ ] Etap 2 – aplikacja: W drodze / Weszło
 - [ ] Etap 3 – Kodeksy + objaśnienia
 - [ ] Etap 4 – powiadomienia i tematy
