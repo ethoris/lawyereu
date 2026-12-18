@@ -1,0 +1,72 @@
+# Wdrożenie Radaru Przepisów
+
+Kroki, których nie da się zrobić z repozytorium: wymagają kont (Supabase, Anthropic, Expo, Google Play, Apple).
+Klucze trafiają wyłącznie do sekretów Supabase / EAS – nigdy do repozytorium ani do aplikacji.
+
+## 1. Lokalnie (bez kont)
+
+```bash
+npm ci
+npx supabase start            # wymaga działającego Docker Desktop; tworzy bazę z migracji i seed.sql
+npx supabase functions serve  # funkcje na http://127.0.0.1:54321/functions/v1/<nazwa>
+```
+
+Jednorazowe wywołanie synchronizacji (klucz `SECRET_KEY` z `npx supabase status`):
+
+```bash
+curl -X POST http://127.0.0.1:54321/functions/v1/daily-sync -H "apikey: <SECRET_KEY>"
+```
+
+Streszczenia AI lokalnie: plik env poza repozytorium z `ANTHROPIC_API_KEY=...`, potem
+`npx supabase functions serve --env-file <ścieżka>`.
+
+## 2. Projekt Supabase (chmura)
+
+1. Utwórz projekt na supabase.com – region **eu-central-1 (Frankfurt)** (dane w UE).
+2. Połącz i wgraj schemat:
+   ```bash
+   npx supabase login
+   npx supabase link --project-ref <project-ref>
+   npx supabase db push
+   ```
+   Tematy (`supabase/seed.sql`) wgraj raz przez SQL Editor (db push nie uruchamia seed).
+3. Sekrety funkcji:
+   ```bash
+   npx supabase secrets set ANTHROPIC_API_KEY=<klucz z console.anthropic.com>
+   # opcjonalnie:
+   npx supabase secrets set SUMMARY_MODEL=claude-haiku-5-5 DAILY_SUMMARY_LIMIT=300
+   ```
+4. Sekrety dla harmonogramu (SQL Editor, raz):
+   ```sql
+   select vault.create_secret('https://<project-ref>.supabase.co', 'project_url');
+   select vault.create_secret('<secret key z Project Settings → API Keys>', 'secret_key');
+   ```
+5. Funkcje:
+   ```bash
+   npx supabase functions deploy
+   ```
+6. Auth → Providers: włącz **Anonymous sign-ins** (aplikacja nie wymaga rejestracji).
+7. Sprawdzenie: w SQL Editor `select * from sync_runs order by id desc;` po pierwszym przebiegu (05:00 UTC)
+   albo wywołaj `daily-sync` ręcznie jak w p. 1 (adres projektu zamiast localhost).
+
+## 3. Kodeksy (offline)
+
+Teksty jednolite kodeksów są za duże na limit 2 s CPU Edge Functions – przetwarza je skrypt Node
+(opis w `scripts/README.md`), uruchamiany lokalnie lub w GitHub Actions z sekretami `SUPABASE_URL`
+i `SUPABASE_SECRET_KEY`.
+
+## 4. Aplikacja mobilna (Expo / EAS)
+
+1. `app/.env` (lub zmienne EAS): `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY`
+   (klucz **publishable** – może być w aplikacji; nigdy klucza secret).
+2. Konto Expo, `npx eas login`, `npx eas build:configure`.
+3. Powiadomienia push: Android – projekt Firebase i klucz FCM w EAS; iOS – konto Apple Developer, klucz APNs w EAS.
+4. Buildy: `npx eas build -p android` / `-p ios`, publikacja: `npx eas submit`.
+
+## 5. Przed publikacją w sklepach
+
+- Polityka prywatności (`docs/polityka-prywatnosci.md`) – uzupełnić dane administratora i opublikować pod stałym adresem.
+- Ekran „O aplikacji” z zastrzeżeniami (`docs/teksty-zastrzezen.md`).
+- Limity kosztów: `DAILY_SUMMARY_LIMIT` (streszczenia), limit objaśnień na użytkownika (funkcja `explain`),
+  alert budżetowy w console.anthropic.com.
+- Testy na fizycznym Androidzie i iPhonie (powiadomienia nie działają w symulatorze iOS).
