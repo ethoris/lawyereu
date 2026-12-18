@@ -363,7 +363,47 @@ describe('joining lines into paragraphs', () => {
     expect(clean(['OB W IE S Z CZ E N I E\nz dnia 1 września 2026 r.\nw sprawie ogłoszenia jednolitego\ntekstu ustawy\n1. Na podstawie art. 16.\nMarszałek Sejmu: W. Czarzasty'])).toBe(
       'OBWIESZCZENIE\nz dnia 1 września 2026 r.\nw sprawie ogłoszenia jednolitego tekstu ustawy\n1. Na podstawie art. 16.\nMarszałek Sejmu: W. Czarzasty',
     )
-    expect(clean(['M AR S ZA ŁK A S EJ MU'])).toBe('M AR S ZA ŁK A S EJ MU')
+    expect(clean(['M AR S ZA ŁK A S EJ MU'])).toBe('MARSZAŁKA SEJMU')
+  })
+  it('splits letter-spaced issuer headings into words (known names + words of the act)', () => {
+    expect(clean(['RA DY M I NI S TR ÓW'])).toBe('RADY MINISTRÓW')
+    expect(clean(['M AR S ZA ŁK A S EJ MU RZ E C ZY POS PO LI T EJ POL SK I EJ'])).toBe(
+      'MARSZAŁKA SEJMU RZECZYPOSPOLITEJ POLSKIEJ',
+    )
+    expect(clean(['M IN I S TR A R OD Z IN Y, PRA CY I PO L I TYK I SPO Ł EC Z N EJ'])).toBe(
+      'MINISTRA RODZINY, PRACY I POLITYKI SPOŁECZNEJ',
+    )
+    // słowo spoza listy organów, ale obecne w tekście aktu
+    expect(clean(['M IN I S TR A K OS MO SU\nArt. 1. Minister Kosmosu określa.'])).toBe(
+      'MINISTRA KOSMOSU\nArt. 1. Minister Kosmosu określa.',
+    )
+    // nie da się podzielić w całości – bez zmian
+    expect(clean(['M IN I S TR A XQ Z W'])).toBe('M IN I S TR A XQ Z W')
+    // zwykły nagłówek wielkimi literami – bez zmian
+    expect(clean(['DZIAŁ DRUGI\nArt. 1. A.'])).toBe('DZIAŁ DRUGI\nArt. 1. A.')
+  })
+  it('extracts the issuer footnote referenced as "ZDROWIA 1)" and converts the reference', () => {
+    const r = cleanActText([
+      'ROZPORZĄDZENIE\nM IN I S TR A ZD RO WI A 1)\nz dnia 1 grudnia 2026 r.\nw sprawie badań\n§ 1. Tekst.\n' +
+        '1) Minister Zdrowia kieruje działem administracji rządowej – zdrowie.',
+    ])
+    expect(r.cleanText).toBe('ROZPORZĄDZENIE\nMINISTRA ZDROWIA¹⁾\nz dnia 1 grudnia 2026 r.\nw sprawie badań\n§ 1. Tekst.')
+    expect(r.footnotes).toEqual([
+      { label: '1', page: 1, pages: [1], text: 'Minister Zdrowia kieruje działem administracji rządowej – zdrowie.' },
+    ])
+  })
+  it('fixes the glued first-page masthead and starts the legal basis in a new paragraph', () => {
+    expect(
+      clean([
+        'DZIENNIK USTAW\nRZECZYPOSPOLITEJ POLSKIEJWarszawa, dnia 15 grudnia 2026 r.\nPoz. 17041704\nROZPORZĄDZENIE\n' +
+          'RADY MINISTRÓW\nz dnia 15 grudnia 2026 r.\nw sprawie wydatków budżetu państwa, które nie wygasają z upływem 2026 r.\n' +
+          'Na podstawie art. 181 ust. 2 ustawy zarządza się, co następuje:\n§ 1. Tekst.',
+      ]),
+    ).toBe(
+      'DZIENNIK USTAW\nRZECZYPOSPOLITEJ POLSKIEJ\nWarszawa, dnia 15 grudnia 2026 r.\nPoz. 1704\nROZPORZĄDZENIE\nRADY MINISTRÓW\n' +
+        'z dnia 15 grudnia 2026 r.\nw sprawie wydatków budżetu państwa, które nie wygasają z upływem 2026 r.\n' +
+        'Na podstawie art. 181 ust. 2 ustawy zarządza się, co następuje:\n§ 1. Tekst.',
+    )
   })
   it('does NOT break before an ordinal inside a sentence ("do upływu\\n8. tygodnia")', () => {
     expect(clean(['Art. 1. do upływu\n8. tygodnia po porodzie;'])).toBe('Art. 1. do upływu 8. tygodnia po porodzie;')

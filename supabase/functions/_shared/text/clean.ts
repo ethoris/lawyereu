@@ -22,7 +22,7 @@
  * single spaces, no empty lines.
  */
 
-export const CLEANER_VERSION = 'clean@1.0.0'
+export const CLEANER_VERSION = 'clean@1.1.0'
 
 export interface PageOffset {
   /** 1-based page number. */
@@ -115,6 +115,30 @@ const HEADING_RE =
 const SIGNATURE_RE =
   /^(?:Prezydent Rzeczypospolitej Polskiej|Marszałek Sejmu(?: Rzeczypospolitej Polskiej)?|Prezes Rady Ministrów|Minister [^:]{1,120}|Przewodnicząc[ya] [^:]{1,120}|Wiceprezes Rady Ministrów[^:]{0,120}):\s/
 const ANNEX_RE = /^(?:Załącznik|ZAŁĄCZNIK)\b/
+/** Legal basis of a regulation – always its own paragraph after the title. */
+const LEGAL_BASIS_RE = /^Na podstawie\b/
+/**
+ * Footnote reference after an upper-case issuer heading, separated by a space:
+ * "MINISTRA ZDROWIA 1)", "M IN I S TR A ZD RO WI A 1)" (footnote 1: "Minister Zdrowia kieruje działem…").
+ */
+const HEADING_REF_RE = /^([\p{Lu}][\p{Lu} ,]*[\p{Lu}]) ?(\d{1,2})\)$/u
+/** Words of issuer names (genitive), used to split letter-spaced headings: "M IN I S TR A" -> "MINISTRA". */
+const ISSUER_WORDS = [
+  'PREZYDENTA', 'RZECZYPOSPOLITEJ', 'POLSKIEJ', 'MARSZAŁKA', 'SEJMU', 'SENATU', 'PREZESA', 'RADY', 'MINISTRÓW',
+  'MINISTRA', 'WICEPREZESA', 'SPRAW', 'WEWNĘTRZNYCH', 'ZAGRANICZNYCH', 'ADMINISTRACJI', 'ROLNICTWA', 'ROZWOJU',
+  'WSI', 'FINANSÓW', 'GOSPODARKI', 'ZDROWIA', 'RODZINY', 'PRACY', 'POLITYKI', 'SPOŁECZNEJ', 'OBRONY',
+  'NARODOWEJ', 'KULTURY', 'DZIEDZICTWA', 'NARODOWEGO', 'SPRAWIEDLIWOŚCI', 'INFRASTRUKTURY', 'KLIMATU',
+  'ŚRODOWISKA', 'EDUKACJI', 'NAUKI', 'SZKOLNICTWA', 'WYŻSZEGO', 'CYFRYZACJI', 'AKTYWÓW', 'PAŃSTWOWYCH',
+  'SPORTU', 'TURYSTYKI', 'TECHNOLOGII', 'FUNDUSZY', 'REGIONALNEJ', 'ENERGII', 'PRZEMYSŁU', 'MORSKIEJ',
+  'ŻEGLUGI', 'ŚRÓDLĄDOWEJ', 'BANKU', 'POLSKIEGO', 'URZĘDU', 'KOMISJI', 'NADZORU', 'FINANSOWEGO',
+  'REGULACJI', 'ENERGETYKI', 'KOMUNIKACJI', 'ELEKTRONICZNEJ', 'GŁÓWNEGO', 'INSPEKTORA', 'PAŃSTWOWEJ',
+  'WYBORCZEJ', 'KRAJOWEJ', 'KRAJOWEGO', 'SĄDOWNICTWA', 'TRYBUNAŁU', 'KONSTYTUCYJNEGO', 'SĄDU', 'NAJWYŻSZEGO',
+  'PIERWSZEGO', 'ZARZĄDU', 'FUNDUSZU', 'BIURA', 'WYBORCZEGO', 'SZEFA', 'KANCELARII', 'STATYSTYCZNEGO',
+  'OCHRONY', 'KONKURENCJI', 'KONSUMENTÓW', 'DANYCH', 'OSOBOWYCH', 'TRANSPORTU', 'BUDOWNICTWA', 'ROZWOJOWYCH',
+  'MIENIA', 'SKARBU', 'PAŃSTWA', 'POLITYKI', 'MIESZKANIOWEJ', 'GEODEZJI', 'KARTOGRAFII', 'LOTNICTWA',
+  'CYWILNEGO', 'ŁĄCZNOŚCI', 'ZAMÓWIEŃ', 'PUBLICZNYCH', 'PATENTOWEGO', 'RZECZNIKA', 'PRAW', 'OBYWATELSKICH',
+  'DZIECKA', 'PACJENTA', 'I', 'W', 'Z', 'DO', 'ORAZ', 'ZA',
+]
 const PREAMBLE_RE = /^Preambuła\b/
 
 /** Optional opening quote of an amended provision quoted in an amending act. */
@@ -211,6 +235,7 @@ export function cleanActText(pages: readonly string[], opts: CleanOptions = {}):
 
   // 1. normalisation + 2. headers
   let pageLines: string[][] = pages.map((p) => normalizePage(p))
+  if (pageLines[0]) pageLines[0] = fixMasthead(pageLines[0])
   if (options.removePageHeaders) {
     pageLines = pageLines.map((lines, i) => removeHeaders(lines, i + 1, stats))
     const expectedHeaders = Math.max(0, pages.length - 1)
@@ -235,14 +260,16 @@ export function cleanActText(pages: readonly string[], opts: CleanOptions = {}):
   const numericLabels = new Set(footnotes.filter((f) => /^\d/.test(f.label)).map((f) => f.label))
   const alphaLabels = new Set(footnotes.filter((f) => /^[a-z]$/.test(f.label)).map((f) => f.label))
   const unmappable = new Set<string>()
+  const vocabulary = buildHeadingVocabulary(pageLines, footnotes)
   pageLines = pageLines.map((lines) =>
     lines.map((line) => {
       let out = line
       if (options.normalizeSuperscripts) {
+        out = convertHeadingRef(out, numericLabels, stats)
         out = convertFootnoteRefs(out, numericLabels, alphaLabels, stats)
         out = convertIndexSuperscripts(out, stats, unmappable)
       }
-      return collapseLetterSpacedHeading(out)
+      return collapseLetterSpacedHeading(out, vocabulary)
     }),
   )
   if (unmappable.size > 0) {
@@ -287,6 +314,27 @@ export function normalizePage(page: string): string[] {
     .split('\n')
     .map((l) => l.replace(/ {2,}/g, ' ').trim())
     .filter((l) => l.length > 0)
+}
+
+/**
+ * First-page masthead glued by the extractor: "RZECZYPOSPOLITEJ POLSKIEJWarszawa, dnia 15 grudnia 2026 r."
+ * -> two lines; "Poz. 17041704" (position printed twice) -> "Poz. 1704". Only the first lines of page 1.
+ */
+export function fixMasthead(lines: readonly string[]): string[] {
+  const out: string[] = []
+  lines.forEach((line, i) => {
+    if (i >= 6) {
+      out.push(line)
+      return
+    }
+    const glued = /^(RZECZYPOSPOLITEJ POLSKIEJ|DZIENNIK USTAW|MONITOR POLSKI) ?(Warszawa, dnia .+ r\.)$/.exec(line)
+    if (glued) {
+      out.push(glued[1] ?? '', glued[2] ?? '')
+      return
+    }
+    out.push(line.replace(/^Poz\. (\d+)\1$/, 'Poz. $1'))
+  })
+  return out
 }
 
 // ---------------------------------------------------------------------------
@@ -424,6 +472,8 @@ function extractFootnotes(
 
 function findRefs(line: string): string[] {
   const out: string[] = []
+  const heading = HEADING_REF_RE.exec(line)
+  if (heading) out.push(heading[2] ?? '')
   for (const m of line.matchAll(NUM_REF_RE)) out.push(m[1] ?? '')
   for (const m of line.matchAll(ALPHA_REF_RE)) out.push(m[1] ?? '')
   return out
@@ -529,11 +579,67 @@ export function convertIndexSuperscripts(line: string, stats?: CleanStats, unmap
   })
 }
 
-/** "US T AW A" -> "USTAWA", "OB W IE S Z CZ E N I E" -> "OBWIESZCZENIE" (known act types only). */
-function collapseLetterSpacedHeading(line: string): string {
-  if (!line.includes(' ') || line.length > 40 || !/^[A-ZĄĆĘŁŃÓŚŹŻ ]+$/.test(line)) return line
-  const collapsed = line.replace(/ /g, '')
-  return ACT_TYPE_SET.has(collapsed) ? collapsed : line
+/** "MINISTRA ZDROWIA 1)" -> "MINISTRA ZDROWIA¹⁾" – only for labels of footnotes actually found. */
+function convertHeadingRef(line: string, numeric: ReadonlySet<string>, stats: CleanStats): string {
+  const m = HEADING_REF_RE.exec(line)
+  if (!m || !numeric.has(m[2] ?? '')) return line
+  stats.footnoteRefsConverted++
+  return `${m[1]}${toSuperscript(m[2] ?? '') ?? m[2]}${SUP_PAREN}`
+}
+
+/** Words of the act itself (≥ 2 letters, upper-cased) + known issuer words – for splitting letter-spaced headings. */
+function buildHeadingVocabulary(pageLines: readonly string[][], footnotes: readonly Footnote[]): Set<string> {
+  const vocab = new Set(ISSUER_WORDS)
+  const add = (text: string) => {
+    for (const w of text.match(/\p{L}{2,}/gu) ?? []) vocab.add(w.toLocaleUpperCase('pl'))
+  }
+  // Lines written in capitals are skipped – a letter-spaced heading would otherwise "explain" itself.
+  for (const lines of pageLines) for (const l of lines) if (!/^[\p{Lu}\d\s,.()]+$/u.test(l)) add(l)
+  for (const f of footnotes) add(f.text)
+  return vocab
+}
+
+/** Splits "MINISTRAZDROWIA" into known words, fewest words first; null when impossible. */
+function segmentWords(s: string, vocab: ReadonlySet<string>): string[] | null {
+  const best: (string[] | null)[] = new Array<string[] | null>(s.length + 1).fill(null)
+  best[0] = []
+  for (let end = 1; end <= s.length; end++) {
+    for (let start = Math.max(0, end - 25); start < end; start++) {
+      const prev = best[start]
+      const word = s.slice(start, end)
+      if (!prev || !vocab.has(word)) continue
+      const cand = [...prev, word]
+      const cur = best[end]
+      if (!cur || cand.length < cur.length) best[end] = cand
+    }
+  }
+  return best[s.length] ?? null
+}
+
+const SPACED_LINE_RE = /^[A-ZĄĆĘŁŃÓŚŹŻ ,]+$/
+
+/**
+ * Letter-spaced upper-case headings lose word boundaries in the PDF text:
+ * "US T AW A" -> "USTAWA", "M IN I S TR A ZD RO WI A" -> "MINISTRA ZDROWIA",
+ * "R OD Z IN Y, PRA CY" -> "RODZINY, PRACY". Words are recovered from known act types, issuer names and
+ * the act's own vocabulary; a line that cannot be split completely is left unchanged.
+ */
+function collapseLetterSpacedHeading(line: string, vocab: ReadonlySet<string> = new Set()): string {
+  const ref = new RegExp(`[${SUP}]+${SUP_PAREN}$`).exec(line)?.[0] ?? ''
+  const body = ref ? line.slice(0, -ref.length) : line
+  if (!body.includes(' ') || body.length > 160 || !SPACED_LINE_RE.test(body)) return line
+  const collapsed = body.replace(/ /g, '')
+  if (ACT_TYPE_SET.has(collapsed)) return collapsed + ref
+  const tokens = body.split(' ').filter((t) => t.length > 0)
+  const short = tokens.filter((t) => t.replace(/,/g, '').length <= 3).length
+  if (tokens.length < 3 || short / tokens.length < 0.6) return line
+  const parts: string[] = []
+  for (const chunk of collapsed.split(',')) {
+    const words = segmentWords(chunk, vocab)
+    if (words === null || words.length === 0) return line
+    parts.push(words.join(' '))
+  }
+  return parts.join(', ') + ref
 }
 
 // ---------------------------------------------------------------------------
@@ -618,7 +724,8 @@ function isHardStart(line: string): boolean {
     DASH_START_RE.test(line) ||
     SIGNATURE_RE.test(line) ||
     ANNEX_RE.test(line) ||
-    PREAMBLE_RE.test(line)
+    PREAMBLE_RE.test(line) ||
+    LEGAL_BASIS_RE.test(line)
   )
 }
 
