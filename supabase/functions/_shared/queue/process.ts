@@ -2,6 +2,7 @@
 // który aplikacja pokazuje w szczegółach aktu. Limit Edge Functions to 2 s CPU – duże PDF-y odkładamy
 // ('deferred') do skryptu offline (decyzja 001, uzupełnienie).
 
+import { PRECLEAN_VERSION, removeIsapStamps } from '../codes/preclean.ts';
 import type { EliClient } from '../eli/client.ts';
 import { pickBestTextFile } from '../eli/map.ts';
 import type { EliAct, EliTextType } from '../eli/types.ts';
@@ -83,7 +84,10 @@ async function loadActText(act: QueuedAct, deps: QueueDeps): Promise<string | nu
     bytes,
   });
 
-  const cached = await deps.store.findCleanText(sourceFileId, EXTRACTOR, CLEANER_VERSION);
+  // Kopie ISAP (T, U) mają na każdej stronie stopkę „©Kancelaria Sejmu s. 2/11” i datę – usuwamy je przed czyszczeniem.
+  const isapCopy = file.type !== 'O';
+  const cleanerVersion = isapCopy ? `${CLEANER_VERSION}+${PRECLEAN_VERSION}` : CLEANER_VERSION;
+  const cached = await deps.store.findCleanText(sourceFileId, EXTRACTOR, cleanerVersion);
   if (cached !== null) return cached;
 
   const maxBytes = deps.maxPdfBytes ?? DEFAULT_MAX_PDF_BYTES;
@@ -96,11 +100,11 @@ async function loadActText(act: QueuedAct, deps: QueueDeps): Promise<string | nu
   }
 
   const { pages } = await extractPages(bytes, deps.extractText);
-  const cleaned = cleanActText(pages);
+  const cleaned = cleanActText(isapCopy ? removeIsapStamps(pages).pages : pages);
   await deps.store.saveSourceText({
     source_file_id: sourceFileId,
     extractor: EXTRACTOR,
-    cleaner_version: CLEANER_VERSION,
+    cleaner_version: cleanerVersion,
     raw_text: joinRawPages(pages),
     clean_text: cleaned.cleanText,
     page_offsets: cleaned.pageOffsets,

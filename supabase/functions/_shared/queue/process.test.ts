@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { extractText } from 'unpdf';
 import { describe, expect, it, vi } from 'vitest';
+import { PRECLEAN_VERSION } from '../codes/preclean.ts';
 import type { EliClient } from '../eli/client.ts';
 import type { EliAct } from '../eli/types.ts';
 import { CLEANER_VERSION } from '../text/clean.ts';
@@ -82,6 +83,13 @@ describe('processAct', () => {
     expect(store.texts[0]).toMatchObject({ extractor: EXTRACTOR, cleaner_version: CLEANER_VERSION });
     expect(store.texts[0]!.clean_text).toContain('Art. 1.');
     expect(store.statuses.get('DU/2026/1656')).toEqual({ status: 'done', error: null });
+  });
+
+  it('kopię ISAP (plik T) czyści też ze stopek „©Kancelaria Sejmu” – inna wersja czyszczenia', async () => {
+    const store = new FakeStore();
+    const out = await processAct(act([{ type: 'T', fileName: 'D20261656L.pdf' }]), makeDeps(store).deps);
+    expect(out.status).toBe('done');
+    expect(store.texts[0]!.cleaner_version).toBe(`${CLEANER_VERSION}+${PRECLEAN_VERSION}`);
   });
 
   it('nie wyciąga tekstu drugi raz, gdy ten sam plik ma już tekst', async () => {
