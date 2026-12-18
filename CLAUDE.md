@@ -58,6 +58,7 @@ Zasada: zanim napiszesz klienta dla jakiegoś API, wyślij zwiadowcę po prawdzi
   i `process-queue` (co 2 min: jeden akt PDF → Storage → tekst → streszczenie Haiku, jeden projekt). Sprawdzone na lokalnym
   Supabase: 187 aktów i 63 projekty bez błędów, PDF → tekst działa. Streszczenia AI czekają na klucz `ANTHROPIC_API_KEY`.
   Lokalnie: `npx supabase start`, `npx supabase functions serve`; sekrety Vault – komentarz w migracji `..._daily_sync_cron.sql`.
-- [ ] Etap 2 – aplikacja: W drodze / Weszło
+- [x] Etap 2 – aplikacja: W drodze / Weszło – 2026-12-18. `app/` (Expo SDK 58): Mój radar, W drodze, Weszło, szczegóły.
+  Działa na danych przykładowych (bez `.env`) albo na Supabase (`app/.env.example`). Zapytania sprawdzone na lokalnej bazie.
 - [ ] Etap 3 – Kodeksy + objaśnienia
-- [ ] Etap 4 – powiadomienia i tematy
+- [ ] Etap 4 – powiadomienia i tematy (backend gotowy 2026-12-18: funkcja `notify`, cron co 15 min; aplikacja w toku)
