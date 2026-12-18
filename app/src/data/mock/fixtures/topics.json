@@ -1,0 +1,68 @@
+[
+ {
+  "slug": "praca",
+  "name": "Praca",
+  "description": "Zatrudnienie, wynagrodzenia, urlopy, czas pracy",
+  "sort_order": 10
+ },
+ {
+  "slug": "podatki",
+  "name": "Podatki",
+  "description": "PIT, CIT, VAT, akcyza, ordynacja podatkowa",
+  "sort_order": 20
+ },
+ {
+  "slug": "kierowcy",
+  "name": "Kierowcy i drogi",
+  "description": "Ruch drogowy, pojazdy, prawo jazdy, paliwa",
+  "sort_order": 30
+ },
+ {
+  "slug": "rodzina",
+  "name": "Rodzina",
+  "description": "Dzieci, alimenty, świadczenia rodzinne, opieka",
+  "sort_order": 40
+ },
+ {
+  "slug": "mieszkanie",
+  "name": "Mieszkanie i budownictwo",
+  "description": "Najem, lokale, budownictwo, nieruchomości",
+  "sort_order": 50
+ },
+ {
+  "slug": "karne",
+  "name": "Prawo karne",
+  "description": "Przestępstwa, wykroczenia, postępowanie karne",
+  "sort_order": 60
+ },
+ {
+  "slug": "cywilne",
+  "name": "Prawo cywilne i konsumenci",
+  "description": "Umowy, spadki, własność, prawa konsumenta",
+  "sort_order": 70
+ },
+ {
+  "slug": "zdrowie",
+  "name": "Zdrowie",
+  "description": "Leczenie, NFZ, leki, zawody medyczne",
+  "sort_order": 80
+ },
+ {
+  "slug": "firma",
+  "name": "Firma i działalność gospodarcza",
+  "description": "Przedsiębiorcy, spółki, handel, rachunkowość",
+  "sort_order": 90
+ },
+ {
+  "slug": "emerytury",
+  "name": "Emerytury i ZUS",
+  "description": "Emerytury, renty, ubezpieczenia społeczne",
+  "sort_order": 100
+ },
+ {
+  "slug": "edukacja",
+  "name": "Edukacja",
+  "description": "Szkoły, nauczyciele, studia",
+  "sort_order": 110
+ }
+]
