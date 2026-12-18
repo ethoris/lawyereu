@@ -127,6 +127,19 @@ export class SupabaseQueueStore implements QueueStore {
     );
   }
 
+  async countSummariesSince(since: Date): Promise<number> {
+    const count = async (table: 'acts' | 'processes') => {
+      const res = await this.db
+        .from(table)
+        .select('*', { count: 'exact', head: true })
+        .gte('summary_generated_at', since.toISOString());
+      if (res.error) throw new Error(`${table} count: ${res.error.message}`);
+      return res.count ?? 0;
+    };
+    const [acts, processes] = await Promise.all([count('acts'), count('processes')]);
+    return acts + processes;
+  }
+
   async setProcessStatus(term: number, number: string, status: 'failed' | 'skipped', error: string): Promise<void> {
     check(
       `processes ${term}/${number}`,

@@ -14,6 +14,7 @@ import {
   processAct,
   processProcess,
   processQueueOnce,
+  type ItemOutcome,
   type QueueDeps,
   type QueuedAct,
   type QueuedProcess,
@@ -65,6 +66,10 @@ class FakeStore implements QueueStore {
   }
   async setProcessStatus(term: number, number: string, status: string, error: string) {
     this.statuses.set(`${term}/${number}`, { status, error });
+  }
+  summariesToday = 0;
+  async countSummariesSince(_since: Date) {
+    return this.summariesToday;
   }
 }
 
@@ -227,7 +232,15 @@ describe('processProcess i processQueueOnce', () => {
     store.actQueue = [act(), { ...act(), eli: 'DU/2026/1657' }];
     store.processQueue = [proc];
     const outcomes = await processQueueOnce(makeDeps(store).deps);
-    expect(outcomes.map((o) => o.id)).toEqual(['DU/2026/1656', '10/2557']);
+    expect((outcomes as ItemOutcome[]).map((o) => o.id)).toEqual(['DU/2026/1656', '10/2557']);
+    expect(store.actQueue).toHaveLength(1);
+  });
+
+  it('po przekroczeniu dziennego limitu nie bierze nic z kolejki', async () => {
+    const store = new FakeStore();
+    store.actQueue = [act()];
+    store.summariesToday = 5;
+    expect(await processQueueOnce(makeDeps(store, { dailySummaryLimit: 5 }).deps)).toBe('daily-limit');
     expect(store.actQueue).toHaveLength(1);
   });
 

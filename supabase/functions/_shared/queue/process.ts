@@ -81,6 +81,8 @@ export interface QueueStore {
   /** status: 'failed' (spróbuj ponownie), 'deferred' (za duży na Edge Function), 'skipped' (nie ponawiać). */
   setActStatus(eli: string, status: 'failed' | 'deferred' | 'skipped', error: string): Promise<void>;
   setProcessStatus(term: number, number: string, status: 'failed' | 'skipped', error: string): Promise<void>;
+  /** Liczba streszczeń AI (akty + projekty) wygenerowanych od podanej chwili – do dziennego limitu kosztów. */
+  countSummariesSince(since: Date): Promise<number>;
 }
 
 export type Summarizer = (input: SummaryInput) => Promise<SummaryResult>;
@@ -94,6 +96,8 @@ export interface QueueDeps {
   now?: () => Date;
   /** PDF większy niż to (bajty) nie zmieści się w limicie CPU – odkładamy. KP (97 stron, 1,2 MB) ≈ 1,5 s CPU. */
   maxPdfBytes?: number;
+  /** Maks. liczba streszczeń AI na dobę (UTC). Po przekroczeniu kolejka czeka do następnego dnia. */
+  dailySummaryLimit?: number;
 }
 
 export const DEFAULT_MAX_PDF_BYTES = 600_000;
@@ -253,7 +257,16 @@ export async function processProcess(p: QueuedProcess, deps: QueueDeps): Promise
 }
 
 /** Jedno wywołanie funkcji: co najwyżej jeden akt i jeden projekt. */
-export async function processQueueOnce(deps: QueueDeps): Promise<ItemOutcome[]> {
+/** Domyślny dzienny limit: z zapasem na normalny dzień (kilkanaście aktów + projekty), ale chroni przed lawiną. */
+export const DEFAULT_DAILY_SUMMARY_LIMIT = 300;
+
+export async function processQueueOnce(deps: QueueDeps): Promise<ItemOutcome[] | 'daily-limit'> {
+  const now = (deps.now ?? (() => new Date()))();
+  const dayStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+  const limit = deps.dailySummaryLimit ?? DEFAULT_DAILY_SUMMARY_LIMIT;
+  // Sprawdzamy przed pobraniem z kolejki, żeby nie zużywać prób (text_attempts) pozycji, których i tak nie ruszymy.
+  if ((await deps.store.countSummariesSince(dayStart)) >= limit) return 'daily-limit';
+
   const outcomes: ItemOutcome[] = [];
   const act = await deps.store.claimNextAct();
   if (act) outcomes.push(await processAct(act, deps));
