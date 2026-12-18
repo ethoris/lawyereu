@@ -1,5 +1,6 @@
 // Spis treści kodeksu: /kodeks/kp. Drzewo części → … → oddziały → artykuły (rozwijane nagłówki,
 // wirtualizowana lista), wyszukiwarka po numerze artykułu („22¹”, „art. 94 § 1”) i po tekście (RPC search_code).
+// Nad spisem: zmiany ogłoszone po tekście jednolitym (RPC code_amendments); artykuły nimi objęte mają znacznik.
 
 import { FlashList } from '@shopify/flash-list';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
@@ -9,10 +10,11 @@ import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { useDataSource, useRepository } from '@/src/data/DataProvider';
 import { useAsync } from '@/src/data/hooks';
 import { fixtures } from '@/src/data/mock/fixtures';
-import type { CodeInfo, CodeSearchHit } from '@/src/data/types';
+import type { AmendmentOp, CodeInfo, CodeSearchHit } from '@/src/data/types';
+import { amendedArticleOps, tocMarker } from '@/src/lib/amendments';
 import { consolidatedTextLabel, headingTitle, isHeadingType } from '@/src/lib/codeText';
 import { allHeadingIds, ancestorIds, buildTocTree, findArticle, visibleRows, type TocRow } from '@/src/lib/codeToc';
-import { formatDatePl, formatDateTimePl } from '@/src/lib/dates';
+import { formatDatePl, formatDateTimePl, warsawToday } from '@/src/lib/dates';
 import { eliDisplay, isapUrlFromEli } from '@/src/lib/eli';
 import {
   codeEliForSlug,
@@ -21,6 +23,7 @@ import {
   pathToCitation,
   provisionScreenPath,
 } from '@/src/lib/provisions';
+import { CodeAmendmentsSection } from '@/src/ui/Amendments';
 import { Button } from '@/src/ui/Button';
 import { ExternalLink } from '@/src/ui/ExternalLink';
 import { EmptyView, ErrorView, LoadingView, MockDataBanner } from '@/src/ui/States';
@@ -56,6 +59,10 @@ export default function CodeScreen() {
 
   const toc = useAsync(async () => (codeEli ? repo.getCodeToc(codeEli) : null), [repo, codeEli]);
   const tree = useMemo(() => (toc.data ? buildTocTree(toc.data.items) : null), [toc.data]);
+  const amendments = useAsync(async () => (codeEli ? repo.listCodeAmendments(codeEli) : []), [repo, codeEli]);
+  const amendedOps = useMemo(() => amendedArticleOps(amendments.data ?? []), [amendments.data]);
+  const today = useMemo(() => warsawToday(), []);
+  const articleExists = useCallback((path: string) => Boolean(tree && findArticle(tree, path)), [tree]);
   const [expanded, setExpanded] = useState<ReadonlySet<number>>(new Set());
   const [query, setQuery] = useState('');
   const trimmed = query.trim();
@@ -140,6 +147,17 @@ export default function CodeScreen() {
       <AppText variant="caption" muted>
         Obserwując kodeks, dostaniesz powiadomienie, gdy w Dzienniku Ustaw pojawi się akt, który go zmienia.
       </AppText>
+      {slug ? (
+        <CodeAmendmentsSection
+          slug={slug}
+          amendments={amendments.data ?? null}
+          loading={amendments.loading}
+          error={amendments.error}
+          onRetry={amendments.refresh}
+          articleExists={articleExists}
+          today={today}
+        />
+      ) : null}
     </View>
   );
 
@@ -200,11 +218,12 @@ export default function CodeScreen() {
           r.type === 'toc' ? r.row.key : r.type === 'hit' ? `hit-${r.hit.path}` : `${r.type}-${i}`
         }
         getItemType={(r) => (r.type === 'toc' ? r.row.kind : r.type)}
+        extraData={amendedOps}
         ListHeaderComponent={header}
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={styles.list}
         renderItem={({ item }) => (
-          <RowView row={item} onToggle={toggle} onOpen={openProvision} onReveal={revealHeading} />
+          <RowView row={item} amendedOps={amendedOps} onToggle={toggle} onOpen={openProvision} onReveal={revealHeading} />
         )}
       />
     </View>
@@ -238,11 +257,13 @@ function CodeHeader({ code, articleCount }: { code: CodeInfo; articleCount: numb
 
 function RowView({
   row,
+  amendedOps,
   onToggle,
   onOpen,
   onReveal,
 }: {
   row: Row;
+  amendedOps: ReadonlyMap<string, AmendmentOp[]>;
   onToggle: (id: number) => void;
   onOpen: (path: string) => void;
   onReveal: (headingPath: string) => void;
@@ -344,11 +365,13 @@ function RowView({
     );
   }
 
+  const ops = amendedOps.get(r.item.path);
+  const marker = ops ? tocMarker(ops) : null;
   return (
     <Pressable
       onPress={() => onOpen(r.item.path)}
       accessibilityRole="link"
-      accessibilityLabel={`${r.item.label}. ${r.title}`}
+      accessibilityLabel={`${r.item.label}${marker ? `, ${marker.a11y}` : ''}. ${r.title}`}
       style={({ pressed }) => [
         styles.row,
         { paddingLeft: spacing.sm + r.depth * INDENT + 22, backgroundColor: pressed ? colors.surfaceAlt : 'transparent' },
@@ -359,6 +382,11 @@ function RowView({
         {r.item.has_future ? (
           <AppText variant="caption" color={colors.warning}>
             {'  '}+ brzmienie przyszłe
+          </AppText>
+        ) : null}
+        {marker ? (
+          <AppText variant="caption" color={colors.noticeText}>
+            {'  '}● {marker.text}
           </AppText>
         ) : null}
       </AppText>

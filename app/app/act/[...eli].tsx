@@ -9,8 +9,10 @@ import { useAsync } from '@/src/data/hooks';
 import type { Act, ActReference } from '@/src/data/types';
 import { entryCountdown } from '@/src/lib/countdown';
 import { formatDatePl, warsawToday } from '@/src/lib/dates';
-import { eliDisplay, eliFromRouteParam, isapUrlFromEli, processPath } from '@/src/lib/eli';
+import { eliDisplay, eliFromRouteParam, isapUrlFromEli, parseEli, processPath } from '@/src/lib/eli';
+import { amendedArticlesSummary } from '@/src/lib/amendments';
 import { entryEvents } from '@/src/lib/entries';
+import { codeByEli, codeScreenPath } from '@/src/lib/provisions';
 import { ActTextSection } from '@/src/ui/ActTextView';
 import { Card } from '@/src/ui/Card';
 import { EntryLine } from '@/src/ui/Countdown';
@@ -41,7 +43,9 @@ export default function ActScreen() {
       repo.listActReferences(eli),
       repo.listProcessesForAct(eli),
     ]);
-    return { act, references, processes };
+    // Akt spoza „Weszło”: tytuł i daty z listy zmian kodeksów (akt zmieniający kodeks), jeśli tam jest.
+    const amendments = act ? [] : await repo.listAmendmentsByAct(eli).catch(() => []);
+    return { act, references, processes, amendments };
   }, [repo, eli]);
 
   const title = eli ? eliDisplay(eli) : 'Akt prawny';
@@ -54,17 +58,73 @@ export default function ActScreen() {
 
   const data = state.data;
   if (!data?.act) {
+    // Akt spoza listy „Weszło” (np. akt zmieniający kodeks z listy ISAP) – bez metadanych, ale tekst z RPC act_text
+    // (szuka po ELI niezależnie od tabeli acts) i linki do ISAP / API ELI.
     const isap = isapUrlFromEli(eli);
+    const parts = parseEli(eli);
+    const amendments = data?.amendments ?? [];
+    const info = amendments[0] ?? null;
     return (
-      <View style={[styles.missing, { backgroundColor: colors.background }]}>
+      <ScrollView
+        style={{ backgroundColor: colors.background }}
+        contentContainerStyle={styles.content}
+        refreshControl={<RefreshControl refreshing={state.refreshing} onRefresh={state.refresh} />}
+      >
         <Stack.Screen options={{ title }} />
-        <EmptyView
-          title={`Nie mamy jeszcze aktu ${eliDisplay(eli)}`}
-          text="Akt mógł zostać ogłoszony niedawno albo nie jest jeszcze pobrany. Tekst znajdziesz w ISAP."
-        >
-          {isap ? <ExternalLink url={isap} label="Otwórz w ISAP" /> : null}
-        </EmptyView>
-      </View>
+        <View style={styles.header}>
+          <AppText variant="label" muted>
+            {eliDisplay(eli)}
+          </AppText>
+          {info ? (
+            <>
+              <AppText variant="title">{info.act_title}</AppText>
+              <EntryLine date={info.entry_into_force} today={today} />
+              <AppText variant="caption" muted>
+                Data wejścia w życie całego aktu – część przepisów może wchodzić w życie w innym terminie (ISAP).
+              </AppText>
+            </>
+          ) : (
+            <>
+              <AppText variant="title">Akt spoza listy „Weszło”</AppText>
+              <AppText variant="body" muted>
+                Nie mamy danych tego aktu w aplikacji (tytułu, dat, statusu) – lista „Weszło” obejmuje akty pobierane
+                codziennie z Dziennika Ustaw. Datę wejścia w życie i pełne dane sprawdź w ISAP.
+              </AppText>
+            </>
+          )}
+          {isap ? <ExternalLink url={isap} label="Karta aktu w ISAP" /> : null}
+        </View>
+        {amendments.length > 0 ? (
+          <Section title="Zmienia kodeksy" subtitle="Zmiany jeszcze nieujęte w tekście jednolitym kodeksu.">
+            {amendments.map((a) => {
+              const code = codeByEli(a.code_eli);
+              const summary = amendedArticlesSummary(a.articles);
+              return (
+                <Card
+                  key={a.code_eli}
+                  href={code ? codeScreenPath(code.slug) : undefined}
+                  accessibilityLabel={`${code?.name ?? a.code_eli}: ${summary || 'zmiany'}`}
+                >
+                  <AppText variant="bodyStrong">{code?.name ?? eliDisplay(a.code_eli)}</AppText>
+                  <AppText variant="body">{summary || 'Nie rozpoznano zmienianych artykułów – sprawdź tekst aktu.'}</AppText>
+                </Card>
+              );
+            })}
+          </Section>
+        ) : null}
+        <ActTextSection act={{ eli, isap_url: null }} outsideList />
+        <Sources
+          links={[
+            { label: 'Karta aktu w ISAP', url: isap },
+            {
+              label: 'Dane w API ELI (Sejm)',
+              url: parts ? `https://api.sejm.gov.pl/eli/acts/${parts.publisher}/${parts.year}/${parts.position}` : null,
+            },
+          ]}
+          fetchedAt={info?.fetched_at ?? null}
+          note={`Adres ELI: ${eli}`}
+        />
+      </ScrollView>
     );
   }
 
@@ -216,5 +276,4 @@ const styles = StyleSheet.create({
   events: { gap: spacing.sm },
   refGroup: { gap: 2 },
   chip: { alignSelf: 'flex-start', borderRadius: radius.sm, paddingHorizontal: spacing.sm, paddingVertical: 3 },
-  missing: { flex: 1 },
 });

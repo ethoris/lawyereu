@@ -1,6 +1,7 @@
 // Artykuł kodeksu: /kodeks/kp/art=22 (albo część: /kodeks/kp/art=22/par=1 – wyróżniona w tekście).
 // Tekst z bieżącego tekstu jednolitego, brzmienie przyszłe (jeśli jest), poprzedni/następny artykuł, źródło
-// i dwie warstwy objaśnień: orzecznictwo (SAOS) i oficjalne objaśnienia urzędów.
+// i dwie warstwy objaśnień: orzecznictwo (SAOS) i oficjalne objaśnienia urzędów. Nad tekstem – ramki o zmianach
+// ogłoszonych po tekście jednolitym (RPC code_amendments), jeśli dotyczą tego artykułu.
 
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
@@ -8,9 +9,10 @@ import { Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-n
 
 import { useRepository } from '@/src/data/DataProvider';
 import { useAsync } from '@/src/data/hooks';
-import type { CodeArticle, CodeExplanation } from '@/src/data/types';
+import type { CodeAmendment, CodeArticle, CodeExplanation } from '@/src/data/types';
+import { amendmentsOfArticle, type ArticleAmendment } from '@/src/lib/amendments';
 import { articleView, consolidatedTextLabel, headingTitle } from '@/src/lib/codeText';
-import { formatDatePl } from '@/src/lib/dates';
+import { formatDatePl, warsawToday } from '@/src/lib/dates';
 import { eliDisplay, isapUrlFromEli } from '@/src/lib/eli';
 import {
   baseArticlePath,
@@ -21,6 +23,7 @@ import {
   provisionScreenPath,
   withVariant,
 } from '@/src/lib/provisions';
+import { ArticleAmendmentNotices } from '@/src/ui/Amendments';
 import { CaseLawList, OfficialExplanationsList } from '@/src/ui/ArticleExplanations';
 import { Button } from '@/src/ui/Button';
 import { ExternalLink } from '@/src/ui/ExternalLink';
@@ -40,11 +43,13 @@ export default function ProvisionScreen() {
   const articleKey = path ? baseArticlePath(path) : null;
   const state = useAsync(async () => {
     if (!codeEli || !articleKey) return null;
-    const [article, explanations] = await Promise.all([
+    const [article, explanations, amendments] = await Promise.all([
       repo.getCodeArticle(codeEli, articleKey),
       repo.listArticleExplanations(codeEli, articleKey),
+      // Lista zmian jest dodatkiem – jej błąd nie blokuje tekstu artykułu (null = nie udało się sprawdzić).
+      repo.listCodeAmendments(codeEli).catch((): CodeAmendment[] | null => null),
     ]);
-    return { article, explanations };
+    return { article, explanations, amendments };
   }, [repo, codeEli, articleKey]);
 
   if (!codeEli || !path || !params.slug) {
@@ -53,8 +58,12 @@ export default function ProvisionScreen() {
   if (state.loading) return <LoadingView />;
   if (state.error) return <ErrorView error={state.error} onRetry={state.refresh} />;
   const data = state.data?.article;
+  const amendments = state.data?.amendments ?? null;
+  const articleAmendments = amendments && articleKey ? amendmentsOfArticle(amendments, articleKey) : [];
   if (!data || data.article.length === 0) {
     const isap = data ? codeIsapUrl(data.code.code_eli) : null;
+    // Artykuł dodawany aktem ogłoszonym po tekście jednolitym – jeszcze go nie ma w tekście, ale wiemy, skąd się weźmie.
+    const added = articleAmendments.filter((a) => a.op === 'add');
     return (
       <>
         <Stack.Screen options={{ title: 'Przepis' }} />
@@ -62,6 +71,15 @@ export default function ProvisionScreen() {
           title="Nie znaleziono przepisu"
           text="Tego artykułu nie ma w bieżącym tekście jednolitym kodeksu (albo tekst nie został jeszcze pobrany)."
         >
+          {added.length > 0 ? (
+            <View style={styles.missingNotices}>
+              <ArticleAmendmentNotices
+                items={added}
+                today={warsawToday()}
+                tjAddress={data?.code.tj_eli ? eliDisplay(data.code.tj_eli) : null}
+              />
+            </View>
+          ) : null}
           {isap ? <ExternalLink url={isap} label="Kodeks w ISAP" /> : null}
         </EmptyView>
       </>
@@ -75,6 +93,8 @@ export default function ProvisionScreen() {
       data={data}
       requestedPath={path}
       explanations={state.data?.explanations ?? []}
+      amendments={articleAmendments}
+      amendmentsFailed={amendments === null}
       refreshing={state.refreshing}
       onRefresh={state.refresh}
     />
@@ -86,6 +106,8 @@ function ArticleContent({
   data,
   requestedPath,
   explanations,
+  amendments,
+  amendmentsFailed,
   refreshing,
   onRefresh,
 }: {
@@ -93,6 +115,8 @@ function ArticleContent({
   data: CodeArticle;
   requestedPath: string;
   explanations: readonly CodeExplanation[];
+  amendments: readonly ArticleAmendment[];
+  amendmentsFailed: boolean;
   refreshing: boolean;
   onRefresh: () => void;
 }) {
@@ -111,6 +135,9 @@ function ArticleContent({
   const caseLaw = explanations.filter((e) => e.kind === 'case_law');
   const official = explanations.filter((e) => e.kind === 'official');
   const tjIsap = code.tj_eli ? isapUrlFromEli(code.tj_eli) : null;
+  const tjLabel = code.tj_eli
+    ? consolidatedTextLabel(eliDisplay(code.tj_eli), code.valid_from ? formatDatePl(code.valid_from) : null)
+    : null;
   const breadcrumb = data.ancestors.map((a) => headingTitle(a.label, a.text)).join(' › ');
 
   return (
@@ -137,6 +164,17 @@ function ArticleContent({
           {article.is_repealed ? ' (uchylony)' : ''}
         </AppText>
       </View>
+
+      <ArticleAmendmentNotices
+        items={amendments}
+        today={warsawToday()}
+        tjAddress={code.tj_eli ? eliDisplay(code.tj_eli) : null}
+      />
+      {amendmentsFailed ? (
+        <AppText variant="caption" muted>
+          Nie udało się sprawdzić, czy ten artykuł zmieniono po tekście jednolitym – sprawdź w ISAP.
+        </AppText>
+      ) : null}
 
       {hasFuture ? (
         <View style={styles.variantBox}>
@@ -207,9 +245,7 @@ function ArticleContent({
       <Sources
         links={[
           {
-            label: code.tj_eli
-              ? `Tekst jednolity ${consolidatedTextLabel(eliDisplay(code.tj_eli), code.valid_from ? formatDatePl(code.valid_from) : null)} w ISAP`
-              : 'Tekst jednolity w ISAP',
+            label: tjLabel ? `Tekst jednolity ${tjLabel} w ISAP` : 'Tekst jednolity w ISAP',
             url: tjIsap,
           },
           { label: `${code.name} – wszystkie wersje i zmiany w ISAP`, url: codeIsapUrl(code.code_eli) },
@@ -234,5 +270,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     justifyContent: 'center',
   },
+  missingNotices: { alignSelf: 'stretch' },
   nav: { flexDirection: 'row', justifyContent: 'space-between', gap: spacing.sm },
 });

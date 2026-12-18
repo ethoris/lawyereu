@@ -1,6 +1,7 @@
 // „Tekst aktu” w szczegółach aktu: tekst odczytany z PDF (RPC act_text) – nagłówki i oznaczenia (Art., §, pkt)
 // wyróżnione, przepisy nowelizowane w cudzysłowie z kreską z lewej, przypisy pod tekstem, długie teksty zwinięte.
-// Brak tekstu w bazie → „Tekst aktu jest w przygotowaniu” + linki do ISAP i PDF.
+// Brak tekstu w bazie → „Tekst aktu jest w przygotowaniu” + linki do ISAP i PDF. Działa też dla aktów spoza tabeli
+// acts (np. akty zmieniające kodeksy) – RPC act_text szuka po samym ELI.
 
 import { useMemo, useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
@@ -21,7 +22,10 @@ import { radius, spacing, useTheme } from './theme';
 const STEP_LINES = 400;
 const INDENT = 18;
 
-export function ActTextSection({ act }: { act: Act }) {
+/** Akt do pokazania tekstu: z tabeli acts albo sam ELI (isap_url = null – link do ISAP liczony z ELI). */
+type ActRef = Pick<Act, 'eli' | 'isap_url'>;
+
+export function ActTextSection({ act, outsideList = false }: { act: ActRef; outsideList?: boolean }) {
   const repo = useRepository();
   const state = useAsync(() => repo.getActText(act.eli), [repo, act.eli]);
 
@@ -45,27 +49,28 @@ export function ActTextSection({ act }: { act: Act }) {
       ) : state.data ? (
         <ActTextBody text={state.data} />
       ) : (
-        <Pending act={act} />
+        <Pending act={act} outsideList={outsideList} />
       )}
     </Section>
   );
 }
 
-function Pending({ act }: { act: Act }) {
+function Pending({ act, outsideList }: { act: ActRef; outsideList: boolean }) {
   const { colors } = useTheme();
   return (
     <View style={[styles.box, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-      <AppText variant="bodyStrong">Tekst aktu jest w przygotowaniu</AppText>
+      <AppText variant="bodyStrong">{outsideList ? 'Nie mamy tekstu tego aktu' : 'Tekst aktu jest w przygotowaniu'}</AppText>
       <AppText variant="caption" muted>
-        Tekst pobieramy z Dziennika Ustaw zwykle w ciągu doby od ogłoszenia. Do tego czasu możesz go przeczytać w ISAP
-        albo w pliku PDF.
+        {outsideList
+          ? 'Przeczytasz go w ISAP albo w pliku PDF z Dziennika Ustaw.'
+          : 'Tekst pobieramy z Dziennika Ustaw zwykle w ciągu doby od ogłoszenia. Do tego czasu możesz go przeczytać w ISAP albo w pliku PDF.'}
       </AppText>
       <FallbackLinks act={act} />
     </View>
   );
 }
 
-function FallbackLinks({ act }: { act: Act }) {
+function FallbackLinks({ act }: { act: ActRef }) {
   const isap = act.isap_url ?? isapUrlFromEli(act.eli);
   const pdf = eliPdfUrl(act.eli);
   return (

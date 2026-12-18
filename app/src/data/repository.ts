@@ -1,10 +1,11 @@
 // Interfejs warstwy danych. Dwie implementacje: Supabase (produkcja) i mock (dane z data/samples/).
 // Ekrany korzystają wyłącznie z tego interfejsu (przez useRepository()).
 
-import type {
+import type { ActCodeAmendment,
   Act,
   ActReference,
   ActText,
+  CodeAmendment,
   CodeArticle,
   CodeExplanation,
   CodeSearchHit,
@@ -99,6 +100,13 @@ export interface Repository {
   searchCode(codeEli: string, query: string, limit?: number): Promise<CodeSearchHit[]>;
   /** Objaśnienia oficjalne i orzecznictwo dla artykułu (i jego części). */
   listArticleExplanations(codeEli: string, articlePath: string): Promise<CodeExplanation[]>;
+  /**
+   * Akty zmieniające kodeks po bieżącym tekście jednolitym (RPC code_amendments), od najwcześniej wchodzących
+   * w życie (bez daty – na końcu). Pusta tablica – brak zmian albo nieznany kodeks.
+   */
+  listCodeAmendments(codeEli: string): Promise<CodeAmendment[]>;
+  /** Kodeksy zmieniane przez dany akt (tabela code_amendments) – tytuł i daty aktu spoza „Weszło”. */
+  listAmendmentsByAct(actEli: string): Promise<ActCodeAmendment[]>;
 
   // --- Dane użytkownika (sesja anonimowa; w trybie mock – w pamięci) ---
 

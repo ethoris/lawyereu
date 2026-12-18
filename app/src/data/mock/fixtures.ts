@@ -4,7 +4,18 @@
 // Tekst aktu (act_texts.json) mają tylko DU/2026/1656 i DU/2026/1657 – odczytany z PDF w data/samples/eli/ tym samym
 // czyszczeniem co w backendzie; pozostałe akty pokazują stan „Tekst aktu jest w przygotowaniu”.
 
-import type { Act, ActReference, ActText, CodeExplanation, CodeListItem, Process, ProcessStage, Topic } from '../types';
+import type {
+  Act,
+  ActReference,
+  ActText,
+  CodeAmendment,
+  CodeExplanation,
+  CodeListItem,
+  Process,
+  ProcessStage,
+  Topic,
+} from '../types';
+import { mockCodeAmendments } from './mockAmendments';
 import { expandUnits, type CompactUnit, type MockCode } from './mockCodes';
 import actReferences from './fixtures/act_references.json';
 import actTexts from './fixtures/act_texts.json';
@@ -32,6 +43,8 @@ export interface Fixtures {
   codeTexts: Record<string, MockCode>;
   /** Orzecznictwo (i objaśnienia oficjalne, jeśli są) do fragmentu Kodeksu pracy. */
   codeExplanations: (CodeExplanation & { code_eli: string })[];
+  /** Zmiany po tekście jednolitym, wg code_eli – dane ilustracyjne (mockAmendments.ts). */
+  codeAmendments: Readonly<Record<string, CodeAmendment[]>>;
 }
 
 function mockCode(file: { code_eli: string; fragment: string; units: unknown[] }, list: CodeListItem[]): MockCode {
@@ -55,4 +68,5 @@ export const fixtures: Fixtures = {
   codes: codeList,
   codeTexts: { [codeKp.code_eli]: mockCode(codeKp, codeList) },
   codeExplanations: codeExplanations as unknown as (CodeExplanation & { code_eli: string })[],
+  codeAmendments: mockCodeAmendments,
 };

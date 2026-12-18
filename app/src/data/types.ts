@@ -239,6 +239,9 @@ export interface CaseLawDetails {
   case_numbers?: string[];
   referenced_paths?: string[];
   keywords?: string[];
+  /** Tylko oficjalne objaśnienia (scripts/official-sync.ts): urząd i data sprawdzenia linku. */
+  publisher?: string;
+  checked_at?: string;
 }
 
 /** Objaśnienie przepisu z bazy: oficjalne (link + tytuł + jedno zdanie) albo orzeczenie z SAOS. */
@@ -255,3 +258,43 @@ export interface CodeExplanation {
 }
 
 export const EXPLANATION_COLUMNS = 'id,kind,path,content_hash,title,content,source_url,details,generated_at';
+
+// ---------------------------------------------------------------------------
+// Zmiany kodeksu po tekście jednolitym (supabase/migrations/20261218150000_code_amendments.sql, RPC code_amendments)
+// ---------------------------------------------------------------------------
+
+export type AmendmentOp = 'change' | 'add' | 'repeal';
+
+/** Artykuł kodeksu zmieniany przez akt. article – numer jak w ścieżce po 'art=' ('22^1', '18^3a', '607ya'). */
+export interface AmendedArticle {
+  article: string;
+  op: AmendmentOp;
+  /** Numer rozpoznany pewnie (jest w tekście kodeksu albo zgadza się z nowym brzmieniem). */
+  resolved: boolean;
+}
+
+/**
+ * Akt zmieniający kodeks, którego zmian nie ma jeszcze w bieżącym tekście jednolitym (ISAP: „Nowelizacje po tekście
+ * jednolitym”). Może już obowiązywać (entry_into_force w przeszłości) albo wejść w życie później.
+ */
+/** Zmiana kodeksu widziana od strony aktu zmieniającego (ekran aktu spoza „Weszło”). */
+export interface ActCodeAmendment extends CodeAmendment {
+  code_eli: string;
+}
+
+export interface CodeAmendment {
+  act_eli: string;
+  act_title: string;
+  /** Data aktu („z dnia …”). */
+  act_date: IsoDate | null;
+  /** Data ogłoszenia w Dzienniku Ustaw. */
+  announcement_date: IsoDate | null;
+  /** Wejście w życie aktu (część przepisów może wejść później). */
+  entry_into_force: IsoDate | null;
+  articles: AmendedArticle[];
+  /** parsed – artykuły rozpoznane; not_found / no_text – nie rozpoznano (brak przepisu zmieniającego / brak tekstu). */
+  status: 'parsed' | 'not_found' | 'no_text';
+  /** Strona aktu w API ELI. */
+  source_url: string;
+  fetched_at: string;
+}

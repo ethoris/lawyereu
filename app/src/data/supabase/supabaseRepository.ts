@@ -26,6 +26,8 @@ import {
   type Act,
   type ActReference,
   type ActText,
+  type ActCodeAmendment,
+  type CodeAmendment,
   type CodeArticle,
   type CodeExplanation,
   type CodeSearchHit,
@@ -253,6 +255,21 @@ export class SupabaseRepository implements Repository {
       .order('generated_at', { ascending: false })
       .limit(50);
     return unwrap(result) as unknown as CodeExplanation[];
+  }
+
+  async listCodeAmendments(codeEli: string): Promise<CodeAmendment[]> {
+    // RPC z migracji 20261218150000_code_amendments.sql (posortowane po entry_into_force).
+    const result = await this.db.rpc('code_amendments', { p_code_eli: codeEli });
+    return (unwrapMaybe(result) as unknown as CodeAmendment[] | null) ?? [];
+  }
+
+  async listAmendmentsByAct(actEli: string): Promise<ActCodeAmendment[]> {
+    const result = await this.db
+      .from('code_amendments')
+      .select('code_eli,act_eli,act_title,act_date,announcement_date,entry_into_force,articles,status,source_url,fetched_at')
+      .eq('act_eli', actEli)
+      .order('code_eli');
+    return unwrap(result) as unknown as ActCodeAmendment[];
   }
 
   // --- Dane użytkownika. Tabele nie mają domyślnego user_id = auth.uid(), więc podajemy go jawnie

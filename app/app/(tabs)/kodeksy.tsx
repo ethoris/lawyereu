@@ -1,4 +1,5 @@
-// „Kodeksy”: lista kodeksów z informacją o tekście jednolitym, z którego pochodzi tekst, i datą pobrania.
+// „Kodeksy”: lista kodeksów z informacją o tekście jednolitym, z którego pochodzi tekst, datą pobrania i liczbą
+// nowelizacji ogłoszonych po tekście jednolitym (RPC code_amendments – jedno zapytanie na kodeks, 8 równolegle).
 
 import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 
@@ -6,6 +7,7 @@ import { useDataSource, useRepository } from '@/src/data/DataProvider';
 import { useAsync } from '@/src/data/hooks';
 import { fixtures } from '@/src/data/mock/fixtures';
 import type { CodeListItem } from '@/src/data/types';
+import { amendmentsCountLabel } from '@/src/lib/amendments';
 import { articlesLabel, consolidatedTextLabel } from '@/src/lib/codeText';
 import { formatDatePl, formatDateTimePl } from '@/src/lib/dates';
 import { eliDisplay } from '@/src/lib/eli';
@@ -19,7 +21,21 @@ export default function KodeksyScreen() {
   const repo = useRepository();
   const { config } = useDataSource();
   const { colors } = useTheme();
-  const state = useAsync(() => repo.listCodes(), [repo]);
+  const state = useAsync(async () => {
+    const list = await repo.listCodes();
+    // Liczba zmian to dodatek: błąd przy jednym kodeksie → bez licznika (null), lista działa dalej.
+    const counts = await Promise.all(
+      list.map((c) =>
+        c.tj_eli
+          ? repo.listCodeAmendments(c.code_eli).then(
+              (a) => a.length,
+              () => null,
+            )
+          : Promise.resolve(null),
+      ),
+    );
+    return list.map((code, i) => ({ code, amendments: counts[i] ?? null }));
+  }, [repo]);
 
   if (state.loading) return <LoadingView />;
   if (state.error) return <ErrorView error={state.error} onRetry={state.refresh} />;
@@ -37,10 +53,11 @@ export default function KodeksyScreen() {
         orzecznictwo sądów i oficjalne objaśnienia urzędów.
       </AppText>
       {codes.length === 0 ? <EmptyView title="Brak kodeksów" text="Lista kodeksów jest jeszcze pusta." /> : null}
-      {codes.map((code) => (
+      {codes.map(({ code, amendments }) => (
         <CodeCard
           key={code.code_eli}
           code={code}
+          amendments={amendments}
           mockWithoutText={config.kind === 'mock' && !fixtures.codeTexts[code.code_eli]}
         />
       ))}
@@ -48,7 +65,16 @@ export default function KodeksyScreen() {
   );
 }
 
-function CodeCard({ code, mockWithoutText }: { code: CodeListItem; mockWithoutText: boolean }) {
+function CodeCard({
+  code,
+  amendments,
+  mockWithoutText,
+}: {
+  code: CodeListItem;
+  /** Liczba aktów zmieniających po tekście jednolitym; null – nie wiadomo. */
+  amendments: number | null;
+  mockWithoutText: boolean;
+}) {
   const { colors } = useTheme();
   const tj = code.tj_eli
     ? consolidatedTextLabel(eliDisplay(code.tj_eli), code.valid_from ? formatDatePl(code.valid_from) : null)
@@ -56,7 +82,9 @@ function CodeCard({ code, mockWithoutText }: { code: CodeListItem; mockWithoutTe
   return (
     <Card
       href={codeScreenPath(code.slug)}
-      accessibilityLabel={`${code.name}${tj ? `, tekst jednolity ${tj}` : ''}`}
+      accessibilityLabel={`${code.name}${tj ? `, tekst jednolity ${tj}` : ''}${
+        amendments ? `, ${amendmentsCountLabel(amendments)} po tekście jednolitym` : ''
+      }`}
     >
       <View style={styles.titleRow}>
         <AppText variant="heading" style={styles.title}>
@@ -76,6 +104,11 @@ function CodeCard({ code, mockWithoutText }: { code: CodeListItem; mockWithoutTe
           Tekst kodeksu nie został jeszcze pobrany.
         </AppText>
       )}
+      {amendments ? (
+        <AppText variant="caption" color={colors.noticeText}>
+          ● Po tekście jednolitym: {amendmentsCountLabel(amendments)} (tych zmian nie ma jeszcze w tekście).
+        </AppText>
+      ) : null}
       {code.fetched_at ? (
         <AppText variant="caption" muted>
           Pobrano: {formatDateTimePl(code.fetched_at)}

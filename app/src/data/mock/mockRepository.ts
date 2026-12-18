@@ -18,6 +18,8 @@ import type {
   Act,
   ActReference,
   ActText,
+  ActCodeAmendment,
+  CodeAmendment,
   CodeArticle,
   CodeExplanation,
   CodeSearchHit,
@@ -30,6 +32,7 @@ import type {
   WatchedItems,
 } from '../types';
 import { fixtures, type Fixtures } from './fixtures';
+import { sortAmendments } from './mockAmendments';
 import { mockArticle, mockSearch, mockToc } from './mockCodes';
 
 const byPublishedDesc = (a: Act, b: Act): number =>
@@ -233,6 +236,18 @@ export class MockRepository implements Repository {
         .map(({ code_eli: _c, ...e }) => e)
         .sort((a, b) => b.generated_at.localeCompare(a.generated_at)),
     );
+  }
+
+  listCodeAmendments(codeEli: string): Promise<CodeAmendment[]> {
+    return this.delay(sortAmendments(this.data.codeAmendments[codeEli] ?? []));
+  }
+
+  listAmendmentsByAct(actEli: string): Promise<ActCodeAmendment[]> {
+    const out: ActCodeAmendment[] = [];
+    for (const [code_eli, list] of Object.entries(this.data.codeAmendments)) {
+      for (const a of list) if (a.act_eli === actEli) out.push({ ...a, code_eli });
+    }
+    return this.delay(out.sort((a, b) => a.code_eli.localeCompare(b.code_eli)));
   }
 
   // --- Dane użytkownika w pamięci; zachowanie jak w bazie (klucze główne, kolejność, klucz obcy procesu). ---

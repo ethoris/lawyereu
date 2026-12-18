@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
 import { articleView } from '../../lib/codeText';
+import { amendmentsOfArticle } from '../../lib/amendments';
 import { buildTocTree, findArticle, visibleRows } from '../../lib/codeToc';
+import { sortAmendments } from './mockAmendments';
 import { fixtures } from './fixtures';
 import { expandUnits, mockArticle, mockSearch, mockToc, type CompactUnit } from './mockCodes';
 import { MockRepository } from './mockRepository';
@@ -104,5 +106,37 @@ describe('MockRepository – codes', () => {
     expect(toc?.code.slug).toBe('kpc');
     expect(toc?.items).toEqual([]);
     expect(await repo.getCodeToc('DU/1900/1')).toBeNull();
+  });
+});
+
+describe('MockRepository – amendments after the consolidated text', () => {
+  const repo = new MockRepository();
+
+  it('serves the illustrative Labour Code list sorted like the RPC', async () => {
+    const list = await repo.listCodeAmendments(KP);
+    expect(list.map((a) => [a.act_eli, a.entry_into_force, a.status])).toEqual([
+      ['DU/2026/9101', '2026-11-14', 'parsed'],
+      ['DU/2026/9103', '2027-01-01', 'parsed'],
+      ['DU/2026/9102', '2027-03-01', 'parsed'],
+      ['DU/2026/9104', '2027-06-01', 'not_found'],
+    ]);
+    expect(list.at(-1)!.articles).toEqual([]);
+    expect(await repo.listCodeAmendments('DU/1964/296')).toEqual([]);
+    expect(await repo.listCodeAmendments('DU/1900/1')).toEqual([]);
+  });
+
+  it('changed articles exist in the fixture text (except the added one)', async () => {
+    const list = await repo.listCodeAmendments(KP);
+    const tree = buildTocTree(mockToc(kp).items);
+    for (const a of list.flatMap((x) => x.articles)) {
+      expect(Boolean(findArticle(tree, `art=${a.article}`))).toBe(a.op !== 'add');
+    }
+    expect(amendmentsOfArticle(list, 'art=22/par=1').map((x) => x.amendment.act_eli)).toEqual(['DU/2026/9101', 'DU/2026/9102']);
+  });
+
+  it('sorts dates ascending, missing dates last, then by ELI', () => {
+    const base = (eli: string, d: string | null) => ({ ...fixtures.codeAmendments[KP]![0]!, act_eli: eli, entry_into_force: d });
+    const sorted = sortAmendments([base('DU/2026/3', null), base('DU/2026/2', '2027-01-01'), base('DU/2026/1', '2027-01-01'), base('DU/2026/4', '2026-01-01')]);
+    expect(sorted.map((a) => a.act_eli)).toEqual(['DU/2026/4', 'DU/2026/1', 'DU/2026/2', 'DU/2026/3']);
   });
 });

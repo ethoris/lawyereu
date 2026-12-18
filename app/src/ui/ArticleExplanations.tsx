@@ -82,10 +82,16 @@ export function OfficialExplanationsList({ items }: { items: readonly CodeExplan
     <View style={styles.list}>
       {items.map((item) => (
         <View key={item.id} style={[styles.item, { borderColor: colors.border, backgroundColor: colors.surface }]}>
+          {item.details?.publisher ? (
+            <AppText variant="label" muted>
+              {item.details.publisher}
+            </AppText>
+          ) : null}
           {item.title ? <AppText variant="bodyStrong">{item.title}</AppText> : null}
-          {item.content ? <AppText variant="body">{item.content}</AppText> : null}
+          {item.content ? <AppText variant="body">„{item.content}”</AppText> : null}
           <AppText variant="caption" muted>
-            Dotyczy: {pathToCitation(item.path)} · dodano {formatDatePl(item.generated_at.slice(0, 10))}
+            Dotyczy: {pathToCitation(item.path)} · link sprawdzony{' '}
+            {formatDatePl((item.details?.checked_at ?? item.generated_at).slice(0, 10))}
           </AppText>
           {item.source_url ? <ExternalLink url={item.source_url} label="Otwórz materiał urzędowy" /> : null}
         </View>
