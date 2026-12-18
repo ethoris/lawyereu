@@ -54,17 +54,16 @@ function storeWithUsers(c: ReturnType<typeof clock>, users: string[], topic = 'p
 }
 
 describe('fanOutEvents', () => {
-  it('dopasowuje gotowe zdarzenia, czekające zostawia, porzucone oznacza', async () => {
+  it('dopasowuje gotowe zdarzenia, porzucone oznacza', async () => {
     const c = clock();
     const store = storeWithUsers(c, ['u1']);
     store.subs.acts.push({ user_id: 'u2', eli: 'DU/1974/141' });
     store.addEvent(pendingEvent({ id: 1, kind: 'act_published', topics: ['praca'], amended_elis: ['DU/1974/141'] }));
-    store.addEvent(pendingEvent({ id: 2, kind: 'act_published', topics: ['praca'], content_status: 'pending', created_at: at(-HOUR).toISOString() }));
     store.addEvent(pendingEvent({ id: 3, kind: 'act_published', topics: ['praca'], source_exists: false }));
 
     const r = await fanOutEvents(store, c.now(), CFG);
 
-    expect(r).toEqual({ ready: 1, waiting: 1, dropped: 1, recipients: 2 });
+    expect(r).toEqual({ ready: 1, waiting: 0, dropped: 1, recipients: 2 });
     expect(store.log.map((l) => [l.user_id, l.event_id, l.reason])).toEqual([
       ['u1', 1, 'topic'],
       ['u2', 1, 'watched_amended'],

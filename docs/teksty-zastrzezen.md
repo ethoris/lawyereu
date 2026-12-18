@@ -2,29 +2,25 @@
 
 Jedno źródło brzmienia etykiet – aplikacja i backend muszą używać dokładnie tych tekstów.
 
-## Etykieta objaśnienia AI (wymagana przez CLAUDE.md – brzmienie dosłowne)
+Aplikacja **nie korzysta z AI** (decyzja z 2026-12-18): nie generuje streszczeń ani objaśnień przepisów.
+Pokazuje wyłącznie treści z oficjalnych źródeł – tekst aktu, urzędowy opis projektu z Sejmu, orzeczenia
+i linki do materiałów urzędowych – zawsze ze źródłem i datą pobrania.
 
-> Wolna interpretacja (AI) — nie jest poradą prawną. Sprawdź tekst przepisu lub skonsultuj się z prawnikiem.
+## Uwaga pod tekstem aktu odczytanym z PDF
 
-Pod etykietą zawsze: oznaczenie przepisu (art./§) i link „Tekst przepisu w ISAP”.
+> Tekst odczytany automatycznie z pliku PDF. Tabele, wzory i grafiki mogą wyglądać inaczej niż w oryginale –
+> wiążący jest tekst ogłoszony w Dzienniku Ustaw.
 
-## Etykieta streszczenia AI (akty i projekty)
-
-> Streszczenie (AI) — może zawierać błędy i nie jest poradą prawną. Sprawdź tekst aktu.
-
-Dla projektów ustaw: „… Sprawdź tekst projektu.”
-
-Gdy streszczenie powstało z samego tytułu (`summary_details.input = 'title'`), dopisz:
-> Streszczenie na podstawie tytułu – pełny tekst nie był jeszcze dostępny.
+Pod uwagą zawsze: link do pliku PDF (źródło) i data pobrania.
 
 ## Ekran „O aplikacji”
 
 **Radar Przepisów** pokazuje, co zmienia się w polskim prawie: projekty ustaw w Sejmie, nowe akty w Dzienniku Ustaw
 i teksty kodeksów.
 
-**Aplikacja informuje, nie doradza.** Streszczenia i objaśnienia przygotowuje sztuczna inteligencja na podstawie
-tekstów przepisów. Mogą zawierać błędy lub uproszczenia. W sprawach, które mają dla Ciebie znaczenie, sprawdź tekst
-przepisu w ISAP albo skonsultuj się z prawnikiem.
+**Aplikacja informuje, nie doradza.** Teksty aktów, opisy projektów i orzeczenia pochodzą z oficjalnych źródeł.
+Teksty odczytujemy automatycznie z plików PDF, więc mogą różnić się od oryginału układem lub drobnymi błędami.
+W sprawach, które mają dla Ciebie znaczenie, sprawdź tekst przepisu w ISAP albo skonsultuj się z prawnikiem.
 
 **Źródła danych**
 - Projekty ustaw i Dziennik Ustaw – API Sejmu RP (api.sejm.gov.pl), dane publiczne.
@@ -33,7 +29,7 @@ przepisu w ISAP albo skonsultuj się z prawnikiem.
 
 Przy każdej informacji podajemy źródło i datę pobrania. Dane odświeżamy codziennie rano.
 
-**Neutralność.** Streszczenia projektów ustaw opisują, co projekt zmienia – bez ocen politycznych.
+**Neutralność.** Opisy projektów ustaw pochodzą z Sejmu. Nie dodajemy do nich ocen ani komentarzy.
 
 **Prywatność.** Aplikacja nie wymaga konta. [Link do polityki prywatności]
 

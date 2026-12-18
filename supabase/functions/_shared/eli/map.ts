@@ -32,7 +32,7 @@ export function eliApiUrl(eli: string): string {
 const emptyToNull = (v: string | null | undefined): string | null => (v === undefined || v === '' ? null : v);
 
 /**
- * Akt z API → wiersz `acts`. Kolumny topics/topics_source/summary_* nie są ustawiane (liczone później).
+ * Akt z API → wiersz `acts`. Kolumny topics/topics_source nie są ustawiane (liczone później).
  * `fetchedAt` – gdy podany, trafia do fetched_at (przy upsercie trzeba go podać, bo default now()
  * działa tylko przy insercie).
  */

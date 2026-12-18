@@ -474,11 +474,6 @@
     },
     "notify": {
       "verify_jwt": false
-    },
-    // Wywoływana z aplikacji z JWT użytkownika (anonimowego) – weryfikuje go withSupabase({ auth: 'user' })
-    // przez JWKS (klucze podpisu JWT); platformowe verify_jwt obsługuje tylko starsze tokeny HS256.
-    "explain": {
-      "verify_jwt": false
     }
   },
 

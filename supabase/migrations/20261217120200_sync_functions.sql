@@ -4,7 +4,7 @@
 -- - etapy procesu mają ordinal zależny od pozycji w drzewie, a API potrafi wstawić etap w środek –
 --   trzeba usunąć stare etapy i wstawić nowe w jednej transakcji;
 -- - odwołania aktu (references) też mogą zniknąć – zastępujemy cały zestaw.
--- Kolumny AI (summary_*, topics*) NIE są tu nadpisywane – wypełnia je osobny krok.
+-- Kolumny topics* NIE są tu nadpisywane – ustawia je osobny krok (słowa kluczowe / wzorce w tytule).
 
 create or replace function public.sync_process(p jsonb, stages jsonb)
 returns void
@@ -15,17 +15,15 @@ as $$
 begin
   insert into public.processes as t (
     term, number, title, title_final, document_type, document_type_enum, passed,
-    current_step, closed_outcome, closed_kind, eli, urgency_status,
-    process_start_date, closure_date, change_date, source_url, raw, fetched_at, summary_status
+    current_step, closed_outcome, closed_kind, eli, urgency_status, description,
+    process_start_date, closure_date, change_date, source_url, raw, fetched_at
   ) values (
     (p->>'term')::int, p->>'number', p->>'title', p->>'title_final', p->>'document_type',
     p->>'document_type_enum', (p->>'passed')::boolean,
     coalesce((p->>'current_step')::public.legislative_step, 'submitted'),
-    p->>'closed_outcome', p->>'closed_kind', p->>'eli', p->>'urgency_status',
+    p->>'closed_outcome', p->>'closed_kind', p->>'eli', p->>'urgency_status', p->>'description',
     (p->>'process_start_date')::date, (p->>'closure_date')::date, (p->>'change_date')::timestamptz,
-    p->>'source_url', p->'raw', coalesce((p->>'fetched_at')::timestamptz, now()),
-    -- streszczamy tylko projekty ustaw; uchwały, wnioski, informacje rządowe – pomijamy
-    case when p->>'document_type_enum' = 'BILL' then 'pending' else 'skipped' end
+    p->>'source_url', p->'raw', coalesce((p->>'fetched_at')::timestamptz, now())
   )
   on conflict (term, number) do update set
     title = excluded.title,
@@ -39,6 +37,7 @@ begin
     closed_kind = case when p ? 'closed_kind' then excluded.closed_kind else t.closed_kind end,
     eli = excluded.eli,
     urgency_status = excluded.urgency_status,
+    description = excluded.description,
     process_start_date = excluded.process_start_date,
     closure_date = excluded.closure_date,
     change_date = excluded.change_date,
@@ -84,7 +83,7 @@ begin
     coalesce((a->>'has_html')::boolean, false), coalesce((a->>'has_pdf')::boolean, false),
     a->>'source_url', a->>'isap_url', (a->>'change_date')::timestamptz, a->'raw',
     coalesce((a->>'fetched_at')::timestamptz, now()),
-    -- treść i streszczenie tylko dla świeżych aktów; stare akty pojawiają się w zmianach np. po uchyleniu
+    -- tekst z PDF tylko dla świeżych aktów; stare akty pojawiają się w zmianach np. po uchyleniu
     case when (a->>'announcement_date')::date >= current_date - 60 then 'pending' else 'skipped' end
   )
   on conflict (eli) do update set
@@ -150,38 +149,10 @@ as $$
   returning a.*;
 $$;
 
-create or replace function public.claim_next_process_summary(
-  max_attempts int default 3,
-  stale_after interval default interval '15 minutes'
-)
-returns setof public.processes
-language sql
-security invoker
-set search_path = ''
-as $$
-  update public.processes p
-     set summary_status = 'processing',
-         summary_attempts = p.summary_attempts + 1,
-         summary_claimed_at = now()
-   where (p.term, p.number) = (
-     select c.term, c.number
-       from public.processes c
-      where (c.summary_status = 'pending')
-         or (c.summary_status = 'failed' and c.summary_attempts < max_attempts)
-         or (c.summary_status = 'processing' and c.summary_claimed_at < now() - stale_after and c.summary_attempts < max_attempts)
-      order by c.process_start_date desc nulls last, c.number
-      limit 1
-      for update skip locked
-   )
-  returning p.*;
-$$;
-
 -- Tylko backend (service_role) może wywoływać funkcje zapisu.
 revoke execute on function public.sync_process(jsonb, jsonb) from public, anon, authenticated;
 revoke execute on function public.sync_act(jsonb, jsonb) from public, anon, authenticated;
 grant execute on function public.sync_process(jsonb, jsonb) to service_role;
 grant execute on function public.sync_act(jsonb, jsonb) to service_role;
 revoke execute on function public.claim_next_act_text(int, interval) from public, anon, authenticated;
-revoke execute on function public.claim_next_process_summary(int, interval) from public, anon, authenticated;
 grant execute on function public.claim_next_act_text(int, interval) to service_role;
-grant execute on function public.claim_next_process_summary(int, interval) to service_role;

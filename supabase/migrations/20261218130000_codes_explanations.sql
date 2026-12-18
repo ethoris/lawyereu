@@ -1,5 +1,5 @@
 -- Etap 3: kodeksy (warstwa 3) i objaśnienia.
--- Zob. docs/decyzje/001-teksty-aktow-z-pdf.md, supabase/functions/_shared/codes/parse.ts, _shared/explain/.
+-- Zob. docs/decyzje/001-teksty-aktow-z-pdf.md, supabase/functions/_shared/codes/parse.ts, _shared/saos/.
 
 -- ---------------------------------------------------------------------------
 -- codes: katalog kodeksów (lista w aplikacji, skrypt codes:sync, SAOS)
@@ -110,78 +110,12 @@ revoke execute on function public.save_code_version(jsonb, jsonb) from public, a
 grant execute on function public.save_code_version(jsonb, jsonb) to service_role;
 
 -- ---------------------------------------------------------------------------
--- explanations: szczegóły, wersja promptu, unikalność (cache objaśnień AI, orzeczenia bez duplikatów)
+-- explanations: szczegóły i unikalność (orzeczenia bez duplikatów)
 -- ---------------------------------------------------------------------------
 
 alter table public.explanations
-  add column details jsonb,                -- ai: {key_points[], article_ref, …}; case_law: {court, case_number, judgment_date, …}
-  add column prompt_version text;          -- ai: wersja promptu (do przeliczenia po jej zmianie)
+  add column details jsonb;                -- case_law: {court, case_number, judgment_date, …}
 
--- Jedno objaśnienie AI na treść przepisu i wersję promptu – równoległe żądania nie tworzą duplikatów.
-create unique index explanations_ai_unique_idx
-  on public.explanations (code_eli, path, content_hash, prompt_version) where kind = 'ai';
 -- Jedno orzeczenie (URL) na przepis.
 create unique index explanations_case_law_unique_idx
   on public.explanations (code_eli, path, source_url) where kind = 'case_law';
-
--- ---------------------------------------------------------------------------
--- Limit kosztów objaśnień AI: nowe generacje na użytkownika i łącznie na dobę (Europe/Warsaw).
--- Trafienia w cache nie liczą się do limitu.
--- ---------------------------------------------------------------------------
-
-create table public.explain_usage (
-  user_id     uuid not null,  -- bez FK: delete_my_data() przenosi dzisiejsze zużycie do koszyka (nil UUID), resztę kasuje
-  day         date not null,
-  generations int  not null default 0,
-  primary key (user_id, day)
-);
-
--- Dane wewnętrzne: RLS bez polityk = dostęp tylko z backendu (service role).
-alter table public.explain_usage enable row level security;
-
--- Zwraca true i zapisuje zużycie, jeśli użytkownik i cały serwis mieszczą się w limitach.
-create or replace function public.consume_explain_quota(p_user uuid, p_user_limit int, p_global_limit int)
-returns boolean
-language plpgsql
-security invoker
-set search_path = ''
-as $$
-declare
-  today date := (now() at time zone 'Europe/Warsaw')::date;
-  total int;
-  used int;
-begin
-  -- serializacja w obrębie transakcji – limit globalny liczony dokładnie przy równoległych żądaniach
-  perform pg_advisory_xact_lock(hashtext('explain_quota'));
-  select coalesce(sum(generations), 0) into total from public.explain_usage where day = today;
-  if total >= p_global_limit then
-    return false;
-  end if;
-
-  insert into public.explain_usage as e (user_id, day, generations)
-  values (p_user, today, 1)
-  on conflict (user_id, day) do update
-    set generations = e.generations + 1
-    where e.generations < p_user_limit
-  returning generations into used;
-
-  return used is not null;
-end;
-$$;
-
--- Zwrot jednostki limitu, gdy generacja się nie udała (błąd API, odmowa modelu).
-create or replace function public.refund_explain_quota(p_user uuid)
-returns void
-language sql
-security invoker
-set search_path = ''
-as $$
-  update public.explain_usage
-     set generations = greatest(generations - 1, 0)
-   where user_id = p_user and day = (now() at time zone 'Europe/Warsaw')::date;
-$$;
-
-revoke execute on function public.consume_explain_quota(uuid, int, int) from public, anon, authenticated;
-revoke execute on function public.refund_explain_quota(uuid) from public, anon, authenticated;
-grant execute on function public.consume_explain_quota(uuid, int, int) to service_role;
-grant execute on function public.refund_explain_quota(uuid) to service_role;

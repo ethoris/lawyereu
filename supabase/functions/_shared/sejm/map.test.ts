@@ -8,6 +8,7 @@ describe('processToRow', () => {
   it('szczegóły 258 → wiersz processes', () => {
     const p = loadProcess('258');
     const row = processToRow(p, { fetchedAt });
+    expect(p.description).toMatch(/^projekt dotyczy/);
     expect(row).toEqual({
       term: 10,
       number: '258',
@@ -21,6 +22,7 @@ describe('processToRow', () => {
       closed_kind: null,
       eli: 'DU/2026/1686',
       urgency_status: 'NORMAL',
+      description: p.description,
       process_start_date: '2024-01-22',
       closure_date: '2026-11-19',
       change_date: '2026-12-16T08:24:41.000Z',

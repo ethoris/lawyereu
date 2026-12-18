@@ -10,11 +10,9 @@ Sekrety tylko w zmiennych środowiskowych (nigdy w argumentach ani w plikach w r
 |---|---|---|
 | `SUPABASE_URL` | wszystkie (poza `--dry-run` w `codes:sync`) | lokalnie `http://127.0.0.1:54321` |
 | `SUPABASE_SECRET_KEY` | wszystkie (poza `--dry-run` w `codes:sync`) | klucz `sb_secret_…` – omija RLS |
-| `ANTHROPIC_API_KEY` | `queue:deferred` | płatne wywołania (Haiku) |
-| `SUMMARY_MODEL`, `DAILY_SUMMARY_LIMIT` | `queue:deferred` | opcjonalne, jak w `process-queue` |
 
 Przed pierwszym uruchomieniem: migracja `supabase/migrations/20261218130000_codes_explanations.sql`
-(tabela `codes`, RPC `save_code_version`, kolumny `explanations.details/prompt_version`, limit objaśnień).
+(tabela `codes`, RPC `save_code_version`, kolumna `explanations.details`).
 
 ## `npm run codes:sync -- [kp kc …] [--dry-run]`
 
@@ -33,9 +31,8 @@ jedna transakcja, przełącza `is_current`).
 ## `npm run queue:deferred -- [--limit=20] [--dry-run]`
 
 Kończy akty, które kolejka `process-queue` odłożyła (`acts.text_status = 'deferred'`, PDF za duży na Edge
-Function): ta sama funkcja `processAct`, ale bez limitu rozmiaru PDF. **Każdy akt to jedno płatne streszczenie AI**
-– stąd `--limit` (domyślnie 20) i wspólny z kolejką dzienny limit `DAILY_SUMMARY_LIMIT`.
-`--dry-run` tylko wypisuje akty.
+Function): ta sama funkcja `processAct` (PDF → Storage → tekst w `source_texts`), ale bez limitu rozmiaru PDF.
+`--limit` (domyślnie 20) ogranicza liczbę aktów na uruchomienie. `--dry-run` tylko wypisuje akty.
 
 ## `npm run saos:sync -- kp [--articles=22,22^1] [--max-articles=10] [--per-article=5] [--dry-run]`
 

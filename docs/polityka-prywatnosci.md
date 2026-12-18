@@ -18,7 +18,6 @@ Przetwarzamy wyłącznie:
 | Anonimowy identyfikator użytkownika (losowy, nadawany przy pierwszym uruchomieniu) | zapamiętanie Twoich ustawień | art. 6 ust. 1 lit. b RODO (świadczenie usługi) |
 | Wybrane tematy i obserwowane akty / projekty | dopasowanie treści i powiadomień | art. 6 ust. 1 lit. b RODO |
 | Token powiadomień push (Expo, Google, Apple) | wysyłanie powiadomień, na które się zgodzisz | art. 6 ust. 1 lit. a RODO (zgoda w systemie telefonu) |
-| Liczba zamówionych objaśnień AI na dobę | limit kosztów usługi | art. 6 ust. 1 lit. f RODO (prawnie uzasadniony interes) |
 
 Nie zbieramy lokalizacji, kontaktów, zdjęć ani danych o innych aplikacjach. Nie używamy reklam ani narzędzi śledzących.
 
@@ -26,8 +25,6 @@ Nie zbieramy lokalizacji, kontaktów, zdjęć ani danych o innych aplikacjach. N
 
 - **Supabase** (hosting bazy danych, serwery w UE – Frankfurt) – przechowywanie danych z tabeli wyżej.
 - **Expo, Google (FCM), Apple (APNs)** – dostarczanie powiadomień push (tylko token urządzenia i treść powiadomienia).
-- **Anthropic (Claude API)** – generowanie streszczeń i objaśnień. Do Anthropic trafiają **wyłącznie publiczne teksty
-  aktów prawnych**, nigdy dane użytkownika.
 
 ## 4. Jak długo przechowujemy dane
 
@@ -45,4 +42,4 @@ Usunięcie danych: [opcja „Usuń moje dane” w aplikacji / e-mail na adres ad
 ## 6. Źródła treści
 
 Teksty aktów i dane o projektach ustaw pochodzą z publicznych API Sejmu RP (api.sejm.gov.pl), orzeczenia z SAOS
-(saos.org.pl). Streszczenia i objaśnienia generowane przez AI są oznaczone i nie stanowią porady prawnej.
+(saos.org.pl). Aplikacja nie korzysta ze sztucznej inteligencji i nie udziela porad prawnych.

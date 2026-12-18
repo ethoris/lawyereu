@@ -1,5 +1,5 @@
 // Zadanie dzienne (pg_cron, 05:00 UTC): metadane nowych/zmienionych aktów DU i procesów legislacyjnych.
-// Treść PDF i streszczenia AI robi osobna funkcja kolejkowa – tutaj tylko lekkie JSON-y z API.
+// Treść PDF (→ tekst) robi osobna funkcja kolejkowa – tutaj tylko lekkie JSON-y z API.
 // Wywołanie wymaga klucza secret w nagłówku apikey (verify_jwt = false w config.jsonc).
 
 import { withSupabase } from '@supabase/server';

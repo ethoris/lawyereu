@@ -7,7 +7,7 @@ Status: **przyjęta** (2026-12-17; kierunek zaakceptowany, uzupełnienie o limic
 Od 2025 r. API ELI nie udostępnia `text.html` ani `/struct` dla nowych aktów DU – jest tylko PDF
 (zweryfikowane: 0 z 1900 aktów z 2025 r. i 0 z 1713 z 2026 r.). Dotyczy to:
 - wszystkich aktualnych tekstów jednolitych kodeksów (2025–2026),
-- nowych aktów w „Weszło” (streszczenia AI).
+- nowych aktów w „Weszło” (tekst aktu w szczegółach).
 
 Pytanie: co zapisujemy – sam PDF, wyciągnięty tekst, sparsowaną strukturę – i jak zapewnić,
 że da się wszystko odtworzyć (np. po poprawce parsera) bez ponownego ręcznego pobierania.
@@ -52,7 +52,7 @@ z zapisaną wersją narzędzia, które je wytworzyło.**
 - `id, source_file_id, extractor (np. "unpdf@3.1.0"), cleaner_version, raw_text, clean_text,
   page_offsets jsonb, extracted_at`.
 - `clean_text` = po usunięciu nagłówków stron, scaleniu przeniesień, normalizacji `[1]` → indeks górny.
-- Tekst służy też do streszczeń AI („Weszło”) – Claude dostaje tekst, nie PDF (taniej, mniej tokenów).
+- Tekst nowych aktów aplikacja pokazuje w szczegółach („Weszło”, RPC `act_text`) razem z przypisami.
 
 ### Warstwa 3 – struktura kodeksu (`code_versions` + `code_units`)
 
@@ -61,8 +61,8 @@ z zapisaną wersją narzędzia, które je wytworzyło.**
   label (np. "Art. 22¹"), path (np. "art=22^1/par=1"), ordinal, text, is_repealed, content_hash, page_from, page_to`.
 - `path` jest stabilnym kluczem artykułu między wersjami – pozwala porównać wersje (`content_hash`)
   i oznaczyć „ten artykuł zmieniono”.
-- Objaśnienia AI wiążemy z `(code_eli, path, content_hash)` – nowa wersja kodeksu z niezmienionym
-  artykułem **nie** generuje nowej interpretacji (oszczędność kosztów Claude API).
+- Objaśnienia (orzecznictwo, oficjalne) wiążemy z `(code_eli, path, content_hash)` – przeżywają nową wersję
+  kodeksu, jeśli artykuł się nie zmienił.
 
 ### Odtwarzanie
 
@@ -104,7 +104,7 @@ Edge Function ma **2 s czasu CPU na wywołanie**. Pomiar: wyciągnięcie tekstu 
 to ok. 1,6 s CPU, czyszczenie ok. 0,2 s; mała ustawa – ok. 0,3 s razem z rozgrzewką. Dlatego:
 
 - **Nowe akty** przetwarza funkcja `process-queue` (pg_cron co 2 min), **jeden akt na wywołanie**: PDF → Storage +
-  `source_files` → `source_texts` → streszczenie AI. Stan w `acts.text_status`.
+  `source_files` → `source_texts`. Stan w `acts.text_status`.
 - PDF większy niż 600 KB dostaje status `deferred` (plik jest już zapisany w Storage) – dokańcza go skrypt offline.
 - **Kodeksy** (teksty jednolite, setki stron) parsujemy **poza Edge Functions**: skryptem Node (lokalnie lub w GitHub
   Actions) z tym samym kodem z `_shared/text`, a wynik (warstwy 2–3) zapisujemy do bazy kluczem secret.

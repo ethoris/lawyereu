@@ -47,6 +47,10 @@ class FakeStore implements SyncStore {
   async setKeywordTopics(eli: string, topics: string[]) {
     this.keywordTopics.set(eli, topics);
   }
+  processTopics = new Map<string, string[]>();
+  async setProcessTopics(term: number, number: string, topics: string[]) {
+    this.processTopics.set(`${term}/${number}`, topics);
+  }
   async upsertProcess(process: ProcessRow, stages: ProcessStageRow[] | null) {
     this.processes.set(`${process.term}/${process.number}`, { process, stages });
   }
@@ -170,6 +174,7 @@ describe('syncProcesses', () => {
     const saved = store.processes.get(`10/${details.number}`)!;
     expect(saved.stages!.length).toBeGreaterThan(0);
     expect(saved.process.current_step).toBeDefined();
+    expect(store.processTopics.has(`10/${details.number}`)).toBe(true);
     expect(store.lastSuccess.get('sejm-processes')).toEqual(NOW);
   });
 

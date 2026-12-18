@@ -11,7 +11,7 @@ import { computeProgress, flattenStages, stageToStep, type ClosedKind, type Legi
 import { sejmDateTimeToIso } from './time.ts';
 import { isProcessDetails, type ProcessDetails, type ProcessHeader, type ProcessStage } from './types.ts';
 
-/** Wiersz public.processes (bez kolumn AI/tematów – te wypełnia inny etap). */
+/** Wiersz public.processes (bez tematów – te dopisuje sync/metadata.ts po wzorcach z tytułu i opisu). */
 export interface ProcessRow {
   term: number;
   number: string;
@@ -31,6 +31,8 @@ export interface ProcessRow {
   closed_kind?: ClosedKind | null;
   eli: string | null;
   urgency_status: string | null;
+  /** Urzędowy opis projektu z API Sejmu („projekt dotyczy …”) – pokazywany w aplikacji. */
+  description: string | null;
   process_start_date: string | null;
   closure_date: string | null;
   /** ISO 8601 UTC (API podaje czas Europe/Warsaw bez strefy). */
@@ -88,6 +90,7 @@ export function processToRow(process: ProcessHeader | ProcessDetails, options: M
     passed: process.passed,
     eli,
     urgency_status: process.urgencyStatus ?? null,
+    description: emptyToNull(process.description),
     process_start_date: emptyToNull(process.processStartDate),
     closure_date: emptyToNull(process.closureDate),
     change_date: sejmDateTimeToIso(process.changeDate),

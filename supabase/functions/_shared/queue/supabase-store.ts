@@ -1,15 +1,7 @@
 // QueueStore na Supabase (klient z kluczem secret – omija RLS).
 
 import type { SupabaseClient } from '@supabase/supabase-js';
-import type { TopicForPrompt } from '../ai/summarize.ts';
-import type {
-  QueuedAct,
-  QueuedProcess,
-  QueueStore,
-  SourceFileInput,
-  SourceTextInput,
-  SummaryUpdate,
-} from './process.ts';
+import type { QueuedAct, QueueStore, SourceFileInput, SourceTextInput } from './process.ts';
 
 export const ACT_FILES_BUCKET = 'act-files';
 
@@ -27,22 +19,8 @@ export function storagePath(file: Pick<SourceFileInput, 'eli' | 'text_type' | 's
 export class SupabaseQueueStore implements QueueStore {
   constructor(private readonly db: SupabaseClient) {}
 
-  async getTopicsForPrompt(): Promise<TopicForPrompt[]> {
-    return check(
-      'topics',
-      await this.db.from('topics').select('slug, name, description').order('sort_order'),
-    ) as TopicForPrompt[];
-  }
-
   async claimNextAct(): Promise<QueuedAct | null> {
     const rows = check('claim_next_act_text', await this.db.rpc('claim_next_act_text')) as QueuedAct[] | null;
-    return rows?.[0] ?? null;
-  }
-
-  async claimNextProcess(): Promise<QueuedProcess | null> {
-    const rows = check('claim_next_process_summary', await this.db.rpc('claim_next_process_summary')) as
-      | QueuedProcess[]
-      | null;
     return rows?.[0] ?? null;
   }
 
@@ -102,52 +80,17 @@ export class SupabaseQueueStore implements QueueStore {
     );
   }
 
-  async completeAct(eli: string, update: SummaryUpdate): Promise<void> {
+  async setActStatus(
+    eli: string,
+    status: 'done' | 'failed' | 'deferred' | 'skipped',
+    error: string | null,
+  ): Promise<void> {
     check(
       `acts ${eli}`,
-      await this.db.from('acts').update({ ...update, text_status: 'done', text_error: null }).eq('eli', eli),
-    );
-  }
-
-  async completeProcess(term: number, number: string, update: SummaryUpdate): Promise<void> {
-    check(
-      `processes ${term}/${number}`,
       await this.db
-        .from('processes')
-        .update({ ...update, summary_status: 'done', summary_error: null })
-        .eq('term', term)
-        .eq('number', number),
-    );
-  }
-
-  async setActStatus(eli: string, status: 'failed' | 'deferred' | 'skipped', error: string): Promise<void> {
-    check(
-      `acts ${eli}`,
-      await this.db.from('acts').update({ text_status: status, text_error: error.slice(0, 2000) }).eq('eli', eli),
-    );
-  }
-
-  async countSummariesSince(since: Date): Promise<number> {
-    const count = async (table: 'acts' | 'processes') => {
-      const res = await this.db
-        .from(table)
-        .select('*', { count: 'exact', head: true })
-        .gte('summary_generated_at', since.toISOString());
-      if (res.error) throw new Error(`${table} count: ${res.error.message}`);
-      return res.count ?? 0;
-    };
-    const [acts, processes] = await Promise.all([count('acts'), count('processes')]);
-    return acts + processes;
-  }
-
-  async setProcessStatus(term: number, number: string, status: 'failed' | 'skipped', error: string): Promise<void> {
-    check(
-      `processes ${term}/${number}`,
-      await this.db
-        .from('processes')
-        .update({ summary_status: status, summary_error: error.slice(0, 2000) })
-        .eq('term', term)
-        .eq('number', number),
+        .from('acts')
+        .update({ text_status: status, text_error: error === null ? null : error.slice(0, 2000) })
+        .eq('eli', eli),
     );
   }
 }

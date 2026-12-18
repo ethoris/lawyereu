@@ -50,8 +50,6 @@ export interface PendingEvent {
   title: string | null;
   act_type: string | null;
   topics: string[];
-  /** acts.text_status albo processes.summary_status – czekamy na streszczenie i tematy od AI. */
-  content_status: string | null;
   /** ELI aktów zmienianych przez ten akt (act_references, „Akty zmienione”). */
   amended_elis: string[];
   /** ELI aktów, których to jest tekst jednolity („Tekst jednolity dla aktu”). */
@@ -164,8 +162,6 @@ export interface NotifyStore {
 export interface NotifyConfig {
   /** Ile zdarzeń rozsyłamy w jednym przebiegu. */
   eventBatch: number;
-  /** Ile czekamy na streszczenie/tematy (kolejka process-queue), zanim roześlemy zdarzenie bez nich. */
-  contentWaitMs: number;
   /** Zdarzenie starsze niż to (np. po awarii) – nie wysyłamy, nieaktualne. */
   maxEventAgeMs: number;
   /** Wpis oczekujący dłużej niż to – wygasa. */
@@ -198,7 +194,6 @@ const DAY = 24 * HOUR;
 
 export const DEFAULT_NOTIFY_CONFIG: NotifyConfig = {
   eventBatch: 500,
-  contentWaitMs: 6 * HOUR,
   maxEventAgeMs: 3 * DAY,
   maxPendingAgeMs: 3 * DAY,
   batchWindowMs: 30 * MIN,

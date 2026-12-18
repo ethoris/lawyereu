@@ -179,7 +179,7 @@ export interface EliSearchParams {
 
 /**
  * Kolumny tabeli `acts` wyliczane z odpowiedzi API. Kolumny zależne od dalszego przetwarzania
- * (topics, topics_source, summary_*) celowo pominięte – upsert nie może ich nadpisywać.
+ * (topics, topics_source) celowo pominięte – upsert nie może ich nadpisywać.
  */
 export interface ActRow {
   eli: string;
@@ -224,6 +224,8 @@ export interface ActReferenceRow {
 export interface TopicKeywords {
   slug: string;
   isap_keywords: readonly string[];
+  /** Wzorce do tytułu/opisu (zob. _shared/topics.ts) – gdy słowa kluczowe nic nie dały. */
+  title_patterns?: readonly string[];
 }
 
 export interface TextFileRef {

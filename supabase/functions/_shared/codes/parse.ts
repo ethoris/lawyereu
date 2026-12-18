@@ -17,7 +17,7 @@
  *
  * Text of a content unit = its FULL text including all descendants (lines joined with "\n"), starting
  * with its own label ("Art. 22. § 1. Przez…", "§ 1. Przez…", "2) …"). An article row therefore holds
- * the whole article – what the app shows and what the AI explanation is generated from.
+ * the whole article – what the app shows.
  *
  * content_hash = sha256 (hex) of the unit text after removing footnote references ("¹⁴⁾") and
  * collapsing whitespace. Footnote numbers change in every new tekst jednolity, the wording does not –

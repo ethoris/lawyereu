@@ -49,7 +49,6 @@ export function pendingEvent(over: Partial<PendingEvent> & Pick<PendingEvent, 'k
     title: `Tytuł ${id}`,
     act_type: isAct ? 'Ustawa' : null,
     topics: [],
-    content_status: 'done',
     amended_elis: [],
     consolidated_elis: [],
     ...over,

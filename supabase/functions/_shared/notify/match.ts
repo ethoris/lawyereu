@@ -11,21 +11,16 @@ import type {
 
 export const processKey = (term: number, number: string): string => `${term}/${number}`;
 
-/** Statusy kolejki process-queue, po których akt/projekt ma już streszczenie (albo go nie dostanie). */
-const SETTLED_CONTENT = new Set(['done', 'skipped', 'deferred']);
-
 /**
- * ready – roześlij teraz; wait – czekaj na streszczenie i tematy od AI; drop – nie wysyłaj (nieaktualne).
- * Nowy akt czeka na kolejkę (wtedy push ma treść, a temat jest pewniejszy), ale najwyżej contentWaitMs.
+ * ready – roześlij teraz; drop – nie wysyłaj (nieaktualne). Tematy są znane w chwili zapisu (słowa kluczowe ISAP,
+ * wzorce w tytule), więc nie ma na co czekać; 'wait' zostaje w typie na przyszłe źródła danych.
  */
 export function eventReadiness(e: PendingEvent, now: Date, cfg: NotifyConfig): 'ready' | 'wait' | 'drop' {
   const age = now.getTime() - Date.parse(e.created_at);
   if (age > cfg.maxEventAgeMs) return 'drop';
   if (e.expires_at && Date.parse(e.expires_at) <= now.getTime()) return 'drop';
   if (!e.source_exists) return 'drop';
-  if (e.kind === 'act_entry') return 'ready';
-  if (e.content_status !== null && SETTLED_CONTENT.has(e.content_status)) return 'ready';
-  return age >= cfg.contentWaitMs ? 'ready' : 'wait';
+  return 'ready';
 }
 
 const isActEvent = (e: Pick<PendingEvent, 'kind'>) => e.kind === 'act_published' || e.kind === 'act_entry';

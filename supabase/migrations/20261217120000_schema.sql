@@ -12,8 +12,11 @@ create table public.topics (
   slug        text primary key,
   name        text not null,
   description text,
-  -- słowa kluczowe ISAP (keywords z API ELI), które przypisują akt do tematu bez AI
+  -- słowa kluczowe ISAP (keywords z API ELI), które przypisują akt do tematu
   isap_keywords text[] not null default '{}',
+  -- początki słów / fraz do dopasowania tytułu i opisu (projekty ustaw nie mają słów kluczowych ISAP);
+  -- dopasowanie od początku słowa, bez rozróżniania wielkości liter (supabase/functions/_shared/topics.ts)
+  title_patterns text[] not null default '{}',
   sort_order  int not null default 0
 );
 
@@ -43,13 +46,8 @@ create table public.acts (
   has_html          boolean not null default false,
   has_pdf           boolean not null default false,
   topics            text[] not null default '{}',
-  topics_source     text check (topics_source in ('keywords', 'ai', 'manual')),
-  summary_ai        text,
-  summary_details   jsonb,                       -- {key_changes[], affected[], input_truncated, usage}
-  summary_model     text,
-  summary_prompt_version text,
-  summary_generated_at timestamptz,
-  -- kolejka przetwarzania treści (PDF → tekst → streszczenie), po jednym akcie na wywołanie funkcji
+  topics_source     text check (topics_source in ('keywords', 'manual')),
+  -- kolejka przetwarzania treści (PDF → Storage → tekst), po jednym akcie na wywołanie funkcji
   -- (limit 2 s CPU w Edge Functions). 'deferred' = za duży na Edge Function, do skryptu offline.
   text_status       text not null default 'pending'
                     check (text_status in ('pending', 'processing', 'done', 'failed', 'deferred', 'skipped')),
@@ -115,17 +113,8 @@ create table public.processes (
   closure_date       date,                       -- koniec prac w Sejmie (NIE data publikacji)
   change_date        timestamptz,
   topics             text[] not null default '{}',
-  topics_source      text check (topics_source in ('keywords', 'ai', 'manual')),
-  summary_ai         text,
-  summary_details    jsonb,
-  summary_model      text,
-  summary_prompt_version text,
-  summary_generated_at timestamptz,
-  summary_status     text not null default 'pending'
-                     check (summary_status in ('pending', 'processing', 'done', 'failed', 'skipped')),
-  summary_attempts   int  not null default 0,
-  summary_error      text,
-  summary_claimed_at timestamptz,
+  topics_source      text check (topics_source in ('keywords', 'manual')),
+  description        text,                       -- urzędowy opis projektu z API Sejmu („projekt dotyczy …”)
   source_url         text not null,
   raw                jsonb not null,
   fetched_at         timestamptz not null default now(),
@@ -230,12 +219,11 @@ create table public.explanations (
   id            bigint generated always as identity primary key,
   code_eli      text not null,
   path          text not null,
-  content_hash  text not null,                   -- interpretacja dotyczy konkretnej treści przepisu
-  kind          text not null check (kind in ('official', 'case_law', 'ai')),
+  content_hash  text not null,                   -- treść przepisu w chwili powiązania
+  kind          text not null check (kind in ('official', 'case_law')),
   title         text,
-  content       text,                            -- dla 'official': własne jednozdaniowe streszczenie
+  content       text,                            -- 'official': własne jednozdaniowe streszczenie; 'case_law': fragment
   source_url    text,
-  model         text,                            -- dla 'ai'
   generated_at  timestamptz not null default now()
 );
 

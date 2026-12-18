@@ -12,14 +12,12 @@
     "saos:sync": "node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/saos-sync.ts"
   },
   "devDependencies": {
-    "@anthropic-ai/sdk": "1.22.0",
     "@supabase/server": "1.10.0",
     "@supabase/supabase-js": "2.120.1",
     "@types/node": "^26.6.12",
     "supabase": "3.7.0",
     "typescript": "7.0.2",
     "unpdf": "3.1.0",
-    "vitest": "5.1.2",
-    "zod": "4.6.7"
+    "vitest": "5.1.2"
   }
 }

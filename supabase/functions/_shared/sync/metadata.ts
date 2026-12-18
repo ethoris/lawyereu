@@ -1,11 +1,13 @@
 // Zadanie dzienne, część 1: metadane aktów (ELI) i procesów legislacyjnych (Sejm).
-// Tylko JSON-y z API – lekkie dla limitu CPU Edge Functions. Treść (PDF) i streszczenia
+// Tylko JSON-y z API – lekkie dla limitu CPU Edge Functions. Treść (PDF → tekst)
 // robi osobna kolejka (process-queue), po jednej pozycji na wywołanie.
 
 import type { EliClient } from '../eli/client.ts';
 import { actToRow, assignTopicsByKeywords, referencesToRows, topicKeywords } from '../eli/map.ts';
 import type { ActReferenceRow, ActRow, TopicKeywords } from '../eli/types.ts';
+import type { ProcessHeader } from '../sejm/types.ts';
 import type { SejmClient } from '../sejm/client.ts';
+import { assignTopicsByText } from '../topics.ts';
 import { processToRow, stagesToRows, type ProcessRow, type ProcessStageRow } from '../sejm/map.ts';
 
 export type SyncJob = 'eli-acts' | 'sejm-processes';
@@ -18,8 +20,10 @@ export interface SyncStore {
   finishRun(runId: number, result: RunResult): Promise<void>;
   getTopicKeywords(): Promise<TopicKeywords[]>;
   upsertAct(act: ActRow, refs: ActReferenceRow[]): Promise<void>;
-  /** Ustawia tematy ze słów kluczowych, o ile tematów nie ustawiło AI ani człowiek. */
+  /** Ustawia tematy aktu (słowa kluczowe / wzorce), o ile nie ustawił ich człowiek (topics_source 'manual'). */
   setKeywordTopics(eli: string, topics: string[]): Promise<void>;
+  /** Ustawia tematy projektu (wzorce w tytule i opisie), o ile nie ustawił ich człowiek. */
+  setProcessTopics(term: number, number: string, topics: string[]): Promise<void>;
   upsertProcess(process: ProcessRow, stages: ProcessStageRow[] | null): Promise<void>;
 }
 
@@ -46,6 +50,9 @@ export function computeSince(lastSuccess: Date | null, now: Date): Date {
   if (lastSuccess) return new Date(lastSuccess.getTime() - SINCE_MARGIN_MS);
   return new Date(now.getTime() - FIRST_RUN_DAYS * 24 * 60 * 60 * 1000);
 }
+
+const topicPatterns = (topics: readonly TopicKeywords[]) =>
+  topics.map((t) => ({ slug: t.slug, title_patterns: t.title_patterns ?? [] }));
 
 const errorMessage = (e: unknown): string => (e instanceof Error ? e.message : String(e));
 
@@ -108,7 +115,10 @@ export async function syncActs(eli: EliClient, deps: SyncDeps): Promise<RunResul
       // Lista zmian nie ma references/keywords – zawsze pobieramy szczegóły.
       const detail = await eli.getAct(change.ELI);
       await deps.store.upsertAct(actToRow(detail, fetchedAt), referencesToRows(detail));
-      await deps.store.setKeywordTopics(detail.ELI, assignTopicsByKeywords(topicKeywords(detail), topics));
+      // Najpierw słowa kluczowe ISAP; gdy nic nie trafiły (lub ich jeszcze nie ma) – wzorce w tytule.
+      const byKeywords = assignTopicsByKeywords(topicKeywords(detail), topics);
+      const assigned = byKeywords.length > 0 ? byKeywords : assignTopicsByText(detail.title, topicPatterns(topics));
+      await deps.store.setKeywordTopics(detail.ELI, assigned);
     });
 
     return {
@@ -122,6 +132,9 @@ export async function syncProcesses(sejm: SejmClient, deps: SyncDeps): Promise<R
   return runJob('sejm-processes', deps, async (since) => {
     const term = await sejm.getCurrentTerm();
     const headers = await sejm.getProcessesModifiedSince(term.num, since);
+    const patterns = topicPatterns(await deps.store.getTopicKeywords());
+    const processTopics = (p: ProcessHeader) =>
+      assignTopicsByText([p.title, p.titleFinal, p.description].filter(Boolean).join('\n'), patterns);
     const fetchedAt = (deps.now ?? (() => new Date()))();
     let missing = 0;
 
@@ -131,9 +144,11 @@ export async function syncProcesses(sejm: SejmClient, deps: SyncDeps): Promise<R
         // Zniknął między listą a szczegółami – zapisz to, co wiemy z listy (bez etapów).
         missing++;
         await deps.store.upsertProcess(processToRow(header, { fetchedAt }), null);
+        await deps.store.setProcessTopics(term.num, header.number, processTopics(header));
         return;
       }
       await deps.store.upsertProcess(processToRow(details, { fetchedAt }), stagesToRows(details));
+      await deps.store.setProcessTopics(term.num, details.number, processTopics(details));
     });
 
     return {

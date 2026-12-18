@@ -263,6 +263,32 @@ begin
 end;
 $$;
 
+-- ---------------------------------------------------------------------------
+-- Tekst aktu z Dziennika Ustaw (szczegóły „Weszło”): wyczyszczony tekst z PDF i przypisy.
+-- Tekst aktu prawnego nie jest przedmiotem prawa autorskiego (art. 4 pr. aut.) – pokazujemy go w całości.
+-- null = tekstu jeszcze nie ma (kolejka, za duży PDF albo obwieszczenie o tekście jednolitym) – wtedy link do PDF.
+-- ---------------------------------------------------------------------------
+
+create or replace function public.act_text(p_eli text)
+returns jsonb
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select jsonb_build_object(
+           'eli', f.eli, 'text_type', f.text_type, 'file_name', f.file_name,
+           'source_url', f.source_url, 'fetched_at', f.fetched_at,
+           'clean_text', t.clean_text, 'footnotes', t.footnotes,
+           'page_count', case when jsonb_typeof(t.page_offsets) = 'array'
+                              then jsonb_array_length(t.page_offsets) end)
+    from public.source_files f
+    join public.source_texts t on t.source_file_id = f.id
+   where f.eli = p_eli
+   order by t.extracted_at desc, t.id desc
+   limit 1;
+$$;
+
 revoke execute on function public.list_codes() from public;
 revoke execute on function public.code_version_info(text) from public;
 revoke execute on function public.code_toc(text) from public;
@@ -273,3 +299,5 @@ grant execute on function public.code_version_info(text) to anon, authenticated;
 grant execute on function public.code_toc(text) to anon, authenticated;
 grant execute on function public.code_article(text, text) to anon, authenticated;
 grant execute on function public.search_code(text, text, int) to anon, authenticated;
+revoke execute on function public.act_text(text) from public;
+grant execute on function public.act_text(text) to anon, authenticated;

@@ -7,34 +7,14 @@ const NOW = new Date('2026-12-18T09:00:00Z');
 const hoursAgo = (h: number) => new Date(NOW.getTime() - h * 3600_000).toISOString();
 
 describe('eventReadiness', () => {
-  it('nowy akt czeka na streszczenie z kolejki', () => {
-    const e = pendingEvent({ kind: 'act_published', content_status: 'pending', created_at: hoursAgo(1) });
-    expect(eventReadiness(e, NOW, CFG)).toBe('wait');
-    expect(eventReadiness({ ...e, content_status: 'processing' }, NOW, CFG)).toBe('wait');
-    // nieudana próba – kolejka jeszcze ponowi
-    expect(eventReadiness({ ...e, content_status: 'failed' }, NOW, CFG)).toBe('wait');
-  });
-
-  it('po streszczeniu (albo pominięciu/odłożeniu) – gotowe', () => {
-    for (const s of ['done', 'skipped', 'deferred']) {
-      const e = pendingEvent({ kind: 'act_published', content_status: s, created_at: hoursAgo(0.1) });
-      expect(eventReadiness(e, NOW, CFG)).toBe('ready');
+  it('nowe zdarzenie jest gotowe od razu (tematy znane w chwili zapisu)', () => {
+    for (const kind of ['act_published', 'process_new', 'process_step', 'process_closed'] as const) {
+      expect(eventReadiness(pendingEvent({ kind, created_at: hoursAgo(0.1) }), NOW, CFG)).toBe('ready');
     }
   });
 
-  it('kolejka stoi dłużej niż 6 h – wysyłamy bez streszczenia', () => {
-    const e = pendingEvent({ kind: 'act_published', content_status: 'pending', created_at: hoursAgo(6.5) });
-    expect(eventReadiness(e, NOW, CFG)).toBe('ready');
-  });
-
-  it('projekt czeka na streszczenie i tematy tak samo', () => {
-    const e = pendingEvent({ kind: 'process_new', content_status: 'pending', created_at: hoursAgo(1) });
-    expect(eventReadiness(e, NOW, CFG)).toBe('wait');
-    expect(eventReadiness({ ...e, content_status: 'done' }, NOW, CFG)).toBe('ready');
-  });
-
   it('„jutro wchodzi w życie” – od razu; po terminie – porzucone', () => {
-    const e = pendingEvent({ kind: 'act_entry', content_status: 'pending', expires_at: '2026-12-18T23:00:00Z' });
+    const e = pendingEvent({ kind: 'act_entry', expires_at: '2026-12-18T23:00:00Z' });
     expect(eventReadiness(e, NOW, CFG)).toBe('ready');
     expect(eventReadiness({ ...e, expires_at: '2026-12-18T08:00:00Z' }, NOW, CFG)).toBe('drop');
   });

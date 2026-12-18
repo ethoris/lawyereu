@@ -1,5 +1,5 @@
 # Zadania offline (poza limitem 2 s CPU Edge Functions) – na projekcie Supabase w chmurze.
-# Wymagane sekrety repozytorium: SUPABASE_URL, SUPABASE_SECRET_KEY; dla streszczeń: ANTHROPIC_API_KEY.
+# Wymagane sekrety repozytorium: SUPABASE_URL, SUPABASE_SECRET_KEY.
 # Bez sekretów zadania kończą się od razu (np. w forku).
 name: Zadania offline
 
@@ -21,7 +21,6 @@ jobs:
     env:
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
-      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
     steps:
       - name: Sprawdź sekrety
         id: guard
@@ -42,5 +41,5 @@ jobs:
         if: steps.guard.outputs.skip != 'true' && (github.event.schedule == '0 3 * * 1' || inputs.job == 'codes')
         run: npm run codes:sync
       - name: Odłożone akty
-        if: steps.guard.outputs.skip != 'true' && env.ANTHROPIC_API_KEY != '' && (github.event.schedule == '30 6 * * *' || inputs.job == 'deferred')
+        if: steps.guard.outputs.skip != 'true' && (github.event.schedule == '30 6 * * *' || inputs.job == 'deferred')
         run: npm run queue:deferred -- --limit=10

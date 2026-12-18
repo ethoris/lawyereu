@@ -25,17 +25,17 @@ Zasada: zanim napiszesz klienta dla jakiegoś API, wyślij zwiadowcę po prawdzi
 
 - Aplikacja: **Expo (React Native) + TypeScript**, Expo Router, powiadomienia: `expo-notifications`.
 - Backend: **Supabase** (Postgres, Edge Functions, `pg_cron` do zadania dziennego, Auth anonimowy).
-- AI w działającej aplikacji: Claude API – `claude-haiku-5-5` do kategoryzacji i streszczeń, `claude-sonnet-5-5` do objaśnień przepisów. Model trzymaj w konfiguracji, nie na sztywno w kodzie.
+- **Bez AI w działającej aplikacji** (decyzja właściciela, 2026-12-18): żadnych modeli językowych w aplikacji ani w backendzie – bez streszczeń, interpretacji i kategoryzacji przez AI. Tematy przypisujemy deterministycznie (słowa kluczowe ISAP + `topics.title_patterns`).
 - Klucze API tylko w zmiennych środowiskowych / sekretach Supabase. Nigdy w repo ani w aplikacji mobilnej.
 
 ## Twarde zasady prawne i treściowe
 
-1. **Każde objaśnienie wygenerowane przez AI** musi mieć widoczną etykietę:
-   „Wolna interpretacja (AI) — nie jest poradą prawną. Sprawdź tekst przepisu lub skonsultuj się z prawnikiem.”
-   Interpretacja zawsze podaje artykuł/paragraf i link do tekstu źródłowego w ISAP.
+1. **Pokazujemy tylko treści ze źródeł** – tekst aktu, urzędowy opis projektu z Sejmu, orzeczenia, linki do materiałów
+   urzędowych. Nie generujemy własnych interpretacji przepisów. Aplikacja informuje, nie doradza
+   (brzmienie zastrzeżeń: `docs/teksty-zastrzezen.md`).
 2. **Nie kopiujemy komentarzy prawniczych** z LEX, Legalis, blogów kancelarii ani artykułów – są chronione prawem autorskim. Wolno: link + tytuł + własne jednozdaniowe streszczenie.
 3. Wolno pobierać i pokazywać w całości: **teksty aktów prawnych i orzeczenia sądów** (nie są przedmiotem prawa autorskiego – art. 4 ustawy o prawie autorskim) oraz oficjalne materiały urzędowe.
-4. Streszczenia projektów ustaw: neutralne, bez ocen politycznych, bez przymiotników wartościujących.
+4. Opisy projektów ustaw: tylko urzędowe (Sejm), bez ocen politycznych i bez własnych komentarzy.
 5. Każda informacja ma źródło (URL/ELI) i datę pobrania.
 
 ## Konwencje
@@ -52,18 +52,21 @@ Zasada: zanim napiszesz klienta dla jakiegoś API, wyślij zwiadowcę po prawdzi
 
 - [x] Etap 0 – rozpoznanie API (zwiadowca) – 2026-12-17. Próbki w `data/samples/`, ustalenia w `data/sources.md`.
   Najważniejsze: akty DU od 2025 r. nie mają HTML ani `/struct` w API ELI – treść tylko w PDF
-  (dotyczy streszczeń „Weszło” i aktualnych tekstów jednolitych kodeksów). Parametry dat (`since`, `modifiedSince`)
+  (dotyczy tekstów aktów „Weszło” i aktualnych tekstów jednolitych kodeksów). Parametry dat (`since`, `modifiedSince`)
   wymagają formatu `yyyy-MM-ddTHH:mm:ss`.
 - [x] Etap 1 – backend: pobieranie dzienne – 2026-12-18. `daily-sync` (metadane ELI + procesy Sejmu, codziennie 05:00 UTC)
-  i `process-queue` (co 2 min: jeden akt PDF → Storage → tekst → streszczenie Haiku, jeden projekt). Sprawdzone na lokalnym
-  Supabase: 187 aktów i 63 projekty bez błędów, PDF → tekst działa. Streszczenia AI czekają na klucz `ANTHROPIC_API_KEY`.
+  i `process-queue` (co 2 min: jeden akt PDF → Storage → tekst). Sprawdzone na lokalnym Supabase: 187 aktów
+  i 65 projektów bez błędów, PDF → tekst działa.
   Lokalnie: `npx supabase start`, `npx supabase functions serve`; sekrety Vault – komentarz w migracji `..._daily_sync_cron.sql`.
 - [x] Etap 2 – aplikacja: W drodze / Weszło – 2026-12-18. `app/` (Expo SDK 58): Mój radar, W drodze, Weszło, szczegóły.
   Działa na danych przykładowych (bez `.env`) albo na Supabase (`app/.env.example`). Zapytania sprawdzone na lokalnej bazie.
 - [x] Etap 3 – Kodeksy + objaśnienia – 2026-12-18. Parser TJ z PDF (plik O; zgodność z /struct KP: 100% art. i §),
-  skrypty offline `codes:sync` / `saos:sync` / `queue:deferred` (`scripts/README.md`), funkcja `explain` (Sonnet, cache
-  po treści przepisu, limity dzienne). Aplikacja: lista kodeksów, spis treści z wyszukiwarką, artykuł z trzema warstwami
-  objaśnień. Lokalnie w bazie 8 kodeksów; generacja AI czeka na klucz.
+  skrypty offline `codes:sync` / `saos:sync` / `queue:deferred` (`scripts/README.md`). Aplikacja: lista kodeksów,
+  spis treści z wyszukiwarką, artykuł z orzecznictwem (SAOS) i oficjalnymi objaśnieniami. Lokalnie w bazie 8 kodeksów.
 - [x] Etap 4 – powiadomienia i tematy – 2026-12-18. Backend: funkcja `notify` (cron co 15 min, Expo Push, grupowanie,
   limity, cisza nocna). Aplikacja: Tematy, obserwowanie, rejestracja tokenu, historia, nawigacja z powiadomienia.
   Niesprawdzone na urządzeniu: wymaga `eas init` (projectId) i development build.
+- [x] Bez AI – 2026-12-18 (decyzja właściciela). Usunięte: streszczenia (Haiku), funkcja `explain` (Sonnet), klucz
+  `ANTHROPIC_API_KEY`, kolumny `summary_*`, limity objaśnień. Zamiast tego: „Weszło” pokazuje tekst aktu z PDF
+  (RPC `act_text`), „W drodze” – urzędowy opis projektu z Sejmu (`processes.description`), tematy projektów
+  z wzorców w tytule i opisie (`topics.title_patterns`, `_shared/topics.ts`).

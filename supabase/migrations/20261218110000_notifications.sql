@@ -3,7 +3,7 @@
 -- Przepływ (logika w supabase/functions/_shared/notify/, funkcja notify co 15 min):
 -- 1. Zdarzenia → notification_events. Zapisują je triggery (stan poprzedni ginie przy upsercie w sync_*,
 --    więc zmianę łapiemy w chwili zapisu):
---    - act_published  – nowy akt DU (wysyłany dopiero po streszczeniu z process-queue, najwyżej 6 h później),
+--    - act_published  – nowy akt DU,
 --    - process_new    – nowy projekt ustawy (BILL),
 --    - process_step   – projekt przeszedł na dalszy krok paska (current_step),
 --    - process_closed – projekt zamknięty bez publikacji (closed_kind),
@@ -269,7 +269,6 @@ select e.id, e.event_key, e.kind, e.act_eli, e.process_term, e.process_number, e
        coalesce(a.title, p.title) as title,
        a.type as act_type,
        coalesce(a.topics, p.topics, '{}') as topics,
-       coalesce(a.text_status, p.summary_status) as content_status,
        coalesce((select array_agg(distinct r.to_eli) from public.act_references r
                   where r.from_eli = e.act_eli and r.ref_type = 'Akty zmienione'), '{}') as amended_elis,
        coalesce((select array_agg(distinct r.to_eli) from public.act_references r
@@ -358,7 +357,7 @@ revoke execute on function public.notify_on_process_change() from public, anon, 
 
 -- ---------------------------------------------------------------------------
 -- Cron: funkcja notify co 15 minut (sekrety w Vault – jak daily-sync).
--- Częściej niż raz dziennie, bo akty dostają streszczenia w kolejce (process-queue) stopniowo,
+-- Częściej niż raz dziennie: zdarzenia „jutro wchodzi w życie” i grupowanie (30 min) wymagają kilku przebiegów,
 -- a potwierdzenia Expo trzeba odebrać ok. 15 min po wysyłce. Cisza nocna i limity – w kodzie funkcji.
 -- ---------------------------------------------------------------------------
 

@@ -89,7 +89,7 @@ Zweryfikowane 2026-12-17 na żywym API (`/eli/acts/search?publisher=DU&year=…`
 - 2024: wszystkie akty w próbce mają `textHTML=true`;
 - 2025 (1900 aktów) i 2026 (1713 aktów): **żaden** nie ma HTML ani `/struct` (struct → 404, text.html → 200/0 B).
 
-Wniosek: dla nowych aktów jedynym źródłem treści jest PDF. Streszczenia „Weszło” i teksty kodeksów
+Wniosek: dla nowych aktów jedynym źródłem treści jest PDF. Tekst aktów „Weszło” i teksty kodeksów
 (najnowsze teksty jednolite są z 2025–2026) trzeba budować z PDF.
 Typ `U` (plik `…Lj.pdf`) to najpewniej tekst ujednolicony ISAP (uwzględnia zmiany po obwieszczeniu) – do potwierdzenia w Etapie 3.
 

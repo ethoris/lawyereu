@@ -52,7 +52,7 @@ export class SupabaseSyncStore implements SyncStore {
   }
 
   async getTopicKeywords(): Promise<TopicKeywords[]> {
-    return check('topics', await this.db.from('topics').select('slug, isap_keywords')) as TopicKeywords[];
+    return check('topics', await this.db.from('topics').select('slug, isap_keywords, title_patterns')) as TopicKeywords[];
   }
 
   async upsertAct(act: ActRow, refs: ActReferenceRow[]): Promise<void> {
@@ -60,13 +60,25 @@ export class SupabaseSyncStore implements SyncStore {
   }
 
   async setKeywordTopics(eli: string, topics: string[]): Promise<void> {
-    // Tematy od AI lub ustawione ręcznie mają pierwszeństwo – nie nadpisujemy ich.
+    // Tematy ustawione ręcznie mają pierwszeństwo – nie nadpisujemy ich.
     check(
       `topics ${eli}`,
       await this.db
         .from('acts')
         .update({ topics, topics_source: topics.length > 0 ? 'keywords' : null })
         .eq('eli', eli)
+        .or('topics_source.is.null,topics_source.eq.keywords'),
+    );
+  }
+
+  async setProcessTopics(term: number, number: string, topics: string[]): Promise<void> {
+    check(
+      `topics ${term}/${number}`,
+      await this.db
+        .from('processes')
+        .update({ topics, topics_source: topics.length > 0 ? 'keywords' : null })
+        .eq('term', term)
+        .eq('number', number)
         .or('topics_source.is.null,topics_source.eq.keywords'),
     );
   }

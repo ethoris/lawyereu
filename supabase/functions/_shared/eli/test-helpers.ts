@@ -20,12 +20,13 @@ export function loadEliList(fileName: string): EliActList {
 export function loadSeedTopics(): TopicKeywords[] {
   const sql = readSampleText('supabase/seed.sql');
   const topics: TopicKeywords[] = [];
-  const rowRe = /\('([a-z_]+)',\s*'[^']*',\s*'[^']*',\s*array\[([^\]]*)\]/g;
+  const rowRe = /\('([a-z_]+)',\s*'[^']*',\s*'[^']*',\s*array\[([^\]]*)\],\s*array\[([^\]]*)\]/g;
   for (const m of sql.matchAll(rowRe)) {
     const slug = m[1] as string;
     const list = m[2] as string;
     const isap_keywords = [...list.matchAll(/'([^']*)'/g)].map((k) => k[1] as string);
-    topics.push({ slug, isap_keywords });
+    const title_patterns = [...(m[3] as string).matchAll(/'([^']*)'/g)].map((k) => k[1] as string);
+    topics.push({ slug, isap_keywords, title_patterns });
   }
   return topics;
 }

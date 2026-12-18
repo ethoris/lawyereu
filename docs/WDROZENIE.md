@@ -1,6 +1,7 @@
 # Wdrożenie Radaru Przepisów
 
-Kroki, których nie da się zrobić z repozytorium: wymagają kont (Supabase, Anthropic, Expo, Google Play, Apple).
+Kroki, których nie da się zrobić z repozytorium: wymagają kont (Supabase, Expo, Google Play, Apple).
+Aplikacja nie korzysta z modeli AI – nie ma kluczy ani kosztów po stronie dostawcy AI.
 Klucze trafiają wyłącznie do sekretów Supabase / EAS – nigdy do repozytorium ani do aplikacji.
 
 ## 1. Lokalnie (bez kont)
@@ -17,8 +18,8 @@ Jednorazowe wywołanie synchronizacji (klucz `SECRET_KEY` z `npx supabase status
 curl -X POST http://127.0.0.1:54321/functions/v1/daily-sync -H "apikey: <SECRET_KEY>"
 ```
 
-Streszczenia AI lokalnie: plik env poza repozytorium z `ANTHROPIC_API_KEY=...`, potem
-`npx supabase functions serve --env-file <ścieżka>`.
+Tekst nowych aktów (PDF → tekst) wyciąga `process-queue` – lokalnie wywołuj ją tak samo jak `daily-sync`
+(w chmurze robi to `pg_cron` co 2 min).
 
 ## 2. Projekt Supabase (chmura)
 
@@ -30,12 +31,8 @@ Streszczenia AI lokalnie: plik env poza repozytorium z `ANTHROPIC_API_KEY=...`, 
    npx supabase db push
    ```
    Tematy (`supabase/seed.sql`) wgraj raz przez SQL Editor (db push nie uruchamia seed).
-3. Sekrety funkcji:
-   ```bash
-   npx supabase secrets set ANTHROPIC_API_KEY=<klucz z console.anthropic.com>
-   # opcjonalnie:
-   npx supabase secrets set SUMMARY_MODEL=claude-haiku-5-5 DAILY_SUMMARY_LIMIT=300
-   ```
+3. Funkcje nie potrzebują własnych sekretów (adres i klucz projektu Supabase dostają automatycznie).
+   Opcjonalnie `EXPO_ACCESS_TOKEN` dla `notify` (zob. komentarz w `supabase/functions/notify/index.ts`).
 4. Sekrety dla harmonogramu (SQL Editor, raz):
    ```sql
    select vault.create_secret('https://<project-ref>.supabase.co', 'project_url');
@@ -60,10 +57,7 @@ SUPABASE_URL=... SUPABASE_SECRET_KEY=... npm run saos:sync -- kp --max-articles=
 ```
 
 Potem automatycznie: workflow `.github/workflows/offline-jobs.yml` (kodeksy co tydzień, odłożone duże akty
-codziennie). Sekrety repozytorium GitHub: `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `ANTHROPIC_API_KEY`.
-
-Sekrety funkcji `explain` (objaśnienia kodeksów, Sonnet): `EXPLAIN_MODEL` (domyślnie `claude-sonnet-5-5`),
-`EXPLAIN_USER_DAILY_LIMIT` (20), `EXPLAIN_GLOBAL_DAILY_LIMIT` (500) – opcjonalne.
+codziennie). Sekrety repozytorium GitHub: `SUPABASE_URL`, `SUPABASE_SECRET_KEY`.
 
 ## 4. Aplikacja mobilna (Expo / EAS)
 
@@ -77,6 +71,5 @@ Sekrety funkcji `explain` (objaśnienia kodeksów, Sonnet): `EXPLAIN_MODEL` (dom
 
 - Polityka prywatności (`docs/polityka-prywatnosci.md`) – uzupełnić dane administratora i opublikować pod stałym adresem.
 - Ekran „O aplikacji” z zastrzeżeniami (`docs/teksty-zastrzezen.md`).
-- Limity kosztów: `DAILY_SUMMARY_LIMIT` (streszczenia), limit objaśnień na użytkownika (funkcja `explain`),
-  alert budżetowy w console.anthropic.com.
+- Limity planu Supabase (rozmiar bazy i Storage – PDF-y aktów i kodeksów; wywołania Edge Functions).
 - Testy na fizycznym Androidzie i iPhonie (powiadomienia nie działają w symulatorze iOS).
