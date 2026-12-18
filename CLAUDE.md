@@ -70,3 +70,9 @@ Zasada: zanim napiszesz klienta dla jakiegoś API, wyślij zwiadowcę po prawdzi
   `ANTHROPIC_API_KEY`, kolumny `summary_*`, limity objaśnień. Zamiast tego: „Weszło” pokazuje tekst aktu z PDF
   (RPC `act_text`), „W drodze” – urzędowy opis projektu z Sejmu (`processes.description`), tematy projektów
   z wzorców w tytule i opisie (`topics.title_patterns`, `_shared/topics.ts`).
+- [x] Plan domknięty – 2026-12-18. Kodeksy: „Zmiany po tekście jednolitym” (lista ISAP + rozpoznawanie zmienianych
+  artykułów w tekście aktu, `code_amendments`, `npm run codes:amendments`; ramki przy artykułach, znaczniki w spisie)
+  i oficjalne objaśnienia (23 zweryfikowane linki urzędowe, `data/official/explanations.json`, `npm run official:sync`).
+  Czyszczenie tekstu 1.1.0 (nazwy organów, przypisy w nagłówkach). Etap 5: zastrzeżenia, polityka prywatności, CI –
+  gotowe; **niezrobione: testy na fizycznym Androidzie/iPhonie** (brak SDK na tej maszynie; wymaga `eas init`,
+  development build albo Expo Go na telefonie) oraz kroki z kontami (`docs/WDROZENIE.md`).

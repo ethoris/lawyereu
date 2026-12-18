@@ -54,6 +54,8 @@ Teksty jednolite kodeksów są za duże na limit 2 s CPU Edge Functions – prze
 ```bash
 SUPABASE_URL=https://<project-ref>.supabase.co SUPABASE_SECRET_KEY=<secret> npm run codes:sync
 SUPABASE_URL=... SUPABASE_SECRET_KEY=... npm run saos:sync -- kp --max-articles=30 --per-article=3
+SUPABASE_URL=... SUPABASE_SECRET_KEY=... npm run codes:amendments          # zmiany po tekście jednolitym
+SUPABASE_URL=... SUPABASE_SECRET_KEY=... npm run official:sync -- --check-links   # oficjalne objaśnienia
 ```
 
 Potem automatycznie: workflow `.github/workflows/offline-jobs.yml` (kodeksy co tydzień, odłożone duże akty
