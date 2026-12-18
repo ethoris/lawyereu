@@ -11,5 +11,5 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["supabase/functions/_shared/**/*.ts", "supabase/functions/*/index.ts"]
+  "include": ["supabase/functions/_shared/**/*.ts", "supabase/functions/*/index.ts", "scripts/**/*.ts"]
 }
