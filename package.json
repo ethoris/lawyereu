@@ -10,7 +10,8 @@
     "codes:sync": "node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/codes-sync.ts",
     "queue:deferred": "node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/queue-deferred.ts",
     "saos:sync": "node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/saos-sync.ts",
-    "codes:amendments": "node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/code-amendments.ts"
+    "codes:amendments": "node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/code-amendments.ts",
+    "official:sync": "node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/official-sync.ts"
   },
   "devDependencies": {
     "@supabase/server": "1.10.0",

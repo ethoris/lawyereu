@@ -25,7 +25,8 @@ linki do materiałów urzędowych). Tematy przypisuje deterministycznie: słowa 
    - tekst przepisu (z ISAP),
    - „Oficjalne objaśnienia” – linki do gov.pl/PIP/RPO, jeśli są,
    - „Orzecznictwo” – wybrane orzeczenia z SAOS powołujące ten przepis,
-   - informacja o zmianach: „Ten artykuł zmieniono aktem DU/2026/xxx, obowiązuje od …”.
+   - informacja o zmianach: „Ten artykuł zmieniono aktem DU/2026/xxx, obowiązuje od …” – z listy ISAP
+     „Nowelizacje po tekście jednolitym” i tekstu aktu zmieniającego (`code_amendments`, `npm run codes:amendments`).
 5. **Szczegóły aktu / projektu** – tekst aktu albo urzędowy opis projektu (Sejm), od kiedy, powiązania (projekt ↔ opublikowany akt), źródła.
 6. **Tematy i powiadomienia** – wybór tematów (praca, podatki, kierowcy, rodzina, mieszkanie, karne, cywilne…) i konkretnych aktów do obserwowania.
 7. **O aplikacji / Zastrzeżenia** – źródła danych, zastrzeżenia, kontakt.
@@ -64,7 +65,8 @@ Kodeksy z przed 2012 r. mają adres w formacie `WDU{rok}{nr}{poz}`. ISAP wskazuj
 
 ## Objaśnienia przepisów — dwie warstwy
 
-1. **Oficjalne** (najwyższy priorytet): materiały urzędowe – link + tytuł + jedno zdanie opisu.
+1. **Oficjalne** (najwyższy priorytet): materiały urzędowe – link + tytuł + wydawca + dosłowny lead ze strony urzędu.
+   Urzędy nie mają API, więc lista jest ręcznie zweryfikowana (`data/official/explanations.json`, `npm run official:sync`).
 2. **Orzecznictwo** (SAOS): orzeczenia powołujące dany przepis. Orzeczeń nie chroni prawo autorskie, więc można pokazać fragment uzasadnienia.
 
 Warstwy „wolnej interpretacji (AI)” nie ma – aplikacja nie korzysta z AI.
@@ -101,6 +103,7 @@ Numer kadencji Sejmu trzymaj w konfiguracji (obecnie 10).
 - `code_units` – code_version_id, parent_id, unit_type, label, path (np. `art=22^1/par=1`), text, is_repealed, content_hash
   (warstwy PDF → tekst → struktura, każda odtwarzalna z poprzedniej – zob. `docs/decyzje/001-teksty-aktow-z-pdf.md`)
 - `explanations` – code_eli, path, content_hash (zamiast code_unit_id – interpretacja przeżywa nową wersję kodeksu, jeśli artykuł się nie zmienił), kind (`official` | `case_law`), content, source_url
+- `code_amendments` – code_eli, tj_eli, act_eli, entry_into_force, articles [{article, op, resolved}], status (zmiany po tekście jednolitym)
 - `topics`, `user_topics`, `user_watched_acts`, `push_tokens`
 
 ---

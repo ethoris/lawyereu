@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       job:
-        description: 'codes | deferred | amendments'
+        description: 'codes | deferred | amendments | official'
         required: true
         default: codes
 
@@ -46,3 +46,6 @@ jobs:
       - name: Zmiany kodeksów po tekście jednolitym
         if: steps.guard.outputs.skip != 'true' && (github.event_name == 'schedule' || inputs.job == 'codes' || inputs.job == 'amendments')
         run: npm run codes:amendments
+      - name: Oficjalne objaśnienia (linki urzędowe)
+        if: steps.guard.outputs.skip != 'true' && (github.event.schedule == '0 3 * * 1' || inputs.job == 'codes' || inputs.job == 'official')
+        run: npm run official:sync -- --check-links

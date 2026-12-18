@@ -42,6 +42,15 @@ i uchylane artykuły (`_shared/codes/amendments.ts`, cytowane nowe brzmienie jes
 - Już przetworzone akty (ten sam tekst jednolity i `AMENDMENT_PARSER_VERSION`) są pomijane; `--force` – wszystkie.
 - Uruchamiać po `codes:sync`. W GitHub Actions: codziennie i po kodeksach.
 
+## `npm run official:sync -- [--check-links] [--dry-run]`
+
+Oficjalne objaśnienia pod artykułami kodeksów (`explanations`, `kind = 'official'`) z pliku
+`data/official/explanations.json` – ręcznie zweryfikowane linki do materiałów urzędowych (gov.pl, PIP, RPO, ZUS…;
+walidacja odrzuca inne domeny). Pola: kodeks, artykuł, tytuł, wydawca, adres, dosłowny lead ze strony urzędu,
+data sprawdzenia. Plik jest źródłem prawdy – wiersze `official` są zastępowane w całości. Wpis do artykułu,
+którego nie ma w bieżącej wersji kodeksu, jest pomijany. `--check-links` pomija adresy, które nie odpowiadają 200.
+W GitHub Actions: co tydzień po kodeksach (z `--check-links`).
+
 ## `npm run queue:deferred -- [--limit=20] [--dry-run]`
 
 Kończy akty, które kolejka `process-queue` odłożyła (`acts.text_status = 'deferred'`, PDF za duży na Edge
