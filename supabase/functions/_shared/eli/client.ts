@@ -205,10 +205,8 @@ export class EliClient {
     if (!ELI_TEXT_TYPES.includes(type)) throw new RangeError(`Nieznany typ tekstu: '${type}'`);
     if (!FILE_NAME_RE.test(fileName)) throw new RangeError(`Nieprawidłowa nazwa pliku: '${fileName}'`);
     const url = this.url(`/acts/${encodeURIComponent(publisher)}/${year}/${position}/text/${type}/${fileName}`);
-    const lower = fileName.toLowerCase();
-    const accept =
-      type === 'H' || lower.endsWith('.html') ? 'text/html' : lower.endsWith('.pdf') ? 'application/pdf' : '*/*';
-    const res = await this.request(url, accept);
+    // Uwaga: API odpowiada 406 na `Accept: application/pdf` (sprawdzone 2026-12-18), a z `*/*` zwraca PDF.
+    const res = await this.request(url, '*/*');
     return new Uint8Array(await res.arrayBuffer());
   }
 

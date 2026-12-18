@@ -189,8 +189,21 @@ async function loadActText(act: QueuedAct, deps: QueueDeps): Promise<string | nu
   return cleaned.cleanText;
 }
 
+/**
+ * Obwieszczenia o tekście jednolitym tylko przedrukowują obowiązujące przepisy (często setki stron) –
+ * streszczenie nic nie wnosi, a kosztuje. Kodeksy z tekstów jednolitych przetwarza skrypt offline.
+ */
+export function isConsolidatedTextNotice(title: string): boolean {
+  return /w sprawie ogłoszenia jednolitego tekstu/i.test(title);
+}
+
 export async function processAct(act: QueuedAct, deps: QueueDeps): Promise<ItemOutcome> {
   const now = (deps.now ?? (() => new Date()))();
+  if (isConsolidatedTextNotice(act.title)) {
+    const error = 'tekst jednolity – bez streszczenia';
+    await deps.store.setActStatus(act.eli, 'skipped', error);
+    return { kind: 'act', id: act.eli, status: 'skipped', error };
+  }
   try {
     const text = await loadActText(act, deps);
     if (text !== null && typeof text === 'object') {

@@ -78,7 +78,7 @@ Pliki JSON są poprawnym UTF-8 (polskie znaki widoczne poprawnie po odczycie w P
   Inf. o tekście jednolitym (lista NIEposortowana – sortować po (rok, poz)).
 - Wyszukiwanie: `GET /eli/acts/search` – działają `publisher`, `year`, `type`, `keyword`, `title`, `pubDateFrom`,
   `pubDateTo`, `inForce`, `limit`, `offset`, `sortBy`. Nieznany `type` → 200 z count 0 (nie błąd).
-- Treść: `text.html` wymaga `Accept: text/html` (z application/json → 406); `text.pdf` – `Accept: application/pdf`.
+- Treść: `text.html` wymaga `Accept: text/html` (z application/json → 406). Pliki z `/text/{typ}/{plik}` pobieraj z `Accept: */*` – `application/pdf` potrafi dać 406 przy pierwszym zapytaniu o plik (sprawdzone 2026-12-18), `*/*` zawsze 200.
   Konkretny plik: `GET /eli/acts/DU/{rok}/{poz}/text/{typ}/{plik}` (typ z `texts[].type`: O, I, T, U, H).
 - Fragment HTML: `/text.html/{ścieżka}` np. `bran=drugi/chpt=I/art=22` (pełna ścieżka od góry hierarchii).
   Brak fragmentu → 200 z 0 B (sprawdzać rozmiar, nie status).

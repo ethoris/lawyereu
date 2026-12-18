@@ -184,6 +184,16 @@ describe('processAct', () => {
     expect(summarize.mock.calls[0]![0].text).toBeNull();
   });
 
+  it('obwieszczenie o tekście jednolitym pomija bez pobierania', async () => {
+    const store = new FakeStore();
+    const { deps, summarize, downloadText } = makeDeps(store);
+    const tj = { ...act(), title: 'Obwieszczenie Marszałka Sejmu RP z dnia 1 grudnia 2026 r. w sprawie ogłoszenia jednolitego tekstu ustawy – Kodeks pracy' };
+    const out = await processAct(tj, deps);
+    expect(out.status).toBe('skipped');
+    expect(downloadText).not.toHaveBeenCalled();
+    expect(summarize).not.toHaveBeenCalled();
+  });
+
   it('odmowa modelu (PermanentError) kończy się skipped, bez ponowień', async () => {
     const store = new FakeStore();
     const refuse = vi.fn(async () => { throw new PermanentError('odmowa'); });

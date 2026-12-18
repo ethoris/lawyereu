@@ -231,22 +231,22 @@ describe('search', () => {
 });
 
 describe('downloadText', () => {
-  it('PDF typu U z Accept: application/pdf → Uint8Array', async () => {
+  it('PDF typu U z Accept: */* (API daje 406 na application/pdf) → Uint8Array', async () => {
     const bytes = new Uint8Array([0x25, 0x50, 0x44, 0x46]); // %PDF
     const { fetch, calls } = fakeFetch(() => new Response(bytes, { status: 200, headers: { 'Content-Type': 'application/pdf' } }));
     const client = new EliClient({ fetch, ...noSleep });
     const result = await client.downloadText('DU/2026/1342', 'U', 'D20261342Lj.pdf');
     expect(calls[0]?.url.toString()).toBe('https://api.sejm.gov.pl/eli/acts/DU/2026/1342/text/U/D20261342Lj.pdf');
-    expect(calls[0]?.headers.get('Accept')).toBe('application/pdf');
+    expect(calls[0]?.headers.get('Accept')).toBe('*/*');
     expect(result).toBeInstanceOf(Uint8Array);
     expect([...result]).toEqual([...bytes]);
   });
 
-  it('HTML (typ H) z Accept: text/html', async () => {
+  it('HTML (typ H) z Accept: */*', async () => {
     const { fetch, calls } = fakeFetch(() => new Response('<html></html>', { status: 200 }));
     const client = new EliClient({ fetch, ...noSleep });
     const result = await client.downloadText('DU/2024/1562', 'H', 'text.html');
-    expect(calls[0]?.headers.get('Accept')).toBe('text/html');
+    expect(calls[0]?.headers.get('Accept')).toBe('*/*');
     expect(new TextDecoder().decode(result)).toBe('<html></html>');
   });
 

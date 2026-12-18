@@ -3,8 +3,7 @@
  *
  * `_shared` must not import npm packages, so the extractor is injected. In an Edge Function:
  *
- *   import { extractText } from 'npm:unpdf@3.1.0'
- *   import { extractPages, EXTRACTOR } from '../_shared/text/extract.ts'
+ *   // extractText z paczki unpdf (zob. functions/process-queue/index.ts)
  *   const { pages } = await extractPages(pdfBytes, extractText)
  *
  * Store `EXTRACTOR` in `source_texts.extractor` and `joinRawPages(pages)` in `source_texts.raw_text`
