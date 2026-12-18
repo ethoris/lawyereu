@@ -9,6 +9,7 @@ import { useAsync } from '@/src/data/hooks';
 import { useUserPrefs } from '@/src/data/UserPrefs';
 import type { WatchedAct, WatchedProcess } from '@/src/data/types';
 import { actPath, eliDisplay, processPath } from '@/src/lib/eli';
+import { codeByEli, codeScreenPath } from '@/src/lib/provisions';
 import { pushStatusMessage } from '@/src/lib/push';
 import { usePush } from '@/src/push/PushProvider';
 import { Button } from '@/src/ui/Button';
@@ -166,10 +167,13 @@ function WatchedSection() {
 
 function WatchedActRow({ item }: { item: WatchedAct }) {
   const prefs = useUserPrefs();
+  // Obserwowany kodeks (akt bazowy, którego zwykle nie ma w tabeli acts) → ekran kodeksu.
+  const code = codeByEli(item.eli);
+  const title = item.act?.title ?? code?.name;
   return (
     <Card
-      href={actPath(item.eli)}
-      accessibilityLabel={`Obserwowany akt: ${item.act?.title ?? eliDisplay(item.eli)}`}
+      href={code ? codeScreenPath(code.slug) : actPath(item.eli)}
+      accessibilityLabel={`Obserwowany akt: ${title ?? eliDisplay(item.eli)}`}
       footer={
         <UnwatchButton label={`Przestań obserwować ${eliDisplay(item.eli)}`} onPress={() => prefs.setActWatched(item.eli, false)} />
       }
@@ -178,7 +182,7 @@ function WatchedActRow({ item }: { item: WatchedAct }) {
         {[item.act?.type, item.act?.display_address ?? eliDisplay(item.eli)].filter(Boolean).join(' · ')}
       </AppText>
       <AppText variant="bodyStrong" numberOfLines={3}>
-        {item.act?.title ?? 'Akt jeszcze nie pobrany – szczegóły po odświeżeniu danych'}
+        {title ?? 'Akt jeszcze nie pobrany – szczegóły po odświeżeniu danych'}
       </AppText>
     </Card>
   );

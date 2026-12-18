@@ -60,7 +60,10 @@ Zasada: zanim napiszesz klienta dla jakiegoś API, wyślij zwiadowcę po prawdzi
   Lokalnie: `npx supabase start`, `npx supabase functions serve`; sekrety Vault – komentarz w migracji `..._daily_sync_cron.sql`.
 - [x] Etap 2 – aplikacja: W drodze / Weszło – 2026-12-18. `app/` (Expo SDK 58): Mój radar, W drodze, Weszło, szczegóły.
   Działa na danych przykładowych (bez `.env`) albo na Supabase (`app/.env.example`). Zapytania sprawdzone na lokalnej bazie.
-- [ ] Etap 3 – Kodeksy + objaśnienia
+- [x] Etap 3 – Kodeksy + objaśnienia – 2026-12-18. Parser TJ z PDF (plik O; zgodność z /struct KP: 100% art. i §),
+  skrypty offline `codes:sync` / `saos:sync` / `queue:deferred` (`scripts/README.md`), funkcja `explain` (Sonnet, cache
+  po treści przepisu, limity dzienne). Aplikacja: lista kodeksów, spis treści z wyszukiwarką, artykuł z trzema warstwami
+  objaśnień. Lokalnie w bazie 8 kodeksów; generacja AI czeka na klucz.
 - [x] Etap 4 – powiadomienia i tematy – 2026-12-18. Backend: funkcja `notify` (cron co 15 min, Expo Push, grupowanie,
   limity, cisza nocna). Aplikacja: Tematy, obserwowanie, rejestracja tokenu, historia, nawigacja z powiadomienia.
   Niesprawdzone na urządzeniu: wymaga `eas init` (projectId) i development build.

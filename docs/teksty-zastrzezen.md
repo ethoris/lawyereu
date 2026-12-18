@@ -10,7 +10,9 @@ Pod etykietą zawsze: oznaczenie przepisu (art./§) i link „Tekst przepisu w I
 
 ## Etykieta streszczenia AI (akty i projekty)
 
-> Streszczenie (AI) — może zawierać błędy. Sprawdź tekst aktu.
+> Streszczenie (AI) — może zawierać błędy i nie jest poradą prawną. Sprawdź tekst aktu.
+
+Dla projektów ustaw: „… Sprawdź tekst projektu.”
 
 Gdy streszczenie powstało z samego tytułu (`summary_details.input = 'title'`), dopisz:
 > Streszczenie na podstawie tytułu – pełny tekst nie był jeszcze dostępny.

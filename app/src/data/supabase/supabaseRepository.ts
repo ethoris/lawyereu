@@ -1,6 +1,9 @@
 // Repozytorium na Supabase (PostgREST). Tabele publiczne czyta rola anon/authenticated (RLS „public read”).
 
-import type { SupabaseClient } from '@supabase/supabase-js';
+import { FunctionsFetchError, FunctionsHttpError, type SupabaseClient } from '@supabase/supabase-js';
+
+import { ExplainFailure, explainFailureFrom, isExplainResponse, type ExplainResponse } from '../../lib/explain';
+import { baseArticlePath } from '../../lib/provisions';
 
 import {
   BILL_DOCUMENT_TYPE,
@@ -16,12 +19,18 @@ import {
 } from '../repository';
 import {
   ACT_COLUMNS,
+  EXPLANATION_COLUMNS,
   NOTIFICATION_LOG_COLUMNS,
   PROCESS_COLUMNS,
   REFERENCE_COLUMNS,
   STAGE_COLUMNS,
   type Act,
   type ActReference,
+  type CodeArticle,
+  type CodeExplanation,
+  type CodeSearchHit,
+  type CodeSummary,
+  type CodeToc,
   type NotificationLogEntry,
   type Process,
   type ProcessStage,
@@ -206,6 +215,54 @@ export class SupabaseRepository implements Repository {
       ),
     );
     return results.flat() as unknown as Process[];
+  }
+
+  // --- Kodeksy (RPC z migracji 20261218140000_codes_app_rpc.sql) ---
+
+  async listCodes(): Promise<CodeSummary[]> {
+    return unwrap(await this.db.rpc('list_codes')) as unknown as CodeSummary[];
+  }
+
+  async getCodeToc(codeEli: string): Promise<CodeToc | null> {
+    return unwrapMaybe(await this.db.rpc('code_toc', { p_code_eli: codeEli })) as unknown as CodeToc | null;
+  }
+
+  async getCodeArticle(codeEli: string, articlePath: string): Promise<CodeArticle | null> {
+    const result = await this.db.rpc('code_article', { p_code_eli: codeEli, p_article_path: baseArticlePath(articlePath) });
+    return unwrapMaybe(result) as unknown as CodeArticle | null;
+  }
+
+  async searchCode(codeEli: string, query: string, limit = 50): Promise<CodeSearchHit[]> {
+    const result = await this.db.rpc('search_code', { p_code_eli: codeEli, p_query: query, p_limit: limit });
+    return unwrap(result) as unknown as CodeSearchHit[];
+  }
+
+  async listArticleExplanations(codeEli: string, articlePath: string): Promise<CodeExplanation[]> {
+    const base = baseArticlePath(articlePath);
+    const result = await this.db
+      .from('explanations')
+      .select(EXPLANATION_COLUMNS)
+      .eq('code_eli', codeEli)
+      .in('kind', ['official', 'case_law'])
+      .or(`path.eq.${quoted(base)},path.like.${quoted(`${base}/*`)}`)
+      .order('generated_at', { ascending: false })
+      .limit(50);
+    return unwrap(result) as unknown as CodeExplanation[];
+  }
+
+  async explainProvision(codeEli: string, path: string): Promise<ExplainResponse> {
+    const { data, error } = await this.db.functions.invoke('explain', { body: { code_eli: codeEli, path } });
+    if (error) {
+      if (error instanceof FunctionsHttpError) {
+        const response = error.context as Response;
+        const body = (await response.json().catch(() => null)) as { error?: string } | null;
+        throw explainFailureFrom(response.status, body?.error);
+      }
+      if (error instanceof FunctionsFetchError) throw explainFailureFrom(null, null);
+      throw explainFailureFrom(500, null);
+    }
+    if (!isExplainResponse(data)) throw new ExplainFailure('server', 'Nieprawidłowa odpowiedź serwera objaśnień.', 200);
+    return data;
   }
 
   // --- Dane użytkownika. Tabele nie mają domyślnego user_id = auth.uid(), więc podajemy go jawnie

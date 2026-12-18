@@ -13,8 +13,25 @@ import {
   type Repository,
   type UpcomingQuery,
 } from '../repository';
-import type { Act, ActReference, NotificationLogEntry, Process, ProcessStage, Topic, WatchedItems } from '../types';
+import { ExplainFailure, EXPLAIN_MESSAGES, type ExplainResponse } from '../../lib/explain';
+import { baseArticlePath } from '../../lib/provisions';
+import type {
+  Act,
+  ActReference,
+  CodeArticle,
+  CodeExplanation,
+  CodeSearchHit,
+  CodeSummary,
+  CodeToc,
+  NotificationLogEntry,
+  Process,
+  ProcessStage,
+  Topic,
+  WatchedItems,
+} from '../types';
+import { EXAMPLE_EXPLANATIONS } from './exampleExplanation';
 import { fixtures, type Fixtures } from './fixtures';
+import { mockArticle, mockSearch, mockToc } from './mockCodes';
 
 const byPublishedDesc = (a: Act, b: Act): number =>
   (b.promulgation_date ?? '').localeCompare(a.promulgation_date ?? '') || b.year - a.year || b.position - a.position;
@@ -174,6 +191,51 @@ export class MockRepository implements Repository {
   getProcessesByKeys(keys: readonly ProcessKey[]): Promise<Process[]> {
     const wanted = new Set(keys.map((k) => `${k.term}/${k.number}`));
     return this.delay(this.data.processes.filter((p) => wanted.has(`${p.term}/${p.number}`)));
+  }
+
+  // --- Kodeksy: lista wszystkich, tekst tylko fragmentu Kodeksu pracy (fixtures.codeTexts) ---
+
+  listCodes(): Promise<CodeSummary[]> {
+    return this.delay([...this.data.codes].sort((a, b) => a.sort_order - b.sort_order));
+  }
+
+  getCodeToc(codeEli: string): Promise<CodeToc | null> {
+    const text = this.data.codeTexts[codeEli];
+    if (text) return this.delay(mockToc(text));
+    const info = this.data.codes.find((c) => c.code_eli === codeEli);
+    if (!info) return this.delay(null);
+    const { sort_order: _s, article_count: _a, ...code } = info;
+    return this.delay({ code, items: [] });
+  }
+
+  getCodeArticle(codeEli: string, articlePath: string): Promise<CodeArticle | null> {
+    const text = this.data.codeTexts[codeEli];
+    if (text) return this.delay(mockArticle(text, articlePath));
+    const info = this.data.codes.find((c) => c.code_eli === codeEli);
+    if (!info) return this.delay(null);
+    const { sort_order: _s, article_count: _a, ...code } = info;
+    return this.delay({ code, article: [], future: [], ancestors: [], prev: null, next: null });
+  }
+
+  searchCode(codeEli: string, query: string, limit?: number): Promise<CodeSearchHit[]> {
+    const text = this.data.codeTexts[codeEli];
+    return this.delay(text ? mockSearch(text, query, limit) : []);
+  }
+
+  listArticleExplanations(codeEli: string, articlePath: string): Promise<CodeExplanation[]> {
+    const base = baseArticlePath(articlePath);
+    return this.delay(
+      this.data.codeExplanations
+        .filter((e) => e.code_eli === codeEli && (e.path === base || e.path.startsWith(`${base}/`)))
+        .map(({ code_eli: _c, ...e }) => e)
+        .sort((a, b) => b.generated_at.localeCompare(a.generated_at)),
+    );
+  }
+
+  explainProvision(codeEli: string, path: string): Promise<ExplainResponse> {
+    const example = EXAMPLE_EXPLANATIONS.find((e) => e.code_eli === codeEli && e.path === path);
+    if (!example) return Promise.reject(new ExplainFailure('unavailable', EXPLAIN_MESSAGES.unavailable));
+    return this.delay(example);
   }
 
   // --- Dane użytkownika w pamięci; zachowanie jak w bazie (klucze główne, kolejność, klucz obcy procesu). ---

@@ -1,9 +1,15 @@
 // Interfejs warstwy danych. Dwie implementacje: Supabase (produkcja) i mock (dane z data/samples/).
 // Ekrany korzystają wyłącznie z tego interfejsu (przez useRepository()).
 
+import type { ExplainResponse } from '../lib/explain';
 import type {
   Act,
   ActReference,
+  CodeArticle,
+  CodeExplanation,
+  CodeSearchHit,
+  CodeSummary,
+  CodeToc,
   IsoDate,
   NotificationLogEntry,
   Process,
@@ -78,6 +84,23 @@ export interface Repository {
   getActsByElis(elis: readonly string[]): Promise<Act[]>;
   /** Projekty o podanych kluczach (kolejność dowolna). */
   getProcessesByKeys(keys: readonly ProcessKey[]): Promise<Process[]>;
+
+  // --- Kodeksy ---
+
+  /** Lista kodeksów (kolejność sort_order) z bieżącym tekstem jednolitym i datą pobrania. */
+  listCodes(): Promise<CodeSummary[]>;
+  /** Spis treści bieżącej wersji (nagłówki + artykuły z początkiem tekstu); null – nieznany kodeks. */
+  getCodeToc(codeEli: string): Promise<CodeToc | null>;
+  /** Artykuł (ścieżka bez wariantu, np. 'art=22^1') z brzmieniem przyszłym, nagłówkami i sąsiadami. */
+  getCodeArticle(codeEli: string, articlePath: string): Promise<CodeArticle | null>;
+  /** Wyszukiwanie po tekście (artykuły i nagłówki zawierające wszystkie słowa), w kolejności tekstu. */
+  searchCode(codeEli: string, query: string, limit?: number): Promise<CodeSearchHit[]>;
+  /** Objaśnienia oficjalne i orzecznictwo dla artykułu (i jego części). */
+  listArticleExplanations(codeEli: string, articlePath: string): Promise<CodeExplanation[]>;
+  /**
+   * „Wolna interpretacja (AI)” – Edge Function `explain` (z JWT użytkownika). Błędy: ExplainFailure (lib/explain).
+   */
+  explainProvision(codeEli: string, path: string): Promise<ExplainResponse>;
 
   // --- Dane użytkownika (sesja anonimowa; w trybie mock – w pamięci) ---
 

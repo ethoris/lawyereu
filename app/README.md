@@ -19,7 +19,7 @@ npm start                 # Expo Go / emulator; `npm run web` – przeglądarka
 ## Sprawdzanie
 
 ```bash
-npm test                  # vitest: src/lib (daty, licznik, etapy, ELI, radar, powiadomienia) i src/data (mock, config)
+npm test                  # vitest: src/lib (daty, licznik, etapy, ELI, radar, powiadomienia, kodeksy) i src/data (mock, config)
 npm run typecheck
 npm run export:android    # dowód, że bundel się buduje (wynik w dist/, ignorowany przez git)
 # po zmianie app.json dodaj --clear (Metro trzyma w cache manifest dla expo-constants na webie)
@@ -33,8 +33,9 @@ Streszczenia AI w danych przykładowych ma tylko DU/2026/1656 i DU/2026/1657 (na
 
 ## Struktura
 
-- `app/` – trasy: `(tabs)/` (Mój radar, W drodze, Weszło, Kodeksy – placeholder, Tematy), `act/[...eli]`,
-  `process/[term]/[number]`, `powiadomienia` (historia), `o-aplikacji`
+- `app/` – trasy: `(tabs)/` (Mój radar, W drodze, Weszło, Kodeksy, Tematy), `act/[...eli]`,
+  `process/[term]/[number]`, `kodeks/[slug]` (spis treści), `kodeks/[slug]/[...path]` (artykuł),
+  `powiadomienia` (historia), `o-aplikacji`
 - `src/lib/` – logika bez UI (strefa Europe/Warsaw bez Intl, licznik „za 14 dni”, pasek etapów, ELI,
   „Twoje tematy”, klucze zdarzeń powiadomień, bezpieczne ścieżki z pusha, konfiguracja „O aplikacji”)
 - `src/data/` – interfejs `Repository` (dane publiczne + dane użytkownika), implementacje Supabase i mock,
@@ -43,6 +44,32 @@ Streszczenia AI w danych przykładowych ma tylko DU/2026/1656 i DU/2026/1657 (na
   (`useNotificationObserver`); pliki `.web.ts` – zaślepki dla przeglądarki
 - `src/ui/` – komponenty (karty, pasek etapów, streszczenie AI z etykietą, źródła z datą pobrania, przyciski,
   przełączniki, „Obserwuj”)
+
+## Kodeksy
+
+- Dane: RPC z migracji `supabase/migrations/20261218140000_codes_app_rpc.sql` – `list_codes()` (lista + tekst
+  jednolity + data pobrania pliku), `code_toc(code_eli)` (nagłówki i artykuły z początkiem tekstu, jedna wartość
+  jsonb – PostgREST oddaje najwyżej 1000 wierszy, a KPC ma > 2 tys. pozycji), `code_article(code_eli, path)`
+  (poddrzewo artykułu, brzmienie przyszłe `@future`, nagłówki, poprzedni/następny), `search_code(code_eli, q)`
+  (wszystkie słowa, końcówki odcinane – „urlop wypoczynkowy” znajduje „urlopu wypoczynkowego”). Orzecznictwo
+  i objaśnienia oficjalne – zwykłe zapytanie do `explanations`.
+- Adresy: `/kodeks/kp`, `/kodeks/kp/art=22^1` (w URL kodowane), część artykułu `/kodeks/kp/art=22/par=1` – otwiera
+  artykuł z wybranym § do objaśnienia.
+- Spis treści: rozwijane nagłówki, `@shopify/flash-list`; wyszukiwarka rozpoznaje numer („22¹”, „art. 22 § 1”,
+  „art. 3 ust. 1 pkt 2”, „22(1)”) bez serwera, inne zapytania (≥ 3 znaki) idą do `search_code`.
+- Tekst artykułu: bloki §/ust./pkt (`src/lib/codeText.ts`), bez odnośników przypisów redakcyjnych tekstu jednolitego.
+- „Wolna interpretacja (AI)”: na żądanie, `supabase.functions.invoke('explain', { body: { code_eli, path } })` z JWT
+  sesji anonimowej; etykieta – stała `AI_EXPLANATION_LABEL` (test pilnuje zgodności z `docs/teksty-zastrzezen.md`
+  i z backendem), oznaczenie przepisu i link „Tekst przepisu w ISAP”. Błędy: 429 → „Dzienny limit objaśnień
+  wyczerpany, spróbuj jutro”, 422 (uchylony / za długi / odmowa), 404, 401, 500 i brak sieci (`src/lib/explain.ts`).
+- „Obserwuj” na ekranie kodeksu zapisuje akt bazowy (np. `DU/1974/141`) w `user_watched_acts`; w Moim radarze
+  i w Tematach taki wpis prowadzi do ekranu kodeksu.
+- Dane przykładowe: `src/data/mock/fixtures/codes.json` (8 kodeksów), `code_kp.json` (fragment Kodeksu pracy:
+  art. 1–18⁵, 22–24, 30–31, 94–101; tekst nadrzędnej jednostki bez powtórzeń – składany w `mockCodes.ts`),
+  `code_explanations.json` (orzeczenia SAOS do art. 22, 30, 94). Regeneracja z lokalnej bazy z prawdziwymi tekstami:
+  `SUPABASE_URL=http://127.0.0.1:54321 SUPABASE_KEY=<publishable> npm run fixtures:codes`.
+  Przykładowe objaśnienie AI (tylko cały art. 22 KP) napisane ręcznie na podstawie tekstu przepisu –
+  `src/data/mock/exampleExplanation.ts`, na ekranie oznaczone jako przykład.
 
 ## Tematy, obserwowane, „Usuń moje dane”
 

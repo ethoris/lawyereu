@@ -4,6 +4,8 @@
 import type { IsoDate } from '../lib/dates';
 import type { StagedEntryDate } from '../lib/entries';
 import type { ClosedKind, LegislativeStep } from '../lib/legislative';
+import type { ArticleUnit } from '../lib/codeText';
+import type { TocItem } from '../lib/codeToc';
 
 export type { ClosedKind, IsoDate, LegislativeStep, StagedEntryDate };
 
@@ -152,3 +154,94 @@ export interface NotificationLogEntry {
 }
 
 export const NOTIFICATION_LOG_COLUMNS = 'id,event_key,reason,topic_slug,status,created_at';
+
+// ---------------------------------------------------------------------------
+// Kodeksy (supabase/migrations/20261218130000_codes_explanations.sql, RPC z 20261218140000_codes_app_rpc.sql)
+// ---------------------------------------------------------------------------
+
+/** Bieżąca wersja kodeksu i jej źródło (RPC code_version_info; kolumny wersji null, gdy kodeksu nie pobrano). */
+export interface CodeInfo {
+  code_eli: string;
+  slug: string;
+  name: string;
+  short_name: string;
+  version_id: number | null;
+  /** Tekst jednolity, z którego pochodzi tekst w aplikacji, np. 'DU/2026/1245'. */
+  tj_eli: string | null;
+  valid_from: IsoDate | null;
+  parsed_at: string | null;
+  /** Plik PDF tekstu jednolitego w API ELI. */
+  source_url: string | null;
+  /** Kiedy pobraliśmy plik. */
+  fetched_at: string | null;
+}
+
+/** Pozycja listy kodeksów (RPC list_codes). */
+export interface CodeSummary extends CodeInfo {
+  sort_order: number;
+  article_count: number | null;
+}
+
+export type { ArticleUnit, TocItem };
+
+/** Spis treści (RPC code_toc). */
+export interface CodeToc {
+  code: CodeInfo;
+  items: TocItem[];
+}
+
+export interface ProvisionLink {
+  path: string;
+  label: string;
+}
+
+/** Artykuł z otoczeniem (RPC code_article). article = [] – nie ma takiego artykułu. */
+export interface CodeArticle {
+  code: CodeInfo;
+  /** Jednostki brzmienia obowiązującego (artykuł + §/pkt…), w kolejności tekstu. */
+  article: ArticleUnit[];
+  /** Drugie, przyszłe brzmienie (path z '@future'); zwykle puste. */
+  future: ArticleUnit[];
+  /** Nagłówki nad artykułem, od najwyższego. */
+  ancestors: { unit_type: string; label: string; text: string; path: string }[];
+  prev: ProvisionLink | null;
+  next: ProvisionLink | null;
+}
+
+/** Wynik wyszukiwania po tekście (RPC search_code). */
+export interface CodeSearchHit {
+  path: string;
+  unit_type: string;
+  label: string;
+  is_repealed: boolean;
+  variant: string | null;
+  ordinal: number;
+  snippet: string;
+}
+
+/** explanations.details dla orzeczeń (supabase/functions/_shared/saos/case-law.ts). */
+export interface CaseLawDetails {
+  saos_id?: number;
+  court?: string;
+  court_type?: string;
+  judgment_type?: string;
+  judgment_date?: string;
+  case_numbers?: string[];
+  referenced_paths?: string[];
+  keywords?: string[];
+}
+
+/** Objaśnienie przepisu z bazy: oficjalne (link + tytuł + jedno zdanie) albo orzeczenie z SAOS. */
+export interface CodeExplanation {
+  id: number;
+  kind: 'official' | 'case_law';
+  path: string;
+  content_hash: string;
+  title: string | null;
+  content: string | null;
+  source_url: string | null;
+  details: CaseLawDetails | null;
+  generated_at: string;
+}
+
+export const EXPLANATION_COLUMNS = 'id,kind,path,content_hash,title,content,source_url,details,generated_at';
