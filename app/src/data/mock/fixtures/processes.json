@@ -9,6 +9,7 @@
   "passed": true,
   "eli": "DU/2026/1686",
   "urgency_status": "NORMAL",
+  "description": "projekt dotyczy umożliwienia wypłaty rekompensat ze środków budżetu państwa, za szkody wyrządzone przez ptaki roślinożerne w uprawach na gruntach ornych oraz kormorana na gruntach pod stawami rybnymi",
   "process_start_date": "2024-01-22",
   "closure_date": "2026-11-19",
   "change_date": "2026-12-16T08:24:41.000Z",
@@ -18,11 +19,7 @@
   "closed_outcome": null,
   "closed_kind": null,
   "topics": [],
-  "topics_source": null,
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": null
  },
  {
   "term": 10,
@@ -34,6 +31,7 @@
   "passed": true,
   "eli": "DU/2026/1703",
   "urgency_status": "NORMAL",
+  "description": "projekt dotyczy ograniczenia nadmiernej dostępności alkoholu i przeciwdziałanie jego promocji poprzez m.in całkowity zakaz reklamy i promocji wszystkich napojów alkoholowych, w tym piwa; zakaz sprzedaży alkoholu na stacjach paliw, w zakładach leczniczych oraz w godzinach nocnych na terenie całego kraju (22-6), wprowadzenie obowiązku weryfikacji wieku przy zakupie; zakaz sprzedaży alkoholu poniżej sumy podatku akcyzowego i VAT; uregulowanie sprzedaży internetowej wyłącznie z odbiorem osobistym po okazaniu dokumentu tożsamości",
   "process_start_date": "2025-09-23",
   "closure_date": "2026-11-19",
   "change_date": "2026-12-16T08:26:32.000Z",
@@ -43,11 +41,7 @@
   "closed_outcome": null,
   "closed_kind": null,
   "topics": [],
-  "topics_source": null,
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": null
  },
  {
   "term": 10,
@@ -59,6 +53,7 @@
   "passed": true,
   "eli": null,
   "urgency_status": "NORMAL",
+  "description": "projekt dotyczy zgodnie z uzasadnieniem - częściowej dekryminalizacji przerywania za zgodą kobiety jej ciąży z naruszeniem przepisów ustawy o planowaniu rodziny, ochronie płodu ludzkiego i warunkach dopuszczalności przerywania ciąży oraz dekryminalizacji pomocy w samodzielnej aborcji",
   "process_start_date": "2024-07-26",
   "closure_date": "2026-10-20",
   "change_date": "2026-12-01T14:27:14.000Z",
@@ -70,11 +65,7 @@
   "topics": [
    "karne"
   ],
-  "topics_source": "manual",
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": "manual"
  },
  {
   "term": 10,
@@ -86,6 +77,7 @@
   "passed": false,
   "eli": null,
   "urgency_status": "NORMAL",
+  "description": "projekt dotyczy zgodnie z uzasadnieniem - ograniczenia stosowania zasady niedyskryminacji do wykonawców z państw Unii Europejskiej oraz państw, które zawarły z Unią Europejską umowy o dostępie do unijnego rynku zamówień publicznych (16 ust. 2); poszerzenia katalogu podstaw wykluczenia o wykluczenie za popełnienie przestępstwa naruszenia niektórych przepisów ustawy o związkach zawodowych (art. 109 ust. 1 pkt 2 lit. a); urealnienia waloryzacji wynagrodzenia wykonawcy (art. 439 ust. 2 i dodawane ust. 2a-2c i 6) i korespondujących z nimi klauzul abuzywnych (art. 433 pkt 5 i 6); zapobiegania nadużywaniu gwarancji",
   "process_start_date": "2025-02-03",
   "closure_date": "2025-02-20",
   "change_date": "2025-02-20T14:55:49.000Z",
@@ -97,11 +89,7 @@
   "topics": [
    "firma"
   ],
-  "topics_source": "manual",
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": "manual"
  },
  {
   "term": 10,
@@ -113,6 +101,7 @@
   "passed": false,
   "eli": null,
   "urgency_status": "NORMAL",
+  "description": "projekt dotyczy wprowadzenia nowych rozwiązań w obszarze sektora rynku kryptoaktywów, mających na celu realizację zadań wynikających z rozporządzenia 2023/1114, w szczególności w zakresie skutecznego nadzoru i ochrony inwestorów. Podjęcie działań zmierzających do realizacji wspomnianych celów zapewni rozwój rynku w perspektywie wieloletniej oraz bezpieczeństwo przez rozszerzenie kompetencji nadzorczych",
   "process_start_date": "2025-06-26",
   "closure_date": "2025-12-05",
   "change_date": "2025-12-05T14:20:44.000Z",
@@ -124,11 +113,7 @@
   "topics": [
    "firma"
   ],
-  "topics_source": "manual",
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": "manual"
  },
  {
   "term": 10,
@@ -140,6 +125,7 @@
   "passed": false,
   "eli": null,
   "urgency_status": "NORMAL",
+  "description": "projekt dotyczy zmiany modelu prawnej regulacji łowiectwa poprzez zwiększenie bezpieczeństwa społecznego w związku z prowadzonymi polowaniami; zwiększenie udziału społeczeństwa w decydowaniu o kształcie i sposobie wykonywania gospodarki łowieckiej; ograniczenia wpływu myśliwych na kształt gospodarki łowieckiej i wprowadzenia kontroli organów ochrony przyrody",
   "process_start_date": "2026-09-17",
   "closure_date": "2026-12-03",
   "change_date": "2026-12-03T20:17:52.000Z",
@@ -149,11 +135,7 @@
   "closed_outcome": "Odrzucono",
   "closed_kind": "rejected",
   "topics": [],
-  "topics_source": null,
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": null
  },
  {
   "term": 10,
@@ -165,6 +147,7 @@
   "passed": false,
   "eli": null,
   "urgency_status": "NORMAL",
+  "description": null,
   "process_start_date": "2026-05-06",
   "closure_date": null,
   "change_date": "2026-12-07T08:07:31.000Z",
@@ -174,10 +157,6 @@
   "closed_outcome": null,
   "closed_kind": null,
   "topics": [],
-  "topics_source": null,
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": null
  }
 ]

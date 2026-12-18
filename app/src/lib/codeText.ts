@@ -111,7 +111,7 @@ export interface ArticleUnit {
 }
 
 export interface ArticleBlock {
-  /** Ścieżka jednostki (do objaśnienia AI i do linku); null dla wstępu artykułu. */
+  /** Ścieżka jednostki (do wyróżnienia i do linku); null dla wstępu artykułu. */
   path: string | null;
   label: string;
   lines: TextLine[];
@@ -159,14 +159,6 @@ export function articleView(units: readonly ArticleUnit[]): ArticleView | null {
     if (tail) blocks.push({ path: null, label: 'część wspólna', lines: splitLines(tail), is_repealed: false });
   }
   return { article, blocks };
-}
-
-/** Części artykułu, które można objaśnić osobno (nieuchylone bezpośrednie części), w kolejności tekstu. */
-export function explainTargets(view: ArticleView): { path: string; label: string }[] {
-  const parts = view.blocks
-    .filter((b): b is ArticleBlock & { path: string } => b.path !== null && b.path !== view.article.path && !b.is_repealed)
-    .map((b) => ({ path: b.path, label: b.label }));
-  return [{ path: view.article.path, label: 'Cały artykuł' }, ...parts];
 }
 
 // ---------------------------------------------------------------------------

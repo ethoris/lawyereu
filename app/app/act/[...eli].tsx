@@ -11,7 +11,7 @@ import { entryCountdown } from '@/src/lib/countdown';
 import { formatDatePl, warsawToday } from '@/src/lib/dates';
 import { eliDisplay, eliFromRouteParam, isapUrlFromEli, processPath } from '@/src/lib/eli';
 import { entryEvents } from '@/src/lib/entries';
-import { AiSummaryBlock } from '@/src/ui/AiSummary';
+import { ActTextSection } from '@/src/ui/ActTextView';
 import { Card } from '@/src/ui/Card';
 import { EntryLine } from '@/src/ui/Countdown';
 import { ExternalLink } from '@/src/ui/ExternalLink';
@@ -88,15 +88,7 @@ export default function ActScreen() {
 
       <EntrySection act={act} today={today} />
 
-      <AiSummaryBlock
-        summary={act.summary_ai}
-        details={act.summary_details}
-        subject="act"
-        sourceUrl={act.isap_url}
-        sourceLabel="Tekst aktu w ISAP"
-        generatedAt={act.summary_generated_at}
-        model={act.summary_model}
-      />
+      <ActTextSection act={act} />
 
       {processes.length > 0 ? (
         <Section title="Projekt ustawy" subtitle="Proces legislacyjny, z którego powstał ten akt.">

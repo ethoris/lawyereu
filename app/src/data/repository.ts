@@ -1,14 +1,14 @@
 // Interfejs warstwy danych. Dwie implementacje: Supabase (produkcja) i mock (dane z data/samples/).
 // Ekrany korzystają wyłącznie z tego interfejsu (przez useRepository()).
 
-import type { ExplainResponse } from '../lib/explain';
 import type {
   Act,
   ActReference,
+  ActText,
   CodeArticle,
   CodeExplanation,
   CodeSearchHit,
-  CodeSummary,
+  CodeListItem,
   CodeToc,
   IsoDate,
   NotificationLogEntry,
@@ -70,6 +70,8 @@ export interface Repository {
   /** Kandydaci do „wchodzą w życie w ciągu N dni” (dokładne daty liczy lib/entries). */
   listUpcomingActs(query: UpcomingQuery): Promise<Act[]>;
   getAct(eli: string): Promise<Act | null>;
+  /** Tekst aktu odczytany z PDF (RPC act_text); null – tekst jeszcze nie pobrany. */
+  getActText(eli: string): Promise<ActText | null>;
   /** Powiązania aktu z innymi aktami (np. „Akty zmienione”). */
   listActReferences(eli: string): Promise<ActReference[]>;
   /** Projekty, z których powstał akt (processes.eli = eli). */
@@ -88,7 +90,7 @@ export interface Repository {
   // --- Kodeksy ---
 
   /** Lista kodeksów (kolejność sort_order) z bieżącym tekstem jednolitym i datą pobrania. */
-  listCodes(): Promise<CodeSummary[]>;
+  listCodes(): Promise<CodeListItem[]>;
   /** Spis treści bieżącej wersji (nagłówki + artykuły z początkiem tekstu); null – nieznany kodeks. */
   getCodeToc(codeEli: string): Promise<CodeToc | null>;
   /** Artykuł (ścieżka bez wariantu, np. 'art=22^1') z brzmieniem przyszłym, nagłówkami i sąsiadami. */
@@ -97,10 +99,6 @@ export interface Repository {
   searchCode(codeEli: string, query: string, limit?: number): Promise<CodeSearchHit[]>;
   /** Objaśnienia oficjalne i orzecznictwo dla artykułu (i jego części). */
   listArticleExplanations(codeEli: string, articlePath: string): Promise<CodeExplanation[]>;
-  /**
-   * „Wolna interpretacja (AI)” – Edge Function `explain` (z JWT użytkownika). Błędy: ExplainFailure (lib/explain).
-   */
-  explainProvision(codeEli: string, path: string): Promise<ExplainResponse>;
 
   // --- Dane użytkownika (sesja anonimowa; w trybie mock – w pamięci) ---
 

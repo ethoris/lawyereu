@@ -5,7 +5,7 @@ import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { useDataSource, useRepository } from '@/src/data/DataProvider';
 import { useAsync } from '@/src/data/hooks';
 import { fixtures } from '@/src/data/mock/fixtures';
-import type { CodeSummary } from '@/src/data/types';
+import type { CodeListItem } from '@/src/data/types';
 import { articlesLabel, consolidatedTextLabel } from '@/src/lib/codeText';
 import { formatDatePl, formatDateTimePl } from '@/src/lib/dates';
 import { eliDisplay } from '@/src/lib/eli';
@@ -33,8 +33,8 @@ export default function KodeksyScreen() {
     >
       <MockDataBanner />
       <AppText variant="caption" muted>
-        Teksty kodeksów z najnowszych tekstów jednolitych ogłoszonych w Dzienniku Ustaw (ISAP). Przy każdym artykule:
-        wolna interpretacja (AI), orzecznictwo i oficjalne objaśnienia.
+        Teksty kodeksów z najnowszych tekstów jednolitych ogłoszonych w Dzienniku Ustaw (ISAP). Przy artykułach:
+        orzecznictwo sądów i oficjalne objaśnienia urzędów.
       </AppText>
       {codes.length === 0 ? <EmptyView title="Brak kodeksów" text="Lista kodeksów jest jeszcze pusta." /> : null}
       {codes.map((code) => (
@@ -48,7 +48,7 @@ export default function KodeksyScreen() {
   );
 }
 
-function CodeCard({ code, mockWithoutText }: { code: CodeSummary; mockWithoutText: boolean }) {
+function CodeCard({ code, mockWithoutText }: { code: CodeListItem; mockWithoutText: boolean }) {
   const { colors } = useTheme();
   const tj = code.tj_eli
     ? consolidatedTextLabel(eliDisplay(code.tj_eli), code.valid_from ? formatDatePl(code.valid_from) : null)

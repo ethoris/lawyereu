@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import acts from '../data/mock/fixtures/acts.json';
-import { actPath, eliDisplay, eliFromRouteParam, isapUrlFromEli, parseEli, processPath, sejmProcessPageUrl } from './eli';
+import { actPath, eliDisplay, eliFromRouteParam, eliPdfUrl, isapUrlFromEli, parseEli, processPath, sejmProcessPageUrl } from './eli';
 
 describe('eliFromRouteParam', () => {
   it('segmenty trasy catch-all', () => {
@@ -44,5 +44,12 @@ describe('ścieżki i adresy', () => {
 
   it('strona procesu w Sejmie', () => {
     expect(sejmProcessPageUrl(10, '3159')).toBe('https://www.sejm.gov.pl/Sejm10.nsf/PrzebiegProc.xsp?nr=3159');
+  });
+});
+
+describe('eliPdfUrl', () => {
+  it('plik PDF w API ELI', () => {
+    expect(eliPdfUrl('DU/2026/1657')).toBe('https://api.sejm.gov.pl/eli/acts/DU/2026/1657/text.pdf');
+    expect(eliPdfUrl('x')).toBeNull();
   });
 });

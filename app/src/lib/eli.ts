@@ -49,6 +49,12 @@ export function eliDisplay(eli: string): string {
   return `${p.publisher === 'DU' ? 'Dz.U.' : 'M.P.'} ${p.year} poz. ${p.position}`;
 }
 
+/** Plik PDF aktu w API ELI (tekst ogłoszony) – link zastępczy, gdy nie mamy jeszcze tekstu w bazie. */
+export function eliPdfUrl(eli: string): string | null {
+  const p = parseEli(eli);
+  return p ? `https://api.sejm.gov.pl/eli/acts/${p.publisher}/${p.year}/${p.position}/text.pdf` : null;
+}
+
 /**
  * Link do ISAP zbudowany z samego ELI – gdy aktu nie ma jeszcze w bazie (brak isap_url).
  * Od 2012 r. Dziennik Ustaw nie ma numerów, więc adres ISAP to W + wydawca + rok + '000' + pozycja (4 cyfry),

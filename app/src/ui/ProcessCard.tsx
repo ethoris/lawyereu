@@ -1,14 +1,15 @@
 import type { Process } from '../data/types';
 import { formatDateTimePl } from '../lib/dates';
 import { processPath, sejmProcessPageUrl } from '../lib/eli';
-import { AiSummaryPreview } from './AiSummary';
+import { processDescriptionText } from '../lib/legislative';
 import { Card } from './Card';
 import { ExternalLink } from './ExternalLink';
 import { ProcessStatusBadge, StepBar } from './StepBar';
 import { AppText } from './Text';
 
-/** Karta projektu ustawy w „W drodze”: tytuł, pasek etapów, status, streszczenie AI. */
+/** Karta projektu ustawy w „W drodze”: tytuł, pasek etapów, status, skrócony opis projektu z Sejmu. */
 export function ProcessCard({ process }: { process: Process }) {
+  const description = processDescriptionText(process.description);
   return (
     <Card
       href={processPath(process.term, process.number)}
@@ -28,7 +29,11 @@ export function ProcessCard({ process }: { process: Process }) {
           Wynik: {process.closed_outcome}
         </AppText>
       ) : null}
-      <AiSummaryPreview summary={process.summary_ai} subject="bill" />
+      {description ? (
+        <AppText variant="caption" numberOfLines={3} accessibilityLabel={`Opis projektu (Sejm): ${description}`}>
+          {description}
+        </AppText>
+      ) : null}
       {process.change_date ? (
         <AppText variant="caption" muted>
           Ostatnia zmiana w Sejmie: {formatDateTimePl(process.change_date)}

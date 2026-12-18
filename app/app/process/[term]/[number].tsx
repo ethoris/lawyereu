@@ -7,9 +7,10 @@ import { useRepository } from '@/src/data/DataProvider';
 import { useAsync } from '@/src/data/hooks';
 import { formatDatePl, warsawToday } from '@/src/lib/dates';
 import { actPath, eliDisplay, sejmProcessPageUrl } from '@/src/lib/eli';
-import { AiSummaryBlock } from '@/src/ui/AiSummary';
+import { processDescriptionText } from '@/src/lib/legislative';
 import { Card } from '@/src/ui/Card';
 import { EntryLine } from '@/src/ui/Countdown';
+import { ExternalLink } from '@/src/ui/ExternalLink';
 import { Field, Section } from '@/src/ui/Section';
 import { Sources } from '@/src/ui/Sources';
 import { StageTimeline } from '@/src/ui/StageTimeline';
@@ -50,6 +51,7 @@ export default function ProcessScreen() {
   const { process, stages, act } = data;
   const today = warsawToday();
   const sejmPage = sejmProcessPageUrl(process.term, process.number);
+  const description = processDescriptionText(process.description);
 
   return (
     <ScrollView
@@ -67,6 +69,22 @@ export default function ProcessScreen() {
         <ProcessStatusBadge process={process} />
         <WatchButton kind="process" term={process.term} number={process.number} />
       </View>
+
+      <Section title="Opis projektu (Sejm)">
+        {description ? (
+          <AppText variant="body" selectable>
+            {description}
+          </AppText>
+        ) : (
+          <AppText variant="body" muted>
+            Sejm nie podał opisu tego projektu.
+          </AppText>
+        )}
+        <AppText variant="caption" muted>
+          Opis pochodzi z danych Sejmu. Pełny tekst projektu i uzasadnienie są w drukach sejmowych.
+        </AppText>
+        <ExternalLink url={sejmPage} label="Projekt i druki na stronie Sejmu" />
+      </Section>
 
       <Section title="Postęp prac">
         <StepBar process={process} />
@@ -88,16 +106,6 @@ export default function ProcessScreen() {
           </Card>
         </Section>
       ) : null}
-
-      <AiSummaryBlock
-        summary={process.summary_ai}
-        details={process.summary_details}
-        subject="bill"
-        sourceUrl={sejmPage}
-        sourceLabel="Projekt i druki na stronie Sejmu"
-        generatedAt={process.summary_generated_at}
-        model={process.summary_model}
-      />
 
       <Section title="Dane projektu">
         <Field label="Wpłynął do Sejmu" value={formatDatePl(process.process_start_date)} />

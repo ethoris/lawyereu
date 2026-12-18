@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import processes from '../data/mock/fixtures/processes.json';
 import {
   closedLabel,
+  processDescriptionText,
   processStatus,
   progressAccessibilityLabel,
   progressSegments,
@@ -69,5 +70,23 @@ describe('closedLabel / processStatus (closed_kind z backendu)', () => {
   it('opis dla czytnika ekranu', () => {
     expect(progressAccessibilityLabel(proc('611'))).toBe('Postęp prac: krok 6 z 7, Prezydent');
     expect(progressAccessibilityLabel(proc('3184'))).toBe('Postęp prac: Odrzucony w I czytaniu');
+  });
+});
+
+describe('processDescriptionText', () => {
+  it('opis z API Sejmu – wielka litera, treść bez zmian', () => {
+    const p258 = processes.find((p) => p.number === '258')!;
+    expect(processDescriptionText(p258.description)).toBe(
+      'Projekt dotyczy umożliwienia wypłaty rekompensat ze środków budżetu państwa, za szkody wyrządzone przez ptaki roślinożerne w uprawach na gruntach ornych oraz kormorana na gruntach pod stawami rybnymi',
+    );
+    expect(processDescriptionText('  projekt  dotyczy\n zmian ')).toBe('Projekt dotyczy zmian');
+  });
+
+  it('brak opisu', () => {
+    expect(processDescriptionText(null)).toBeNull();
+    expect(processDescriptionText(undefined)).toBeNull();
+    expect(processDescriptionText('   ')).toBeNull();
+    // informacja rządowa (druk 2557) nie ma opisu w API
+    expect(processes.find((p) => p.number === '2557')!.description).toBeNull();
   });
 });

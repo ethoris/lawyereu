@@ -1,8 +1,7 @@
 // Repozytorium na Supabase (PostgREST). Tabele publiczne czyta rola anon/authenticated (RLS „public read”).
 
-import { FunctionsFetchError, FunctionsHttpError, type SupabaseClient } from '@supabase/supabase-js';
+import type { SupabaseClient } from '@supabase/supabase-js';
 
-import { ExplainFailure, explainFailureFrom, isExplainResponse, type ExplainResponse } from '../../lib/explain';
 import { baseArticlePath } from '../../lib/provisions';
 
 import {
@@ -26,10 +25,11 @@ import {
   STAGE_COLUMNS,
   type Act,
   type ActReference,
+  type ActText,
   type CodeArticle,
   type CodeExplanation,
   type CodeSearchHit,
-  type CodeSummary,
+  type CodeListItem,
   type CodeToc,
   type NotificationLogEntry,
   type Process,
@@ -142,6 +142,11 @@ export class SupabaseRepository implements Repository {
     return unwrapMaybe(result) as unknown as Act | null;
   }
 
+  async getActText(eli: string): Promise<ActText | null> {
+    // RPC act_text zwraca jedną wartość jsonb albo null (tekstu jeszcze nie pobrano).
+    return unwrapMaybe(await this.db.rpc('act_text', { p_eli: eli })) as unknown as ActText | null;
+  }
+
   async listActReferences(eli: string): Promise<ActReference[]> {
     const result = await this.db
       .from('act_references')
@@ -219,8 +224,8 @@ export class SupabaseRepository implements Repository {
 
   // --- Kodeksy (RPC z migracji 20261218140000_codes_app_rpc.sql) ---
 
-  async listCodes(): Promise<CodeSummary[]> {
-    return unwrap(await this.db.rpc('list_codes')) as unknown as CodeSummary[];
+  async listCodes(): Promise<CodeListItem[]> {
+    return unwrap(await this.db.rpc('list_codes')) as unknown as CodeListItem[];
   }
 
   async getCodeToc(codeEli: string): Promise<CodeToc | null> {
@@ -248,21 +253,6 @@ export class SupabaseRepository implements Repository {
       .order('generated_at', { ascending: false })
       .limit(50);
     return unwrap(result) as unknown as CodeExplanation[];
-  }
-
-  async explainProvision(codeEli: string, path: string): Promise<ExplainResponse> {
-    const { data, error } = await this.db.functions.invoke('explain', { body: { code_eli: codeEli, path } });
-    if (error) {
-      if (error instanceof FunctionsHttpError) {
-        const response = error.context as Response;
-        const body = (await response.json().catch(() => null)) as { error?: string } | null;
-        throw explainFailureFrom(response.status, body?.error);
-      }
-      if (error instanceof FunctionsFetchError) throw explainFailureFrom(null, null);
-      throw explainFailureFrom(500, null);
-    }
-    if (!isExplainResponse(data)) throw new ExplainFailure('server', 'Nieprawidłowa odpowiedź serwera objaśnień.', 200);
-    return data;
   }
 
   // --- Dane użytkownika. Tabele nie mają domyślnego user_id = auth.uid(), więc podajemy go jawnie

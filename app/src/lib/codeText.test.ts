@@ -5,7 +5,6 @@ import {
   articlesLabel,
   consolidatedTextLabel,
   articleView,
-  explainTargets,
   headingTitle,
   searchStems,
   splitLines,
@@ -105,11 +104,6 @@ describe('articleView', () => {
     const view = articleView(units)!;
     expect(view.blocks.map((b) => b.path)).toEqual(['art=22/par=1', 'art=22/par=1^1', 'art=22/par=2']);
     expect(view.blocks[0]!.lines[0]!.lead).toBe('§ 1.');
-    expect(explainTargets(view)).toEqual([
-      { path: 'art=22', label: 'Cały artykuł' },
-      { path: 'art=22/par=1', label: '§ 1' },
-      { path: 'art=22/par=1^1', label: '§ 1¹' },
-    ]);
   });
 
   it('keeps the intro before points', () => {
@@ -131,7 +125,6 @@ describe('articleView', () => {
     const view = articleView([art])!;
     expect(view.blocks).toHaveLength(1);
     expect(view.blocks[0]!.lines[0]!.text).toBe('(uchylony)');
-    expect(explainTargets(view)).toEqual([{ path: 'art=4', label: 'Cały artykuł' }]);
   });
 
   it('returns null without an article unit', () => {

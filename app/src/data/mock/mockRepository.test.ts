@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { addDays } from '../../lib/dates';
 import { RADAR_UPCOMING_DAYS, sinceTimestamp, STAGED_LOOKBACK_DAYS, upcomingEntries } from '../../lib/radar';
 import { resolveDataSource } from '../config';
+import { ACT_COLUMNS, PROCESS_COLUMNS } from '../types';
 import { MockRepository } from './mockRepository';
 
 const repo = new MockRepository();
@@ -114,5 +115,27 @@ describe('resolveDataSource', () => {
       resolveDataSource({ EXPO_PUBLIC_SUPABASE_URL: 'https://x.supabase.co', EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'pub' })
         .kind,
     ).toBe('supabase');
+  });
+});
+
+describe('MockRepository – tekst aktu i opis projektu', () => {
+  it('act_text: tekst z PDF dla dwóch aktów, null dla pozostałych', async () => {
+    const text = await repo.getActText('DU/2026/1657');
+    expect(text).toMatchObject({ eli: 'DU/2026/1657', text_type: 'O', file_name: 'D20261657.pdf', page_count: 6 });
+    expect(text!.source_url).toBe('https://api.sejm.gov.pl/eli/acts/DU/2026/1657/text/O/D20261657.pdf');
+    expect(text!.clean_text).toContain('Art. 5. Ustawa wchodzi w życie z dniem 1 marca 2027 r.');
+    expect(text!.footnotes).toEqual([expect.objectContaining({ label: '1', page: 1 })]);
+    expect(await repo.getActText('DU/2026/1713')).toBeNull();
+  });
+
+  it('wiersze mają tylko kolumny z bazy (ACT_COLUMNS / PROCESS_COLUMNS + kolumny wewnętrzne), projekty z opisem', async () => {
+    const allowed = (columns: string, extra: string[]) => new Set([...columns.split(','), ...extra]);
+    const actCols = allowed(ACT_COLUMNS, ['valid_from', 'has_html', 'has_pdf', 'topics_source']);
+    const processCols = allowed(PROCESS_COLUMNS, ['topics_source']);
+    const acts = await repo.listActs({ limit: 100 });
+    expect(acts.flatMap((a) => Object.keys(a).filter((k) => !actCols.has(k)))).toEqual([]);
+    const bills = await repo.listBills({ limit: 100 });
+    expect(bills.flatMap((p) => Object.keys(p).filter((k) => !processCols.has(k)))).toEqual([]);
+    expect(bills.filter((p) => p.description?.startsWith('projekt dotyczy')).length).toBeGreaterThanOrEqual(5);
   });
 });

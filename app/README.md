@@ -29,7 +29,9 @@ npm run export:android    # dowód, że bundel się buduje (wynik w dist/, ignor
 
 `npm run fixtures` (Node ≥ 23.6) przelicza `src/data/mock/fixtures/*.json` z `data/samples/` mapperami backendu
 (`supabase/functions/_shared/eli/map.ts`, `sejm/map.ts`), więc wiersze mają kształt tabel z bazy.
-Streszczenia AI w danych przykładowych ma tylko DU/2026/1656 i DU/2026/1657 (napisane ręcznie na podstawie PDF).
+Tekst aktu (`act_texts.json`, kształt RPC `act_text`) mają DU/2026/1656 i DU/2026/1657 – odczytany z PDF w
+`data/samples/eli/` tym samym ekstraktorem (`unpdf` z katalogu głównego repo) i czyszczeniem (`_shared/text/clean.ts`)
+co w backendzie. Procesy mają `description` z API Sejmu (mapper `sejm/map.ts`).
 
 ## Struktura
 
@@ -42,8 +44,19 @@ Streszczenia AI w danych przykładowych ma tylko DU/2026/1656 i DU/2026/1657 (na
   hooki pobierania, `UserPrefs` (tematy i obserwowane – wspólny stan ekranów)
 - `src/push/` – `expo-notifications`: zgoda, token, rejestracja (`PushProvider`), kliknięcie powiadomienia
   (`useNotificationObserver`); pliki `.web.ts` – zaślepki dla przeglądarki
-- `src/ui/` – komponenty (karty, pasek etapów, streszczenie AI z etykietą, źródła z datą pobrania, przyciski,
-  przełączniki, „Obserwuj”)
+- `src/ui/` – komponenty (karty, pasek etapów, tekst aktu, znaczniki tematów i słów kluczowych, źródła z datą
+  pobrania, przyciski, przełączniki, „Obserwuj”)
+
+## Bez AI
+
+Aplikacja nie korzysta z AI (decyzja z 2026-12-18). Pokazuje wyłącznie materiały źródłowe:
+- **W drodze** – urzędowy opis projektu z API Sejmu (`processes.description`, „Opis projektu (Sejm)”): na karcie
+  3 linie, w szczegółach całość z linkiem do druków; brak opisu → „Sejm nie podał opisu tego projektu.”
+- **Weszło** – karta: typ aktu, daty z licznikiem, tematy i do 3 słów kluczowych ISAP (`src/lib/tags.ts`).
+  Szczegóły: sekcja „Tekst aktu” z RPC `act_text(p_eli)` – `src/lib/actText.ts` dzieli `clean_text` na nagłówek
+  Dziennika Ustaw, rodzaj i tytuł aktu, rozdziały, artykuły, §/ust./pkt/lit. z wcięciami, przepisy nowelizowane
+  w cudzysłowie (kreska z lewej) i podpis; odnośniki „¹⁾” zostają w tekście, przypisy pod tekstem. Długie teksty
+  zwinięte („Pokaż cały tekst”, potem po 400 akapitów). `null` → „Tekst aktu jest w przygotowaniu” + ISAP i PDF.
 
 ## Kodeksy
 
@@ -52,24 +65,18 @@ Streszczenia AI w danych przykładowych ma tylko DU/2026/1656 i DU/2026/1657 (na
   jsonb – PostgREST oddaje najwyżej 1000 wierszy, a KPC ma > 2 tys. pozycji), `code_article(code_eli, path)`
   (poddrzewo artykułu, brzmienie przyszłe `@future`, nagłówki, poprzedni/następny), `search_code(code_eli, q)`
   (wszystkie słowa, końcówki odcinane – „urlop wypoczynkowy” znajduje „urlopu wypoczynkowego”). Orzecznictwo
-  i objaśnienia oficjalne – zwykłe zapytanie do `explanations`.
+  i objaśnienia oficjalne – zwykłe zapytanie do `explanations` (`kind in ('official','case_law')`).
 - Adresy: `/kodeks/kp`, `/kodeks/kp/art=22^1` (w URL kodowane), część artykułu `/kodeks/kp/art=22/par=1` – otwiera
-  artykuł z wybranym § do objaśnienia.
+  artykuł z wyróżnionym §.
 - Spis treści: rozwijane nagłówki, `@shopify/flash-list`; wyszukiwarka rozpoznaje numer („22¹”, „art. 22 § 1”,
   „art. 3 ust. 1 pkt 2”, „22(1)”) bez serwera, inne zapytania (≥ 3 znaki) idą do `search_code`.
 - Tekst artykułu: bloki §/ust./pkt (`src/lib/codeText.ts`), bez odnośników przypisów redakcyjnych tekstu jednolitego.
-- „Wolna interpretacja (AI)”: na żądanie, `supabase.functions.invoke('explain', { body: { code_eli, path } })` z JWT
-  sesji anonimowej; etykieta – stała `AI_EXPLANATION_LABEL` (test pilnuje zgodności z `docs/teksty-zastrzezen.md`
-  i z backendem), oznaczenie przepisu i link „Tekst przepisu w ISAP”. Błędy: 429 → „Dzienny limit objaśnień
-  wyczerpany, spróbuj jutro”, 422 (uchylony / za długi / odmowa), 404, 401, 500 i brak sieci (`src/lib/explain.ts`).
 - „Obserwuj” na ekranie kodeksu zapisuje akt bazowy (np. `DU/1974/141`) w `user_watched_acts`; w Moim radarze
   i w Tematach taki wpis prowadzi do ekranu kodeksu.
 - Dane przykładowe: `src/data/mock/fixtures/codes.json` (8 kodeksów), `code_kp.json` (fragment Kodeksu pracy:
   art. 1–18⁵, 22–24, 30–31, 94–101; tekst nadrzędnej jednostki bez powtórzeń – składany w `mockCodes.ts`),
   `code_explanations.json` (orzeczenia SAOS do art. 22, 30, 94). Regeneracja z lokalnej bazy z prawdziwymi tekstami:
   `SUPABASE_URL=http://127.0.0.1:54321 SUPABASE_KEY=<publishable> npm run fixtures:codes`.
-  Przykładowe objaśnienie AI (tylko cały art. 22 KP) napisane ręcznie na podstawie tekstu przepisu –
-  `src/data/mock/exampleExplanation.ts`, na ekranie oznaczone jako przykład.
 
 ## Tematy, obserwowane, „Usuń moje dane”
 
@@ -99,6 +106,6 @@ Streszczenia AI w danych przykładowych ma tylko DU/2026/1656 i DU/2026/1657 (na
 
 ## O aplikacji
 
-Teksty z `docs/teksty-zastrzezen.md` (dosłownie). Adres polityki prywatności i e-mail kontaktowy: `app.json`
+Teksty z `docs/teksty-zastrzezen.md` (dosłownie; stałe w `src/lib/aboutTexts.ts`, zgodność pilnuje test). Adres polityki prywatności i e-mail kontaktowy: `app.json`
 → `expo.extra.privacyPolicyUrl` / `contactEmail` (teraz adresy zastępcze `example.com`, oznaczone na ekranie jako
 tymczasowe) albo zmienne `EXPO_PUBLIC_PRIVACY_POLICY_URL` / `EXPO_PUBLIC_CONTACT_EMAIL`. Wersja z `expo.version`.

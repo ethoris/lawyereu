@@ -139,3 +139,13 @@ export function progressAccessibilityLabel(p: ProcessStatusFields): string {
   }
   return `Postęp prac: ${status.label}`;
 }
+
+/**
+ * Urzędowy opis projektu z API Sejmu (processes.description) do wyświetlenia: bez zbędnych spacji, z wielkiej litery
+ * („projekt dotyczy …” → „Projekt dotyczy …”). Treść bez zmian. Pusty / brak → null.
+ */
+export function processDescriptionText(description: string | null | undefined): string | null {
+  const text = (description ?? '').replace(/\s+/g, ' ').trim();
+  if (!text) return null;
+  return text.charAt(0).toLocaleUpperCase('pl') + text.slice(1);
+}

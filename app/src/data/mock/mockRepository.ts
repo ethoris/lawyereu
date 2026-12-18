@@ -13,15 +13,15 @@ import {
   type Repository,
   type UpcomingQuery,
 } from '../repository';
-import { ExplainFailure, EXPLAIN_MESSAGES, type ExplainResponse } from '../../lib/explain';
 import { baseArticlePath } from '../../lib/provisions';
 import type {
   Act,
   ActReference,
+  ActText,
   CodeArticle,
   CodeExplanation,
   CodeSearchHit,
-  CodeSummary,
+  CodeListItem,
   CodeToc,
   NotificationLogEntry,
   Process,
@@ -29,7 +29,6 @@ import type {
   Topic,
   WatchedItems,
 } from '../types';
-import { EXAMPLE_EXPLANATIONS } from './exampleExplanation';
 import { fixtures, type Fixtures } from './fixtures';
 import { mockArticle, mockSearch, mockToc } from './mockCodes';
 
@@ -105,7 +104,7 @@ export class MockRepository implements Repository {
 
   constructor(
     private readonly data: Fixtures = fixtures,
-    /** Sztuczne opóźnienie (ms), żeby w trybie mock było widać stany ładowania. */
+    /** Opóźnienie (ms), żeby w trybie mock było widać stany ładowania. */
     private readonly latencyMs = 0,
     private user: MockUserState = emptyUserState(),
   ) {}
@@ -154,6 +153,10 @@ export class MockRepository implements Repository {
     return this.delay(this.data.acts.find((a) => a.eli === eli) ?? null);
   }
 
+  getActText(eli: string): Promise<ActText | null> {
+    return this.delay(this.data.actTexts[eli] ?? null);
+  }
+
   listActReferences(eli: string): Promise<ActReference[]> {
     return this.delay(this.data.actReferences.filter((r) => r.from_eli === eli));
   }
@@ -195,7 +198,7 @@ export class MockRepository implements Repository {
 
   // --- Kodeksy: lista wszystkich, tekst tylko fragmentu Kodeksu pracy (fixtures.codeTexts) ---
 
-  listCodes(): Promise<CodeSummary[]> {
+  listCodes(): Promise<CodeListItem[]> {
     return this.delay([...this.data.codes].sort((a, b) => a.sort_order - b.sort_order));
   }
 
@@ -230,12 +233,6 @@ export class MockRepository implements Repository {
         .map(({ code_eli: _c, ...e }) => e)
         .sort((a, b) => b.generated_at.localeCompare(a.generated_at)),
     );
-  }
-
-  explainProvision(codeEli: string, path: string): Promise<ExplainResponse> {
-    const example = EXAMPLE_EXPLANATIONS.find((e) => e.code_eli === codeEli && e.path === path);
-    if (!example) return Promise.reject(new ExplainFailure('unavailable', EXPLAIN_MESSAGES.unavailable));
-    return this.delay(example);
   }
 
   // --- Dane użytkownika w pamięci; zachowanie jak w bazie (klucze główne, kolejność, klucz obcy procesu). ---

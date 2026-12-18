@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 
 import { articleView } from '../../lib/codeText';
 import { buildTocTree, findArticle, visibleRows } from '../../lib/codeToc';
-import { ExplainFailure } from '../../lib/explain';
 import { fixtures } from './fixtures';
 import { expandUnits, mockArticle, mockSearch, mockToc, type CompactUnit } from './mockCodes';
 import { MockRepository } from './mockRepository';
@@ -98,13 +97,6 @@ describe('MockRepository – codes', () => {
     expect(list).toHaveLength(3);
     expect(list.every((e) => e.kind === 'case_law' && e.source_url?.startsWith('https://www.saos.org.pl/'))).toBe(true);
     expect(await repo.listArticleExplanations(KP, 'art=1')).toEqual([]);
-  });
-
-  it('serves the example AI explanation only for art. 22', async () => {
-    const ex = await repo.explainProvision(KP, 'art=22');
-    expect(ex.example).toBe(true);
-    expect(ex.disclaimer).toContain('nie jest poradą prawną');
-    await expect(repo.explainProvision(KP, 'art=30')).rejects.toBeInstanceOf(ExplainFailure);
   });
 
   it('returns empty text for codes without fixture text', async () => {

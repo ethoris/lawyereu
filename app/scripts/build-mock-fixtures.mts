@@ -12,10 +12,20 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { actToRow, assignTopicsByKeywords, referencesToRows, topicKeywords } from '../../supabase/functions/_shared/eli/map.ts';
+import { extractText } from 'unpdf';
+
+import {
+  actToRow,
+  assignTopicsByKeywords,
+  pickBestTextFile,
+  referencesToRows,
+  topicKeywords,
+} from '../../supabase/functions/_shared/eli/map.ts';
 import type { EliAct } from '../../supabase/functions/_shared/eli/types.ts';
 import { processToRow, stagesToRows } from '../../supabase/functions/_shared/sejm/map.ts';
 import type { ProcessDetails } from '../../supabase/functions/_shared/sejm/types.ts';
+import { extractPages } from '../../supabase/functions/_shared/text/extract.ts';
+import { cleanActText } from '../../supabase/functions/_shared/text/clean.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = join(here, '..', '..');
@@ -74,52 +84,14 @@ for (const act of actSources) {
   if (!prev || (!prev.comments && act.comments)) byEli.set(act.ELI, act);
 }
 
-/**
- * Streszczenia przykładowe – napisane ręcznie na podstawie PDF z data/samples/eli/ (act_DU_2026_1656.pdf,
- * act_DU_2026_1657.pdf) w formacie wyniku kolejki process-queue. W prawdziwej bazie generuje je Claude.
- */
-const MOCK_SUMMARIES: Record<string, { summary: string; key_changes: string[]; affected: string[] }> = {
-  'DU/2026/1656': {
-    summary:
-      'Ustawa zmienia zasady udostępniania danych z rejestru PESEL instytucjom finansowym. Banki, SKOK-i, firmy inwestycyjne, TFI i zakłady ubezpieczeń mogą odpłatnie otrzymywać dane o serii, numerze i dacie ważności nowych dowodów osobistych swoich klientów, aby zaktualizować te dane.',
-    key_changes: [
-      'Nowe brzmienie art. 49a ustawy o ewidencji ludności',
-      'Krąg instytucji finansowych, którym udostępnia się dane o dowodach osobistych klientów, obejmuje m.in. firmy inwestycyjne, TFI i zakłady ubezpieczeń',
-      'Część instytucji może otrzymywać dane za pośrednictwem instytucji utworzonej na podstawie Prawa bankowego',
-      'Dotychczasowe przepisy wykonawcze wydane na podstawie art. 56 zachowują moc',
-    ],
-    affected: ['banki i SKOK-i', 'firmy inwestycyjne i TFI', 'zakłady ubezpieczeń', 'klienci tych instytucji'],
-  },
-  'DU/2026/1657': {
-    summary:
-      'Ustawa zmienia Kodeks postępowania karnego w zakresie pouczeń dla uczestników postępowania. Rozszerza treść pouczeń dla zatrzymanych, podejrzanych, pokrzywdzonych, świadków i oskarżonych oraz wprowadza osobne wzory pouczeń dla osób, które nie ukończyły 18 lat.',
-    key_changes: [
-      'Wzory pouczeń z tłumaczeniami na języki obce będą publikowane na stronie Ministerstwa Sprawiedliwości',
-      'Zatrzymany i tymczasowo aresztowany są pouczani o prawie do odszkodowania za niewątpliwie niesłuszne zatrzymanie lub areszt',
-      'Rozszerzona treść pouczeń dla podejrzanego, pokrzywdzonego i świadka',
-      'Odrębne wzory pouczeń dla osób, które nie ukończyły 18 lat; pouczenie doręcza się też ich przedstawicielowi',
-    ],
-    affected: ['podejrzani i oskarżeni', 'pokrzywdzeni', 'świadkowie', 'osoby poniżej 18 lat w postępowaniu karnym'],
-  },
-};
-
-const MOCK_MODEL = 'fixture (ręcznie, na podstawie PDF)';
-
 const acts = [...byEli.values()]
   .map((detail) => {
     const { raw: _raw, ...row } = actToRow(detail, FETCHED_AT);
     const assigned = assignTopicsByKeywords(topicKeywords(detail), topics);
-    const summary = MOCK_SUMMARIES[detail.ELI];
     return {
       ...row,
       topics: assigned,
       topics_source: assigned.length > 0 ? 'keywords' : null,
-      summary_ai: summary?.summary ?? null,
-      summary_details: summary
-        ? { key_changes: summary.key_changes, affected: summary.affected, input_truncated: false, input: 'text' }
-        : null,
-      summary_model: summary ? MOCK_MODEL : null,
-      summary_generated_at: summary ? FETCHED_AT.toISOString() : null,
     };
   })
   .sort((a, b) => b.position - a.position);
@@ -132,7 +104,7 @@ const actReferences = [...byEli.values()].flatMap((detail) => referencesToRows(d
 
 const PROCESS_NUMBERS = ['258', '2007', '611', '1041', '1424', '3184', '2557'];
 
-/** Procesy nie mają słów kluczowych ISAP – tematy nadaje AI. W danych przykładowych: ręcznie. */
+/** Procesy nie mają słów kluczowych ISAP. W danych przykładowych tematy przypisano ręcznie. */
 const PROCESS_TOPICS: Record<string, string[]> = {
   '611': ['karne'],
   '1041': ['firma'],
@@ -142,6 +114,7 @@ const PROCESS_TOPICS: Record<string, string[]> = {
 const processDetails = PROCESS_NUMBERS.map((n) => readJson<ProcessDetails>('sejm', `process_${n}.json`));
 
 const processes = processDetails.map((p) => {
+  // row.description – urzędowy opis projektu z API Sejmu (processes.description).
   const { raw: _raw, ...row } = processToRow(p, { fetchedAt: FETCHED_AT });
   const linkedAct = row.eli ? acts.find((a) => a.eli === row.eli) : undefined;
   const topicsForProcess = PROCESS_TOPICS[p.number] ?? linkedAct?.topics ?? [];
@@ -149,14 +122,43 @@ const processes = processDetails.map((p) => {
     ...row,
     topics: topicsForProcess,
     topics_source: topicsForProcess.length > 0 ? 'manual' : null,
-    summary_ai: null,
-    summary_details: null,
-    summary_model: null,
-    summary_generated_at: null,
   };
 });
 
 const processStages = processDetails.flatMap((p) => stagesToRows(p).map(({ raw: _raw, ...row }) => row));
+
+// ---------------------------------------------------------------------------
+// Tekst aktu (RPC act_text) – z PDF w data/samples/eli/ przez ten sam ekstraktor (unpdf z katalogu głównego
+// repozytorium) i czyszczenie (_shared/text/clean.ts), których używa backend.
+// ---------------------------------------------------------------------------
+
+const ACT_TEXT_PDFS: Record<string, string> = {
+  'DU/2026/1656': 'act_DU_2026_1656.pdf',
+  'DU/2026/1657': 'act_DU_2026_1657.pdf',
+};
+
+const actTexts: Record<string, unknown> = {};
+for (const [eli, file] of Object.entries(ACT_TEXT_PDFS)) {
+  const detail = byEli.get(eli);
+  if (!detail) throw new Error(`Brak aktu ${eli} w próbkach`);
+  // Plik w data/samples to tekst ogłoszony (typ O, z nagłówkiem Dziennika Ustaw); backend wybiera plik
+  // pickBestTextFile – w danych przykładowych liczy się kształt odpowiedzi, nie wybór pliku.
+  const ref = detail.texts?.find((t) => t.type === 'O') ?? pickBestTextFile(detail);
+  if (!ref) throw new Error(`Akt ${eli} nie ma pliku tekstu w próbkach`);
+  const bytes = new Uint8Array(readFileSync(join(samples, 'eli', file)));
+  const { pages } = await extractPages(bytes, extractText);
+  const cleaned = cleanActText(pages);
+  actTexts[eli] = {
+    eli,
+    text_type: ref.type,
+    file_name: ref.fileName,
+    source_url: `https://api.sejm.gov.pl/eli/acts/${eli}/text/${ref.type}/${ref.fileName}`,
+    fetched_at: FETCHED_AT.toISOString(),
+    clean_text: cleaned.cleanText,
+    footnotes: cleaned.footnotes,
+    page_count: pages.length,
+  };
+}
 
 // ---------------------------------------------------------------------------
 
@@ -169,9 +171,10 @@ write('acts.json', acts);
 write('act_references.json', actReferences);
 write('processes.json', processes);
 write('process_stages.json', processStages);
+write('act_texts.json', actTexts);
 write('meta.json', { fetched_at: FETCHED_AT.toISOString(), source: 'data/samples (API Sejmu i ELI)' });
 
 console.log(
   `topics: ${topics.length}, acts: ${acts.length}, act_references: ${actReferences.length}, ` +
-    `processes: ${processes.length}, process_stages: ${processStages.length}`,
+    `processes: ${processes.length}, process_stages: ${processStages.length}, act_texts: ${Object.keys(actTexts).length}`,
 );

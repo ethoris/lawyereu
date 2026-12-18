@@ -1,19 +1,18 @@
-// Artykuł kodeksu: /kodeks/kp/art=22 (albo część: /kodeks/kp/art=22/par=1 – wybiera ją do objaśnienia).
+// Artykuł kodeksu: /kodeks/kp/art=22 (albo część: /kodeks/kp/art=22/par=1 – wyróżniona w tekście).
 // Tekst z bieżącego tekstu jednolitego, brzmienie przyszłe (jeśli jest), poprzedni/następny artykuł, źródło
-// i trzy warstwy objaśnień: wolna interpretacja (AI) na żądanie, orzecznictwo (SAOS), oficjalne objaśnienia.
+// i dwie warstwy objaśnień: orzecznictwo (SAOS) i oficjalne objaśnienia urzędów.
 
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 
 import { useRepository } from '@/src/data/DataProvider';
 import { useAsync } from '@/src/data/hooks';
 import type { CodeArticle, CodeExplanation } from '@/src/data/types';
-import { articleView, consolidatedTextLabel, explainTargets, headingTitle } from '@/src/lib/codeText';
+import { articleView, consolidatedTextLabel, headingTitle } from '@/src/lib/codeText';
 import { formatDatePl } from '@/src/lib/dates';
 import { eliDisplay, isapUrlFromEli } from '@/src/lib/eli';
 import {
-  articlePathOf,
   baseArticlePath,
   codeEliForSlug,
   codeIsapUrl,
@@ -22,7 +21,6 @@ import {
   provisionScreenPath,
   withVariant,
 } from '@/src/lib/provisions';
-import { AiExplanationPanel } from '@/src/ui/AiExplanation';
 import { CaseLawList, OfficialExplanationsList } from '@/src/ui/ArticleExplanations';
 import { Button } from '@/src/ui/Button';
 import { ExternalLink } from '@/src/ui/ExternalLink';
@@ -104,17 +102,8 @@ function ArticleContent({
   const [future, setFuture] = useState(hasFuture && isFuturePath(requestedPath));
   const units = future ? data.future : data.article;
   const view = useMemo(() => articleView(units), [units]);
-  const targets = useMemo(() => (view ? explainTargets(view) : []), [view]);
-
-  // Wybrany fragment do objaśnienia: część z adresu (…/par=1) albo cały artykuł; po zmianie brzmienia – odpowiednik.
-  const initial = withVariant(requestedPath, future);
-  const [selected, setSelected] = useState(initial);
-  useEffect(() => {
-    setSelected((cur) => {
-      const mapped = withVariant(cur, future);
-      return targets.some((t) => t.path === mapped) ? mapped : (targets[0]?.path ?? mapped);
-    });
-  }, [future, targets]);
+  // Część z adresu (…/par=1) wyróżniona w tekście; po zmianie brzmienia – jej odpowiednik.
+  const highlight = withVariant(requestedPath, future);
 
   if (!view) return <EmptyView title="Nie udało się odczytać przepisu" />;
   const { article } = view;
@@ -123,7 +112,6 @@ function ArticleContent({
   const official = explanations.filter((e) => e.kind === 'official');
   const tjIsap = code.tj_eli ? isapUrlFromEli(code.tj_eli) : null;
   const breadcrumb = data.ancestors.map((a) => headingTitle(a.label, a.text)).join(' › ');
-  const selectedTarget = targets.some((t) => t.path === selected) ? selected : article.path;
 
   return (
     <ScrollView
@@ -187,7 +175,7 @@ function ArticleContent({
         </View>
       ) : null}
 
-      <ProvisionText blocks={view.blocks} highlight={selectedTarget === article.path ? null : selectedTarget} />
+      <ProvisionText blocks={view.blocks} highlight={highlight === article.path ? null : highlight} />
 
       <View style={styles.nav}>
         {data.prev ? (
@@ -207,19 +195,6 @@ function ArticleContent({
           />
         ) : null}
       </View>
-
-      <Section title="Wolna interpretacja (AI)">
-        <AiExplanationPanel
-          key={articlePathOf(article.path)}
-          codeEli={code.code_eli}
-          codeName={code.name}
-          targets={targets}
-          selected={selectedTarget}
-          onSelect={setSelected}
-          isRepealed={article.is_repealed}
-          tjEli={code.tj_eli}
-        />
-      </Section>
 
       <Section title="Orzecznictwo" subtitle="Orzeczenia sądów powołujące ten artykuł">
         <CaseLawList items={caseLaw} />

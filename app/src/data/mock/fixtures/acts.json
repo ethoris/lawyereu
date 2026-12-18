@@ -42,11 +42,7 @@
    "zdrowie",
    "emerytury"
   ],
-  "topics_source": "keywords",
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": "keywords"
  },
  {
   "eli": "DU/2026/1712",
@@ -79,11 +75,7 @@
   "change_date": "2026-12-17T09:39:21.000Z",
   "fetched_at": "2026-12-17T20:50:00.000Z",
   "topics": [],
-  "topics_source": null,
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": null
  },
  {
   "eli": "DU/2026/1711",
@@ -113,11 +105,7 @@
   "change_date": "2026-12-17T09:39:21.000Z",
   "fetched_at": "2026-12-17T20:50:00.000Z",
   "topics": [],
-  "topics_source": null,
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": null
  },
  {
   "eli": "DU/2026/1710",
@@ -146,11 +134,7 @@
   "change_date": "2026-12-17T09:39:21.000Z",
   "fetched_at": "2026-12-17T20:50:00.000Z",
   "topics": [],
-  "topics_source": null,
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": null
  },
  {
   "eli": "DU/2026/1709",
@@ -184,11 +168,7 @@
   "topics": [
    "mieszkanie"
   ],
-  "topics_source": "keywords",
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": "keywords"
  },
  {
   "eli": "DU/2026/1703",
@@ -228,11 +208,7 @@
   "change_date": "2026-12-16T10:31:50.000Z",
   "fetched_at": "2026-12-17T20:50:00.000Z",
   "topics": [],
-  "topics_source": null,
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": null
  },
  {
   "eli": "DU/2026/1686",
@@ -262,11 +238,7 @@
   "change_date": "2026-12-17T12:01:36.000Z",
   "fetched_at": "2026-12-17T20:50:00.000Z",
   "topics": [],
-  "topics_source": null,
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": null
  },
  {
   "eli": "DU/2026/1684",
@@ -300,11 +272,7 @@
   "topics": [
    "podatki"
   ],
-  "topics_source": "keywords",
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": "keywords"
  },
  {
   "eli": "DU/2026/1680",
@@ -344,11 +312,7 @@
   "topics": [
    "mieszkanie"
   ],
-  "topics_source": "keywords",
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": "keywords"
  },
  {
   "eli": "DU/2026/1671",
@@ -383,11 +347,7 @@
   "topics": [
    "podatki"
   ],
-  "topics_source": "keywords",
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": "keywords"
  },
  {
   "eli": "DU/2026/1669",
@@ -417,11 +377,7 @@
   "change_date": "2026-12-14T11:55:01.000Z",
   "fetched_at": "2026-12-17T20:50:00.000Z",
   "topics": [],
-  "topics_source": null,
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": null
  },
  {
   "eli": "DU/2026/1668",
@@ -450,11 +406,7 @@
   "change_date": "2026-12-14T11:59:13.000Z",
   "fetched_at": "2026-12-17T20:50:00.000Z",
   "topics": [],
-  "topics_source": null,
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": null
  },
  {
   "eli": "DU/2026/1667",
@@ -487,11 +439,7 @@
   "topics": [
    "podatki"
   ],
-  "topics_source": "keywords",
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": "keywords"
  },
  {
   "eli": "DU/2026/1666",
@@ -524,11 +472,7 @@
   "topics": [
    "podatki"
   ],
-  "topics_source": "keywords",
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": "keywords"
  },
  {
   "eli": "DU/2026/1658",
@@ -562,11 +506,7 @@
   "topics": [
    "podatki"
   ],
-  "topics_source": "keywords",
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": "keywords"
  },
  {
   "eli": "DU/2026/1657",
@@ -598,26 +538,7 @@
   "topics": [
    "karne"
   ],
-  "topics_source": "keywords",
-  "summary_ai": "Ustawa zmienia Kodeks postępowania karnego w zakresie pouczeń dla uczestników postępowania. Rozszerza treść pouczeń dla zatrzymanych, podejrzanych, pokrzywdzonych, świadków i oskarżonych oraz wprowadza osobne wzory pouczeń dla osób, które nie ukończyły 18 lat.",
-  "summary_details": {
-   "key_changes": [
-    "Wzory pouczeń z tłumaczeniami na języki obce będą publikowane na stronie Ministerstwa Sprawiedliwości",
-    "Zatrzymany i tymczasowo aresztowany są pouczani o prawie do odszkodowania za niewątpliwie niesłuszne zatrzymanie lub areszt",
-    "Rozszerzona treść pouczeń dla podejrzanego, pokrzywdzonego i świadka",
-    "Odrębne wzory pouczeń dla osób, które nie ukończyły 18 lat; pouczenie doręcza się też ich przedstawicielowi"
-   ],
-   "affected": [
-    "podejrzani i oskarżeni",
-    "pokrzywdzeni",
-    "świadkowie",
-    "osoby poniżej 18 lat w postępowaniu karnym"
-   ],
-   "input_truncated": false,
-   "input": "text"
-  },
-  "summary_model": "fixture (ręcznie, na podstawie PDF)",
-  "summary_generated_at": "2026-12-17T20:50:00.000Z"
+  "topics_source": "keywords"
  },
  {
   "eli": "DU/2026/1656",
@@ -646,26 +567,7 @@
   "change_date": "2026-12-14T09:35:00.000Z",
   "fetched_at": "2026-12-17T20:50:00.000Z",
   "topics": [],
-  "topics_source": null,
-  "summary_ai": "Ustawa zmienia zasady udostępniania danych z rejestru PESEL instytucjom finansowym. Banki, SKOK-i, firmy inwestycyjne, TFI i zakłady ubezpieczeń mogą odpłatnie otrzymywać dane o serii, numerze i dacie ważności nowych dowodów osobistych swoich klientów, aby zaktualizować te dane.",
-  "summary_details": {
-   "key_changes": [
-    "Nowe brzmienie art. 49a ustawy o ewidencji ludności",
-    "Krąg instytucji finansowych, którym udostępnia się dane o dowodach osobistych klientów, obejmuje m.in. firmy inwestycyjne, TFI i zakłady ubezpieczeń",
-    "Część instytucji może otrzymywać dane za pośrednictwem instytucji utworzonej na podstawie Prawa bankowego",
-    "Dotychczasowe przepisy wykonawcze wydane na podstawie art. 56 zachowują moc"
-   ],
-   "affected": [
-    "banki i SKOK-i",
-    "firmy inwestycyjne i TFI",
-    "zakłady ubezpieczeń",
-    "klienci tych instytucji"
-   ],
-   "input_truncated": false,
-   "input": "text"
-  },
-  "summary_model": "fixture (ręcznie, na podstawie PDF)",
-  "summary_generated_at": "2026-12-17T20:50:00.000Z"
+  "topics_source": null
  },
  {
   "eli": "DU/2026/1646",
@@ -701,11 +603,7 @@
   "topics": [
    "kierowcy"
   ],
-  "topics_source": "keywords",
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": "keywords"
  },
  {
   "eli": "DU/2026/1632",
@@ -735,11 +633,7 @@
   "change_date": "2026-12-09T11:14:03.000Z",
   "fetched_at": "2026-12-17T20:50:00.000Z",
   "topics": [],
-  "topics_source": null,
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": null
  },
  {
   "eli": "DU/2026/1621",
@@ -768,11 +662,7 @@
   "change_date": "2026-12-07T13:48:44.000Z",
   "fetched_at": "2026-12-17T20:50:00.000Z",
   "topics": [],
-  "topics_source": null,
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": null
  },
  {
   "eli": "DU/2026/1618",
@@ -806,11 +696,7 @@
   "topics": [
    "zdrowie"
   ],
-  "topics_source": "keywords",
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": "keywords"
  },
  {
   "eli": "DU/2026/1617",
@@ -841,11 +727,7 @@
   "change_date": "2026-12-07T13:43:35.000Z",
   "fetched_at": "2026-12-17T20:50:00.000Z",
   "topics": [],
-  "topics_source": null,
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": null
  },
  {
   "eli": "DU/2026/1609",
@@ -881,11 +763,7 @@
   "topics": [
    "podatki"
   ],
-  "topics_source": "keywords",
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": "keywords"
  },
  {
   "eli": "DU/2026/1608",
@@ -917,11 +795,7 @@
   "topics": [
    "cywilne"
   ],
-  "topics_source": "keywords",
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": "keywords"
  },
  {
   "eli": "DU/2026/1607",
@@ -954,11 +828,7 @@
   "topics": [
    "zdrowie"
   ],
-  "topics_source": "keywords",
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": "keywords"
  },
  {
   "eli": "DU/2026/1605",
@@ -1009,11 +879,7 @@
    "emerytury",
    "edukacja"
   ],
-  "topics_source": "keywords",
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": "keywords"
  },
  {
   "eli": "DU/2026/1604",
@@ -1049,11 +915,7 @@
   "change_date": "2026-12-07T13:30:59.000Z",
   "fetched_at": "2026-12-17T20:50:00.000Z",
   "topics": [],
-  "topics_source": null,
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": null
  },
  {
   "eli": "DU/2026/1600",
@@ -1086,11 +948,7 @@
   "topics": [
    "karne"
   ],
-  "topics_source": "keywords",
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": "keywords"
  },
  {
   "eli": "DU/2026/1599",
@@ -1120,11 +978,7 @@
   "change_date": "2026-12-03T09:00:20.000Z",
   "fetched_at": "2026-12-17T20:50:00.000Z",
   "topics": [],
-  "topics_source": null,
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": null
  },
  {
   "eli": "DU/2026/1598",
@@ -1155,11 +1009,7 @@
   "change_date": "2026-12-03T09:00:19.000Z",
   "fetched_at": "2026-12-17T20:50:00.000Z",
   "topics": [],
-  "topics_source": null,
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": null
  },
  {
   "eli": "DU/2026/1597",
@@ -1190,11 +1040,7 @@
   "change_date": "2026-12-03T09:00:18.000Z",
   "fetched_at": "2026-12-17T20:50:00.000Z",
   "topics": [],
-  "topics_source": null,
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": null
  },
  {
   "eli": "DU/2026/1596",
@@ -1226,11 +1072,7 @@
   "change_date": "2026-12-03T09:00:17.000Z",
   "fetched_at": "2026-12-17T20:50:00.000Z",
   "topics": [],
-  "topics_source": null,
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": null
  },
  {
   "eli": "DU/2026/1595",
@@ -1262,11 +1104,7 @@
   "change_date": "2026-12-03T09:00:16.000Z",
   "fetched_at": "2026-12-17T20:50:00.000Z",
   "topics": [],
-  "topics_source": null,
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": null
  },
  {
   "eli": "DU/2026/1594",
@@ -1298,11 +1136,7 @@
   "change_date": "2026-12-03T09:00:15.000Z",
   "fetched_at": "2026-12-17T20:50:00.000Z",
   "topics": [],
-  "topics_source": null,
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": null
  },
  {
   "eli": "DU/2026/1593",
@@ -1333,11 +1167,7 @@
   "change_date": "2026-12-03T09:00:15.000Z",
   "fetched_at": "2026-12-17T20:50:00.000Z",
   "topics": [],
-  "topics_source": null,
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": null
  },
  {
   "eli": "DU/2026/1589",
@@ -1368,11 +1198,7 @@
   "change_date": "2026-12-02T09:35:13.000Z",
   "fetched_at": "2026-12-17T20:50:00.000Z",
   "topics": [],
-  "topics_source": null,
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": null
  },
  {
   "eli": "DU/2026/1588",
@@ -1403,11 +1229,7 @@
   "change_date": "2026-12-02T09:35:13.000Z",
   "fetched_at": "2026-12-17T20:50:00.000Z",
   "topics": [],
-  "topics_source": null,
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": null
  },
  {
   "eli": "DU/2026/1587",
@@ -1438,11 +1260,7 @@
   "change_date": "2026-12-02T09:35:13.000Z",
   "fetched_at": "2026-12-17T20:50:00.000Z",
   "topics": [],
-  "topics_source": null,
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": null
  },
  {
   "eli": "DU/2026/1586",
@@ -1475,11 +1293,7 @@
   "topics": [
    "podatki"
   ],
-  "topics_source": "keywords",
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": "keywords"
  },
  {
   "eli": "DU/2026/1585",
@@ -1517,11 +1331,7 @@
   "topics": [
    "podatki"
   ],
-  "topics_source": "keywords",
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": "keywords"
  },
  {
   "eli": "DU/2026/1584",
@@ -1556,11 +1366,7 @@
    "podatki",
    "firma"
   ],
-  "topics_source": "keywords",
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": "keywords"
  },
  {
   "eli": "DU/2026/1583",
@@ -1593,11 +1399,7 @@
   "topics": [
    "kierowcy"
   ],
-  "topics_source": "keywords",
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": "keywords"
  },
  {
   "eli": "DU/2026/1582",
@@ -1634,11 +1436,7 @@
   "topics": [
    "kierowcy"
   ],
-  "topics_source": "keywords",
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": "keywords"
  },
  {
   "eli": "DU/2026/1581",
@@ -1668,11 +1466,7 @@
   "change_date": "2026-12-01T09:36:04.000Z",
   "fetched_at": "2026-12-17T20:50:00.000Z",
   "topics": [],
-  "topics_source": null,
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": null
  },
  {
   "eli": "DU/2026/1580",
@@ -1702,11 +1496,7 @@
   "change_date": "2026-12-01T09:36:04.000Z",
   "fetched_at": "2026-12-17T20:50:00.000Z",
   "topics": [],
-  "topics_source": null,
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": null
  },
  {
   "eli": "DU/2026/1579",
@@ -1747,11 +1537,7 @@
   "topics": [
    "mieszkanie"
   ],
-  "topics_source": "keywords",
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": "keywords"
  },
  {
   "eli": "DU/2026/1578",
@@ -1783,11 +1569,7 @@
   "topics": [
    "podatki"
   ],
-  "topics_source": "keywords",
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": "keywords"
  },
  {
   "eli": "DU/2026/1577",
@@ -1819,11 +1601,7 @@
   "change_date": "2026-12-01T09:36:03.000Z",
   "fetched_at": "2026-12-17T20:50:00.000Z",
   "topics": [],
-  "topics_source": null,
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": null
  },
  {
   "eli": "DU/2026/1576",
@@ -1856,11 +1634,7 @@
   "topics": [
    "podatki"
   ],
-  "topics_source": "keywords",
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": "keywords"
  },
  {
   "eli": "DU/2026/1575",
@@ -1894,11 +1668,7 @@
   "topics": [
    "praca"
   ],
-  "topics_source": "keywords",
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": "keywords"
  },
  {
   "eli": "DU/2024/1562",
@@ -1945,11 +1715,7 @@
    "emerytury",
    "edukacja"
   ],
-  "topics_source": "keywords",
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": "keywords"
  },
  {
   "eli": "DU/2026/932",
@@ -1979,11 +1745,7 @@
   "change_date": "2026-12-01T09:05:41.000Z",
   "fetched_at": "2026-12-17T20:50:00.000Z",
   "topics": [],
-  "topics_source": null,
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": null
  },
  {
   "eli": "DU/2026/891",
@@ -2020,11 +1782,7 @@
   "topics": [
    "kierowcy"
   ],
-  "topics_source": "keywords",
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": "keywords"
  },
  {
   "eli": "DU/2026/524",
@@ -2055,11 +1813,7 @@
   "topics": [
    "mieszkanie"
   ],
-  "topics_source": "keywords",
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": "keywords"
  },
  {
   "eli": "DU/2026/412",
@@ -2091,11 +1845,7 @@
   "topics": [
    "podatki"
   ],
-  "topics_source": "keywords",
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": "keywords"
  },
  {
   "eli": "DU/2026/68",
@@ -2126,11 +1876,7 @@
   "change_date": "2026-12-01T09:56:58.000Z",
   "fetched_at": "2026-12-17T20:50:00.000Z",
   "topics": [],
-  "topics_source": null,
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": null
  },
  {
   "eli": "DU/2026/43",
@@ -2161,10 +1907,6 @@
   "change_date": "2026-12-01T10:11:30.000Z",
   "fetched_at": "2026-12-17T20:50:00.000Z",
   "topics": [],
-  "topics_source": null,
-  "summary_ai": null,
-  "summary_details": null,
-  "summary_model": null,
-  "summary_generated_at": null
+  "topics_source": null
  }
 ]

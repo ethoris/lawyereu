@@ -1,18 +1,22 @@
 import { StyleSheet, View } from 'react-native';
 
+import { useTopicNames } from '../data/topicNames';
 import type { Act } from '../data/types';
 import { formatDatePl, type IsoDate } from '../lib/dates';
 import { actPath, eliDisplay } from '../lib/eli';
 import { nextEntryEvent } from '../lib/entries';
-import { AiSummaryPreview } from './AiSummary';
+import { cardTags } from '../lib/tags';
 import { Card } from './Card';
 import { EntryLine } from './Countdown';
 import { ExternalLink } from './ExternalLink';
+import { TagRow } from './Tags';
 import { AppText } from './Text';
 import { spacing } from './theme';
 
-/** Karta aktu w „Weszło”: tytuł, streszczenie AI, wejście w życie z licznikiem, link do ISAP. */
+/** Karta aktu w „Weszło”: typ, tytuł, wejście w życie z licznikiem, tematy i słowa kluczowe ISAP, link do ISAP. */
 export function ActCard({ act, today }: { act: Act; today: IsoDate }) {
+  const topicNames = useTopicNames();
+  const tags = cardTags(act.topics, act.keywords, topicNames);
   const address = act.display_address ?? eliDisplay(act.eli);
   const next = nextEntryEvent(act, today);
   // Akt już obowiązuje, ale ma etap w przyszłości → pokazujemy też ten etap.
@@ -35,7 +39,7 @@ export function ActCard({ act, today }: { act: Act; today: IsoDate }) {
         <EntryLine date={act.entry_into_force} today={today} emptyText="Brak daty wejścia w życie w ISAP" />
         {stagedAhead ? <EntryLine date={stagedAhead.date} today={today} provisions={stagedAhead.provisions} /> : null}
       </View>
-      <AiSummaryPreview summary={act.summary_ai} subject="act" />
+      <TagRow tags={tags} />
     </Card>
   );
 }

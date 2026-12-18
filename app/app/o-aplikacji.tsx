@@ -1,5 +1,5 @@
 // „O aplikacji”: zastrzeżenia, źródła danych, prywatność, „Usuń moje dane”, wersja.
-// Brzmienie tekstów – dosłownie z docs/teksty-zastrzezen.md (sekcja „Ekran »O aplikacji«”).
+// Brzmienie zastrzeżeń – stałe z src/lib/aboutTexts.ts (dosłownie z docs/teksty-zastrzezen.md, pilnuje tego test).
 
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
@@ -7,6 +7,7 @@ import { useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { useDataSource, useRepository, useSession } from '@/src/data/DataProvider';
+import { ABOUT_DISCLAIMER, ABOUT_DISCLAIMER_TITLE, ABOUT_NEUTRALITY } from '@/src/lib/aboutTexts';
 import { resolveAppInfo } from '@/src/lib/appInfo';
 import { usePush } from '@/src/push/PushProvider';
 import { Button } from '@/src/ui/Button';
@@ -42,15 +43,11 @@ export default function AboutScreen() {
         </AppText>
       </View>
 
-      <View style={[styles.disclaimer, { backgroundColor: colors.aiBg, borderColor: colors.aiBorder }]}>
-        <AppText variant="bodyStrong" color={colors.aiText}>
-          Aplikacja informuje, nie doradza.
+      <View style={[styles.disclaimer, { backgroundColor: colors.noticeBg, borderColor: colors.noticeBorder }]}>
+        <AppText variant="bodyStrong" color={colors.noticeText}>
+          {ABOUT_DISCLAIMER_TITLE}
         </AppText>
-        <AppText variant="body">
-          Streszczenia i objaśnienia przygotowuje sztuczna inteligencja na podstawie tekstów przepisów. Mogą zawierać
-          błędy lub uproszczenia. W sprawach, które mają dla Ciebie znaczenie, sprawdź tekst przepisu w ISAP albo
-          skonsultuj się z prawnikiem.
-        </AppText>
+        <AppText variant="body">{ABOUT_DISCLAIMER}</AppText>
       </View>
 
       <Section title="Źródła danych">
@@ -68,9 +65,7 @@ export default function AboutScreen() {
       </Section>
 
       <Section title="Neutralność">
-        <AppText variant="body">
-          Streszczenia projektów ustaw opisują, co projekt zmienia – bez ocen politycznych.
-        </AppText>
+        <AppText variant="body">{ABOUT_NEUTRALITY}</AppText>
       </Section>
 
       <Section title="Prywatność">

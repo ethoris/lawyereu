@@ -9,15 +9,6 @@ import type { TocItem } from '../lib/codeToc';
 
 export type { ClosedKind, IsoDate, LegislativeStep, StagedEntryDate };
 
-/** summary_details z kolejki process-queue: {key_changes[], affected[], input_truncated, input, usage}. */
-export interface SummaryDetails {
-  key_changes?: string[];
-  affected?: string[];
-  input_truncated?: boolean;
-  /** 'title' = model widział tylko tytuł (brak tekstu PDF). */
-  input?: 'text' | 'title';
-}
-
 export interface Topic {
   slug: string;
   name: string;
@@ -43,12 +34,9 @@ export interface Act {
   display_address: string | null;
   in_force: string | null;
   repeal_date: IsoDate | null;
+  /** Słowa kluczowe ISAP. */
   keywords: string[];
   topics: string[];
-  summary_ai: string | null;
-  summary_details: SummaryDetails | null;
-  summary_model: string | null;
-  summary_generated_at: string | null;
   source_url: string;
   isap_url: string | null;
   change_date: string | null;
@@ -73,10 +61,8 @@ export interface Process {
   closure_date: IsoDate | null;
   change_date: string | null;
   topics: string[];
-  summary_ai: string | null;
-  summary_details: SummaryDetails | null;
-  summary_model: string | null;
-  summary_generated_at: string | null;
+  /** Urzędowy opis projektu z API Sejmu („projekt dotyczy m. in. …”); null – Sejm go nie podał. */
+  description: string | null;
   source_url: string;
   fetched_at: string;
 }
@@ -106,13 +92,37 @@ export interface ActReference {
 /** Kolumny pobierane z bazy – jedno miejsce dla zapytań Supabase. */
 export const ACT_COLUMNS =
   'eli,publisher,year,position,title,type,status,announcement_date,promulgation_date,entry_into_force,' +
-  'staged_entry_dates,entry_into_force_notes,display_address,in_force,repeal_date,keywords,topics,summary_ai,' +
-  'summary_details,summary_model,summary_generated_at,source_url,isap_url,change_date,fetched_at';
+  'staged_entry_dates,entry_into_force_notes,display_address,in_force,repeal_date,keywords,topics,source_url,' +
+  'isap_url,change_date,fetched_at';
 
 export const PROCESS_COLUMNS =
   'term,number,title,title_final,document_type,document_type_enum,passed,current_step,closed_outcome,closed_kind,' +
-  'eli,urgency_status,process_start_date,closure_date,change_date,topics,summary_ai,summary_details,summary_model,' +
-  'summary_generated_at,source_url,fetched_at';
+  'eli,urgency_status,process_start_date,closure_date,change_date,topics,description,source_url,fetched_at';
+
+/** Przypis aktu (wycięty z dołu strony PDF); w clean_text odnośnik ma postać „¹⁴⁾”. */
+export interface ActFootnote {
+  label: string;
+  /** Strona PDF (od 1), na której przypis się zaczyna. */
+  page: number;
+  pages: number[];
+  text: string;
+}
+
+/** Tekst aktu odczytany z PDF (RPC act_text); null z RPC – tekstu jeszcze nie pobrano. */
+export interface ActText {
+  eli: string;
+  /** Typ pliku w API ELI (O – tekst ogłoszony, T, U …). */
+  text_type: string;
+  file_name: string;
+  /** Plik PDF w API ELI. */
+  source_url: string;
+  /** Kiedy pobraliśmy plik. */
+  fetched_at: string;
+  /** Jeden akapit / jednostka redakcyjna na wiersz. */
+  clean_text: string;
+  footnotes: ActFootnote[];
+  page_count: number | null;
+}
 
 export const STAGE_COLUMNS =
   'term,number,ordinal,parent_ordinal,stage_name,stage_type,stage_date,sitting_num,decision,step';
@@ -177,7 +187,7 @@ export interface CodeInfo {
 }
 
 /** Pozycja listy kodeksów (RPC list_codes). */
-export interface CodeSummary extends CodeInfo {
+export interface CodeListItem extends CodeInfo {
   sort_order: number;
   article_count: number | null;
 }

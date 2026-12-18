@@ -16,9 +16,9 @@ export interface Palette {
   danger: string;
   dangerBg: string;
   warning: string;
-  aiBg: string;
-  aiBorder: string;
-  aiText: string;
+  noticeBg: string;
+  noticeBorder: string;
+  noticeText: string;
   stepTodo: string;
 }
 
@@ -36,9 +36,9 @@ const light: Palette = {
   danger: '#B91C1C',
   dangerBg: '#FEE2E2',
   warning: '#92400E',
-  aiBg: '#FFF7E0',
-  aiBorder: '#E7C873',
-  aiText: '#5C3B06',
+  noticeBg: '#FFF7E0',
+  noticeBorder: '#E7C873',
+  noticeText: '#5C3B06',
   stepTodo: '#D5D9E0',
 };
 
@@ -56,9 +56,9 @@ const dark: Palette = {
   danger: '#FF9C9C',
   dangerBg: '#3A1515',
   warning: '#F5C36B',
-  aiBg: '#2B2110',
-  aiBorder: '#6B5321',
-  aiText: '#F7DFA4',
+  noticeBg: '#2B2110',
+  noticeBorder: '#6B5321',
+  noticeText: '#F7DFA4',
   stepTodo: '#39414C',
 };
 
