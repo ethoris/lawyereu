@@ -61,4 +61,6 @@ Zasada: zanim napiszesz klienta dla jakiegoś API, wyślij zwiadowcę po prawdzi
 - [x] Etap 2 – aplikacja: W drodze / Weszło – 2026-12-18. `app/` (Expo SDK 58): Mój radar, W drodze, Weszło, szczegóły.
   Działa na danych przykładowych (bez `.env`) albo na Supabase (`app/.env.example`). Zapytania sprawdzone na lokalnej bazie.
 - [ ] Etap 3 – Kodeksy + objaśnienia
-- [ ] Etap 4 – powiadomienia i tematy (backend gotowy 2026-12-18: funkcja `notify`, cron co 15 min; aplikacja w toku)
+- [x] Etap 4 – powiadomienia i tematy – 2026-12-18. Backend: funkcja `notify` (cron co 15 min, Expo Push, grupowanie,
+  limity, cisza nocna). Aplikacja: Tematy, obserwowanie, rejestracja tokenu, historia, nawigacja z powiadomienia.
+  Niesprawdzone na urządzeniu: wymaga `eas init` (projectId) i development build.

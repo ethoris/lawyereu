@@ -52,8 +52,18 @@ Streszczenia AI lokalnie: plik env poza repozytorium z `ANTHROPIC_API_KEY=...`, 
 ## 3. Kodeksy (offline)
 
 Teksty jednolite kodeksów są za duże na limit 2 s CPU Edge Functions – przetwarza je skrypt Node
-(opis w `scripts/README.md`), uruchamiany lokalnie lub w GitHub Actions z sekretami `SUPABASE_URL`
-i `SUPABASE_SECRET_KEY`.
+(opis w `scripts/README.md`). Pierwsze wypełnienie ręcznie:
+
+```bash
+SUPABASE_URL=https://<project-ref>.supabase.co SUPABASE_SECRET_KEY=<secret> npm run codes:sync
+SUPABASE_URL=... SUPABASE_SECRET_KEY=... npm run saos:sync -- kp --max-articles=30 --per-article=3
+```
+
+Potem automatycznie: workflow `.github/workflows/offline-jobs.yml` (kodeksy co tydzień, odłożone duże akty
+codziennie). Sekrety repozytorium GitHub: `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `ANTHROPIC_API_KEY`.
+
+Sekrety funkcji `explain` (objaśnienia kodeksów, Sonnet): `EXPLAIN_MODEL` (domyślnie `claude-sonnet-5-5`),
+`EXPLAIN_USER_DAILY_LIMIT` (20), `EXPLAIN_GLOBAL_DAILY_LIMIT` (500) – opcjonalne.
 
 ## 4. Aplikacja mobilna (Expo / EAS)
 

@@ -1,0 +1,46 @@
+# Zadania offline (poza limitem 2 s CPU Edge Functions) – na projekcie Supabase w chmurze.
+# Wymagane sekrety repozytorium: SUPABASE_URL, SUPABASE_SECRET_KEY; dla streszczeń: ANTHROPIC_API_KEY.
+# Bez sekretów zadania kończą się od razu (np. w forku).
+name: Zadania offline
+
+on:
+  schedule:
+    - cron: '0 3 * * 1'   # kodeksy: co poniedziałek 03:00 UTC (bez nowego tekstu jednolitego nic się nie dzieje)
+    - cron: '30 6 * * *'  # odłożone duże akty: codziennie po daily-sync
+  workflow_dispatch:
+    inputs:
+      job:
+        description: 'codes | deferred'
+        required: true
+        default: codes
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - name: Sprawdź sekrety
+        id: guard
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SECRET_KEY" ]; then
+            echo "Brak sekretów Supabase – pomijam."; echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.guard.outputs.skip != 'true'
+      - uses: actions/setup-node@v4
+        if: steps.guard.outputs.skip != 'true'
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+        if: steps.guard.outputs.skip != 'true'
+      - name: Kodeksy
+        if: steps.guard.outputs.skip != 'true' && (github.event.schedule == '0 3 * * 1' || inputs.job == 'codes')
+        run: npm run codes:sync
+      - name: Odłożone akty
+        if: steps.guard.outputs.skip != 'true' && env.ANTHROPIC_API_KEY != '' && (github.event.schedule == '30 6 * * *' || inputs.job == 'deferred')
+        run: npm run queue:deferred -- --limit=10

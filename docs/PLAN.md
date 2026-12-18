@@ -41,7 +41,7 @@ Aplikacja informuje. Nie udziela porad prawnych.
 
 **Ustalenie z Etapu 0 (2026-12-17):** akty DU opublikowane od 2025 r. mają w API ELI tylko PDF (brak `text.html` i `/struct`). Konsekwencje:
 - streszczenia nowych aktów – tekst wyciągany z PDF po stronie serwera (lub PDF przekazywany do Claude jako dokument),
-- Kodeksy – aktualny tekst jednolity trzeba sparsować z PDF do struktury artykułów (preferuj plik typu `U` – tekst ujednolicony – gdy istnieje). Szczegóły: `data/sources.md`.
+- Kodeksy – aktualny tekst jednolity trzeba sparsować z PDF do struktury artykułów. **Decyzja z Etapu 3:** plik `O` (tekst z Dziennika Ustaw) przed `T`/`U` – zachowuje indeksy górne (22¹), a kopie ISAP je spłaszczają. Szczegóły: `data/sources.md`, `scripts/README.md`.
 
 Braki: projekty rządowe przed skierowaniem do Sejmu (legislacja.gov.pl – brak API) i orzeczenia sądów administracyjnych (orzeczenia.nsa.gov.pl – brak API w SAOS). Poza zakresem v1.
 

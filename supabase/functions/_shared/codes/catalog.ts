@@ -1,5 +1,5 @@
 /**
- * Katalog kodeksów – ta sama lista co tabela `codes` (migracja 20261218100000_codes_explanations.sql).
+ * Katalog kodeksów – ta sama lista co tabela `codes` (migracja 20261218130000_codes_explanations.sql).
  * Źródło adresów: data/sources.md, sekcja „Kodeksy” (zweryfikowane 2026-12-17).
  */
 

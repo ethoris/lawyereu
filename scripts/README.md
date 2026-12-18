@@ -13,7 +13,7 @@ Sekrety tylko w zmiennych środowiskowych (nigdy w argumentach ani w plikach w r
 | `ANTHROPIC_API_KEY` | `queue:deferred` | płatne wywołania (Haiku) |
 | `SUMMARY_MODEL`, `DAILY_SUMMARY_LIMIT` | `queue:deferred` | opcjonalne, jak w `process-queue` |
 
-Przed pierwszym uruchomieniem: migracja `supabase/migrations/20261218100000_codes_explanations.sql`
+Przed pierwszym uruchomieniem: migracja `supabase/migrations/20261218130000_codes_explanations.sql`
 (tabela `codes`, RPC `save_code_version`, kolumny `explanations.details/prompt_version`, limit objaśnień).
 
 ## `npm run codes:sync -- [kp kc …] [--dry-run]`

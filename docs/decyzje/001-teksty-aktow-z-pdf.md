@@ -90,7 +90,9 @@ Postgres nie ma wbudowanego słownika polskiego do pełnotekstowego wyszukiwania
 
 ## Otwarte kwestie
 
-1. Czy plik `U` (tekst ujednolicony ISAP) jest wiarygodniejszy niż T – potwierdzić na przykładzie (różnice z T).
+1. ~~Czy plik `U` jest wiarygodniejszy niż T~~ – rozstrzygnięte w Etapie 3: kodeksy parsujemy z pliku `O` (urzędowy tekst
+   z Dziennika, z indeksami górnymi); `U`/`T` spłaszczają indeksy i mają pieczątki ISAP. Zgodność parsera z `/struct`
+   dla TJ KP 2023: 100% artykułów i paragrafów, 98,8% punktów.
 2. ~~Przypisy na dole stron~~ – rozstrzygnięte: wycinamy je z `clean_text` i zapisujemy w `source_texts.footnotes`
    (odwołania w tekście jako `¹⁴⁾`).
 3. Limit Storage w wybranym planie Supabase – sprawdzić przed decyzją, czy zapisujemy PDF-y wszystkich nowych aktów.
