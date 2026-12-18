@@ -28,6 +28,20 @@ jedna transakcja, przełącza `is_current`).
 - Czas: ok. 1–5 s na kodeks; największy ładunek RPC (KPC) ≈ 3,7 MB, zapis ≈ 2 s.
 - Uruchamiać po każdym nowym tekście jednolitym kodeksu (lub okresowo – bez zmian nic się nie dzieje).
 
+## `npm run codes:amendments -- [kp kc …] [--force]`
+
+Zmiany kodeksów, których nie ma jeszcze w tekście jednolitym → `code_amendments` (aplikacja: „Ten artykuł
+zmieniono aktem …, obowiązuje od …”). Dla bieżącego tekstu jednolitego kodeksu: lista ISAP „Nowelizacje po
+tekście jednolitym” (`references` w API ELI) → tekst każdego aktu zmieniającego (PDF → Storage → `source_texts`,
+jak w kolejce) → artykuł aktu zaczynający się od „W ustawie z dnia … – Kodeks … (Dz. U. …)” → zmieniane, dodawane
+i uchylane artykuły (`_shared/codes/amendments.ts`, cytowane nowe brzmienie jest pomijane).
+
+- Zgubione w PDF indeksy górne („art. 631” zamiast „63¹”) rozstrzyga porównanie z artykułami bieżącej wersji
+  kodeksu, a przy kilku kandydatach – podobieństwo nowego brzmienia do obecnej treści.
+- Dodany cały dział/rozdział → nowe artykuły z nagłówków w cytacie.
+- Już przetworzone akty (ten sam tekst jednolity i `AMENDMENT_PARSER_VERSION`) są pomijane; `--force` – wszystkie.
+- Uruchamiać po `codes:sync`. W GitHub Actions: codziennie i po kodeksach.
+
 ## `npm run queue:deferred -- [--limit=20] [--dry-run]`
 
 Kończy akty, które kolejka `process-queue` odłożyła (`acts.text_status = 'deferred'`, PDF za duży na Edge

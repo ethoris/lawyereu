@@ -6,11 +6,11 @@ name: Zadania offline
 on:
   schedule:
     - cron: '0 3 * * 1'   # kodeksy: co poniedziałek 03:00 UTC (bez nowego tekstu jednolitego nic się nie dzieje)
-    - cron: '30 6 * * *'  # odłożone duże akty: codziennie po daily-sync
+    - cron: '30 6 * * *'  # odłożone duże akty i zmiany kodeksów: codziennie po daily-sync
   workflow_dispatch:
     inputs:
       job:
-        description: 'codes | deferred'
+        description: 'codes | deferred | amendments'
         required: true
         default: codes
 
@@ -43,3 +43,6 @@ jobs:
       - name: Odłożone akty
         if: steps.guard.outputs.skip != 'true' && (github.event.schedule == '30 6 * * *' || inputs.job == 'deferred')
         run: npm run queue:deferred -- --limit=10
+      - name: Zmiany kodeksów po tekście jednolitym
+        if: steps.guard.outputs.skip != 'true' && (github.event_name == 'schedule' || inputs.job == 'codes' || inputs.job == 'amendments')
+        run: npm run codes:amendments

@@ -66,8 +66,11 @@ export type ItemOutcome =
 
 const errorMessage = (e: unknown): string => (e instanceof Error ? e.message : String(e));
 
-/** Pobiera PDF, zapisuje go i wyciąga tekst (lub bierze wcześniej wyciągnięty). null = brak pliku w API. */
-async function loadActText(act: QueuedAct, deps: QueueDeps): Promise<string | null | { deferred: string }> {
+/**
+ * Pobiera PDF, zapisuje go i wyciąga tekst (lub bierze wcześniej wyciągnięty). null = brak pliku w API.
+ * Używane też przez codes:amendments (teksty aktów zmieniających kodeksy).
+ */
+export async function loadActText(act: QueuedAct, deps: QueueDeps): Promise<string | null | { deferred: string }> {
   const file = pickBestTextFile(act.raw);
   if (!file) return null;
 
