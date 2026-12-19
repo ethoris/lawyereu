@@ -8,6 +8,7 @@ import type { Act, Process } from '@/src/data/types';
 import { useUserPrefs } from '@/src/data/UserPrefs';
 import { addDays, formatDatePl, warsawToday } from '@/src/lib/dates';
 import { actPath, eliDisplay, processPath } from '@/src/lib/eli';
+import { lawActPath } from '@/src/lib/law';
 import { codeByEli, codeScreenPath } from '@/src/lib/provisions';
 import { MY_TOPICS_DAYS, MY_TOPICS_LIMIT, processKey, topicFeed, type FeedItem } from '@/src/lib/myRadar';
 import {
@@ -285,8 +286,16 @@ function MyTopicsSection({ news, today }: { news: TopicNews; today: string }) {
             w.act ? (
               <ActCard key={`a:${w.eli}`} act={w.act} today={today} />
             ) : (
-              <Card key={`a:${w.eli}`} href={codeByEli(w.eli) ? codeScreenPath(codeByEli(w.eli)!.slug) : actPath(w.eli)}>
-                <AppText variant="bodyStrong">{codeByEli(w.eli)?.name ?? eliDisplay(w.eli)}</AppText>
+              <Card
+                key={`a:${w.eli}`}
+                href={codeByEli(w.eli) ? codeScreenPath(codeByEli(w.eli)!.slug) : w.law ? lawActPath(w.eli) : actPath(w.eli)}
+              >
+                {w.law ? (
+                  <AppText variant="label" muted>
+                    {[w.law.type, w.law.display_address ?? eliDisplay(w.eli)].filter(Boolean).join(' · ')}
+                  </AppText>
+                ) : null}
+                <AppText variant="bodyStrong">{codeByEli(w.eli)?.name ?? w.law?.subject ?? eliDisplay(w.eli)}</AppText>
               </Card>
             ),
           )}

@@ -1,0 +1,8 @@
+Zwiad CBOSA 2026-12-19 - log prob (User-Agent: RadarPrzepisow/0.1 (badanie API))
+Lacznie ok. 25 prob polaczenia z orzeczenia.nsa.gov.pl (curl schannel, curl --tlsv1.2/1.3, --resolve na drugi IP 195.117.224.237, python urllib, openssl s_client -tls1_2/-tls1_3, WebFetch).
+Wynik: TCP i certyfikat TLS (CN=*.nsa.gov.pl, wazny do 2027-06-05) OK; po handshake serwer zamyka polaczenie
+  ("unexpected eof while reading" / "failed to receive handshake"); brak odpowiedzi HTTP, kod 000.
+Ten sam klient rozmawia poprawnie z www.nsa.gov.pl (200), www.saos.org.pl (200), api.sejm.gov.pl (200)
+  -> blokada/odrzucenie dotyczy tylko orzeczenia.nsa.gov.pl (prawdopodobnie IP/sieci), nie bledy klienta.
+robots.txt: WebFetch -> HTTP 500; curl -> brak polaczenia. Nie udalo sie pobrac.
+Nie obchodzono blokady (brak proxy/VPN). Nie zapisano zadnych stron /cbo/ ani /doc/.

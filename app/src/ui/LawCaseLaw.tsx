@@ -14,6 +14,9 @@ import { Button } from './Button';
 import { ExternalLink } from './ExternalLink';
 import { FilterChips, SearchField } from './FilterChips';
 import { AppText } from './Text';
+
+/** Centralna Baza Orzeczeń Sądów Administracyjnych – bez API, więc tylko link (data/sources.md, „CBOSA”). */
+export const CBOSA_SEARCH_URL = 'https://orzeczenia.nsa.gov.pl/cbo/query';
 import { radius, spacing, useTheme } from './theme';
 
 type CourtKey = SaosCourtType | 'ALL';
@@ -30,12 +33,15 @@ export interface CaseLawState {
   error: Error | null;
   loadMore: () => void;
   retry: () => void;
+  /** Nazwa aktu do podpowiedzi przy linku do CBOSA (opcjonalna). */
+  actName?: string | null;
 }
 
 /** Orzeczenia pobieramy dopiero po otwarciu zakładki (`enabled`) – każde zapytanie to wywołanie SAOS. */
-export function useLawCaseLaw(repo: Repository, eli: string | null, enabled: boolean): CaseLawState {
+/** `initialPhrase` – fraza na start (np. „art. 22” na ekranie artykułu kodeksu); użytkownik może ją zmienić. */
+export function useLawCaseLaw(repo: Repository, eli: string | null, enabled: boolean, initialPhrase = ''): CaseLawState {
   const [court, setCourt] = useState<CourtKey>('ALL');
-  const [phrase, setPhrase] = useState('');
+  const [phrase, setPhrase] = useState(initialPhrase);
   const q = useDebouncedValue(phrase.replace(/\s+/g, ' ').trim(), 500);
   const [pages, setPages] = useState<LawCaseLawPage[]>([]);
   const [loading, setLoading] = useState(false);
@@ -110,6 +116,10 @@ export function CaseLawPanel({ state }: { state: CaseLawState }) {
         Orzeczenia sądów powołujące ten akt – z Systemu Analizy Orzeczeń Sądowych (SAOS), od najnowszych. SAOS nie
         obejmuje orzeczeń sądów administracyjnych (NSA, WSA).
       </AppText>
+      <ExternalLink
+        url={CBOSA_SEARCH_URL}
+        label={`Orzeczenia NSA i WSA – wyszukiwarka CBOSA${state.actName ? ` (w polu „Powołane przepisy” wpisz: ${state.actName})` : ''}`}
+      />
       <FilterChips options={COURT_OPTIONS} value={state.court} onChange={state.setCourt} accessibilityLabel="Sąd" inset={0} />
       <SearchField
         value={state.phrase}

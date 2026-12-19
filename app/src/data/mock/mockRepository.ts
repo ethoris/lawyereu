@@ -40,7 +40,7 @@ import type {
 import { fixtures, type Fixtures } from './fixtures';
 import { sortAmendments } from './mockAmendments';
 import { mockArticle, mockSearch, mockToc } from './mockCodes';
-import { mockLawAct, mockLawCaseLaw, mockLawText, mockSearchLaw } from './mockLaw';
+import { mockLawAct, mockLawCaseLaw, mockLawText, mockSearchLaw, watchedLawInfo } from './mockLaw';
 
 const byPublishedDesc = (a: Act, b: Act): number =>
   (b.promulgation_date ?? '').localeCompare(a.promulgation_date ?? '') || b.year - a.year || b.position - a.position;
@@ -301,6 +301,7 @@ export class MockRepository implements Repository {
       acts: [...this.user.watchedActs].sort(byNewest).map((w) => ({
         ...w,
         act: this.data.acts.find((a) => a.eli === w.eli) ?? null,
+        law: watchedLawInfo(mockLawAct(this.data, w.eli)),
       })),
       processes: [...this.user.watchedProcesses].sort(byNewest).map((w) => ({
         ...w,

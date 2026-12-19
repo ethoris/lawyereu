@@ -1,0 +1,150 @@
+                                   Warszawa, 1 padziernika 2025 r.
+
+Krajowa Izba Doradców Podatkowych
+ul. Grzybowska 85 lok. U7
+00-844 Warszawa
+
+                                                          Prezes Naczelnego Sdu
+                                                          Administracyjnego w Warszawie
+                                                          ul. Gabriela Piotra Boduena 3/5
+                                                          00-011 Warszawa
+
+                 WYSTPIENIE W SPRAWIE UMOLIWIENIA DOSTPU
+       DO CENTRALNEJ BAZY ORZECZE SDÓW ADMINISTRACYJNYCH
+
+                                                     PRZEZ API
+
+W imieniu Krajowej Izby Doradców Podatkowych chcielibymy zwróci Pastwa uwag na
+sygnalizowan nam potrzeb zapewnienia dostpu do Centralnej Bazy Orzecze Sdów
+Administracyjnych (dalej jako: "CBOSA") przez zewntrzne systemy informacji prawnej za
+porednictwem interfejsu programowania aplikacji (dalej jako: "API").
+
+Baza orzecze CBOSA stanowi jedyne powszechne ródlo wiedzy o orzeczeniach sdów
+administracyjnych. Wraz z ewolucj wiata cyfrowego i rosnc zloonoci pracy
+profesjonalnej zmianie ulegaj sposoby korzystania ze wskazanych danych. Obecny sposób
+dostpu do bazy, który jest moliwy jedynie poprzez przegldanie strony
+internetowej CBOSA, staje si niewystarczajcy dla profesjonalistów. Ze wzgldu
+na rosnc dostpno zaawansowanej technologii, w tym generatywnej sztucznej inteligencji,
+coraz wicej podmiotów uywa wewntrznych systemów zarzdzania i przetwarzania
+orzecznictwa, tworzc wewntrzne bazy danych umoliwiajce efektywniejsze korzystanie z
+danych ni oferuje to CBOSA. Rozwizania takie wymagaj swobodnego dostpu do danych
+ródlowych w postaci orzecznictwa sdów administracyjnych, w szczególnoci replikacji bazy
+danych (w celu umoliwienia jej sprawnego przeszukiwania i analizowania, w sposób nie
+obciajcy infrastruktury NSA).
+
+Obecny dostp do CBOSA przez stron WWW nie odpowiada potrzebom obrotu
+profesjonalnego
+
+Obecnie podmioty chcce korzysta z orzecznictwa w ramach swoich
+wewntrznych systemów wiedzy maj znacznie utrudniony dostp do danych
+ródlowych. S one zmuszone kopiowa i aktualizowa na bieco swoje wewntrzne bazy
+na podstawie bazy CBOSA korzystajc z dostpu do danych za porednictwem strony WWW.
+Oznacza to konieczno cigania kolejnych stron z poszczególnymi wyrokami i ich
+przetwarzania. Jest to proces nieefektywny, prowadzcy po stronie NSA do zwikszonego
+obcienia serwerów. Problem poglbia fakt, e system nie umoliwia wyszukiwania
+dokumentów wedlug daty ostatniej modyfikacji (np. dodania uzasadnienia, zmiany w
+metadanych, prawomocnoci), co wymusza regularne odpytywanie bazy danych by
+zweryfikowa czy rekord ulegl zmianom. Dodatkowo mechanizmy po stronie CBOSA zostaly
+ustawione tak by blokowa moliwo takiego wykorzystania bazy danych. Skutkuje to
+ograniczeniem dostpu lub czasowym blokowaniem niektórych adresów IP, co negatywnie
+wplywa na plynno pracy systemów. Istniejce ograniczenia utrudniaj
+zautomatyzowane przetwarzanie jawnych i publicznie dostpnych danych o
+orzecznictwie sdów administracyjnych oraz staj si barier dla rozwoju
+wewntrznych systemów informacji prawnej oraz sprawnego wykorzystania
+orzecznictwa w pracy doradców podatkowych. Niezalenie od powyszego
+zaobserwowalimy równie wystpowanie przejciowych problemów z dostpnoci systemu
+dla ogólu uytkowników, co moe by skutkiem nadmiernego obcienia bazy zapytaniami
+uytkowników.
+
+Postulat wprowadzenia dostpu do bazy danych za porednictwem API
+
+W celu usprawnienia wykorzystania danych zawartych w CBOSA na potrzeby
+systemów wewntrznych postulujemy wprowadzenie dostpu do bazy orzecze
+CBOSA za porednictwem API.
+
+API (Application Programming Interface) to powszechnie stosowane rozwizanie, które
+umoliwia rónym systemom komputerowym komunikowanie si ze sob w sposób
+automatyczny i bezporedni. Umoliwia ono automatyczne pobieranie, indeksowanie i
+przetwarzanie danych.
+
+Jego wprowadzenie pozwoliloby zwikszy stabilnoci dzialania systemu CBOSA. Zapytania
+kierowane przez API s bowiem bardziej efektywne (mniej obciaj infrastruktur
+techniczn). API umoliwia realizowanie zapyta w sposób uporzdkowany i przewidywalny,
+pozwala zmniejszy wolumen zapyta, a wbudowane limity pobierania danych pozwalaj
+zachowa równowag w dostpie do zasobów, chronic system przed przecieniem. Takie
+rozwizanie nie tylko poprawia stabilno oraz zapewnia dostpno bazy danych dla
+wszystkich uytkowników, ale równie pozwala ograniczy potencjalne koszty zwizane z
+utrzymaniem systemów informatycznych w dluszej perspektywie.
+
+Standard API w ustawie o otwartych danych i ponownym wykorzystaniu
+informacji sektora publicznego
+
+Udostpnianie publicznych baz danych ­ takich jak CBOSA ­ przez API wpisuje si take w
+aktualn polityk cyfryzacji pastwa, której celem jest zwikszenie otwartoci danych i
+usprawnienie dostpu do zasobów informacyjnych sektora publicznego. Kwestie te reguluje
+ustawa z dnia 11 sierpnia 2021 r. o otwartych danych i ponownym wykorzystaniu informacji
+sektora publicznego (dalej jako ,,Ustawa"), wdraajca Dyrektyw Parlamentu
+Europejskiego i Rady (UE) 2019/1024/UE z dnia 20 czerwca 2019 r. (dalej jako:
+,,Dyrektywa"). Wród katalogu podmiotów zobowizanych przez ustawodawc do
+udostpniania lub przekazywania informacji sektora publicznego w celu ponownego
+wykorzystywania wymienia ona m.in. sdy i trybunaly.
+Ustawodawca podkrela, e preferowan form udostpniania danych jest
+dostp przez API. W przypadku danych dynamicznych oraz danych o wysokiej
+wartoci ustawa ustanawia obowizek ich udostpniania poprzez interfejs API1.
+W tym kontekcie naley wskaza, i orzeczenia sdów administracyjnych wykazuj cechy
+wlaciwe dla danych dynamicznych: s bowiem informacj sektora publicznego utrwalon w
+postaci elektronicznej podlegajc czstym aktualizacjom (m.in. w przypadku pojawienia si
+treci uzasadnienia pisemnego do orzeczenia, wzmianki o prawomocnoci, informacji o
+wyrokach powizanych, korekty anonimizacji).
+
+Take ustawodawca unijny daje wskazówk do takiej klasyfikacji orzecze wydawanych przez
+sdy administracyjne. Jak bowiem wskazuje si w motywach do Dyrektywy: ,,Sektor publiczny
+w pastwach czlonkowskich gromadzi, produkuje, reprodukuje i rozpowszechnia szeroki
+zakres informacji w wielu obszarach dzialalnoci, takich jak spoleczestwo, polityka,
+ekonomia, prawo, geografia, rodowisko, pogoda, sejsmiczno, turystyka,
+przedsibiorczo, patenty i edukacja. Dokumenty, sporzdzane przez organy sektora
+publicznego pelnice funkcje wykonawcze, ustawodawcze lub sdowe, stanowi szerokie,
+zrónicowane i wartociowe zasoby, które mog by wykorzystane z korzyci dla
+spoleczestwa. Dziki temu, e informacje te, które obejmuj dane dynamiczne, s
+udostpniane w powszechnie stosowanym formacie elektronicznym, obywatele i podmioty
+prawne mog znajdowa nowe sposoby ich wykorzystywania oraz tworzy nowe,
+innowacyjne produkty i uslugi."
+
+Podsumowujc, zarówno krajowe, jak i unijne przepisy konsekwentnie zmierzaj do tego, by
+coraz wicej informacji sektora publicznego bylo dostpnych w sposób nowoczesny i
+efektywny ­ wlanie dziki narzdziom takim jak API. Takie podejcie sprzyja innowacyjnoci
+i rozwojowi gospodarczemu, a take ulatwia prac profesjonalistom korzystajcym z danych.
+
+Podsumowanie
+
+W praktyce naley zauway, i coraz wicej instytucji publicznych udostpnia informacje
+poprzez otwarte interfejsy API. Dobrym odzwierciedleniem tego trendu jest portal
+dane.gov.pl, bdcy pastwow platform agregujc informacje o ponad 46 tysicach
+publicznych zbiorów danych, z których wiele udostpnianych jest wlanie przy pomocy API.
+Standard ten stosuj ju sdy powszechne w ramach Portalu Orzecze Sdów Powszechnych
+czy Ministerstwo Finansów poprzez Wyszukiwark Systemu Informacji Celno-Skarbowej
+EUREKA. Baza orzecznictwa sdów administracyjnych, cho byla pionierskim narzdziem w
+udostpnianiu danych publicznych, dzi stoi przed koniecznoci modernizacji, by spelnia
+standardy wspólczesnych narzdzi informatycznych i utrzyma rol wzorca dla innych
+rozwiza.
+
+Wdroenie dostpu do CBOSA poprzez API stanowiloby istotny krok w kierunku zwikszenia
+dostpnoci i moliwoci efektywnego wykorzystania orzecznictwa. Takie rozwizanie nie
+tylko umoliwiloby szersze i bardziej efektywne wykorzystanie danych, ale równie
+przyczyniloby si do realizacji celów polityki cyfryzacji pastwa.
+
+1 Art. 24 ust. 1 pkt 2 (dla danych dynamicznych) oraz art. 25 ust. 1 pkt 3 (dla danych o wysokiej wartoci).
+Majc na uwadze przedstawione argumenty, zwracamy si z uprzejm prob o rozwaenie
+moliwoci podjcia dziala zmierzajcych do wdroenia interfejsu API dla CBOSA.
+
+Z wyrazami szacunku,
+W imieniu Krajowej Izby Doradców Podatkowych
+Tomasz Rolewicz
+Przewodniczcy Komisji Prawnej KIDP
+
+Tomasz    Digitally signed by Tomasz
+Rolewicz  Rolewicz
+          DN: cn=Tomasz Rolewicz
+          Date: 2025.10.01 13:59:19
+          +02'00'
+

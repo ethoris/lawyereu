@@ -11,6 +11,7 @@ import type {
   LawCaseLawQuery,
   LawSearchQuery,
   LawTextResult,
+  WatchedLawInfo,
 } from '../types';
 import type { Fixtures } from './fixtures';
 
@@ -72,6 +73,11 @@ export function mockLawAct(data: Fixtures, eli: string): LawAct | null {
         }
       : null,
   };
+}
+
+/** Dane do listy obserwowanych (jak select z law_acts w repozytorium Supabase). */
+export function watchedLawInfo(act: LawAct | null): WatchedLawInfo | null {
+  return act ? { title: act.title, subject: act.subject, type: act.type, display_address: act.display_address } : null;
 }
 
 /**

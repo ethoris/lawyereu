@@ -16,9 +16,11 @@ import { formatDatePl, warsawToday } from '@/src/lib/dates';
 import { eliDisplay, isapUrlFromEli } from '@/src/lib/eli';
 import {
   baseArticlePath,
+  codeByEli,
   codeEliForSlug,
   codeIsapUrl,
   isFuturePath,
+  pathToCitation,
   provisionPathFromRouteParam,
   provisionScreenPath,
   withVariant,
@@ -26,6 +28,7 @@ import {
 import { ArticleAmendmentNotices } from '@/src/ui/Amendments';
 import { CaseLawList, OfficialExplanationsList } from '@/src/ui/ArticleExplanations';
 import { Button } from '@/src/ui/Button';
+import { CaseLawPanel, useLawCaseLaw } from '@/src/ui/LawCaseLaw';
 import { ExternalLink } from '@/src/ui/ExternalLink';
 import { ProvisionText } from '@/src/ui/ProvisionText';
 import { Section } from '@/src/ui/Section';
@@ -98,6 +101,31 @@ export default function ProvisionScreen() {
       refreshing={state.refreshing}
       onRefresh={state.refresh}
     />
+  );
+}
+
+/**
+ * Wszystkie orzeczenia z SAOS powołujące kodeks, zawężone frazą „art. N” (użytkownik może ją zmienić).
+ * Ładowane dopiero po naciśnięciu – każde zapytanie to wywołanie SAOS przez funkcję law-case-law.
+ */
+function MoreCaseLaw({ slug, articlePath }: { slug: string; articlePath: string }) {
+  const repo = useRepository();
+  const [open, setOpen] = useState(false);
+  const codeEli = codeEliForSlug(slug);
+  const phrase = pathToCitation(baseArticlePath(articlePath));
+  const state = useLawCaseLaw(repo, codeEli, open, phrase);
+  if (!codeEli) return null;
+  return (
+    <Section
+      title="Więcej orzeczeń (SAOS)"
+      subtitle={`Orzeczenia powołujące ten kodeks, w których występuje fraza „${phrase}” – od najnowszych`}
+    >
+      {open ? (
+        <CaseLawPanel state={{ ...state, actName: codeByEli(codeEli)?.name ?? null }} />
+      ) : (
+        <Button label="Pokaż orzeczenia z SAOS" variant="secondary" onPress={() => setOpen(true)} />
+      )}
+    </Section>
   );
 }
 
@@ -237,6 +265,8 @@ function ArticleContent({
       <Section title="Orzecznictwo" subtitle="Orzeczenia sądów powołujące ten artykuł">
         <CaseLawList items={caseLaw} />
       </Section>
+
+      <MoreCaseLaw slug={slug} articlePath={data.article[0]?.path ?? requestedPath} />
 
       <Section title="Oficjalne objaśnienia" subtitle="Materiały urzędów – link, tytuł i krótki opis">
         <OfficialExplanationsList items={official} />

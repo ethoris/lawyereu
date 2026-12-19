@@ -138,6 +138,15 @@ export interface WatchedAct {
   eli: string;
   created_at: string;
   act: Act | null;
+  /** Akt spoza „Weszło” z katalogu „Prawo” (law_acts) – tytuł i adres do ekranu /prawo/…; null – brak w katalogu. */
+  law?: WatchedLawInfo | null;
+}
+
+export interface WatchedLawInfo {
+  title: string;
+  subject: string;
+  type: string | null;
+  display_address: string | null;
 }
 
 /** Obserwowany projekt (user_watched_processes) z danymi projektu. */

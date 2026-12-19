@@ -270,7 +270,7 @@ export default function LawActScreen() {
       case 'caselaw':
         return (
           <View style={[styles.padded, styles.tabBody]}>
-            <CaseLawPanel state={caseLaw} />
+            <CaseLawPanel state={{ ...caseLaw, actName: act.data?.subject ?? null }} />
           </View>
         );
       case 'info':

@@ -43,6 +43,7 @@ import {
   type LawText,
   type LawTextResult,
   type NotificationLogEntry,
+  type WatchedLawInfo,
   type Process,
   type ProcessStage,
   type Topic,
@@ -388,8 +389,17 @@ export class SupabaseRepository implements Repository {
     }[];
     // user_watched_acts nie ma klucza obcego (można obserwować akt, którego jeszcze nie pobraliśmy).
     const found = new Map((await this.getActsByElis(actRows.map((r) => r.eli))).map((a) => [a.eli, a]));
+    // Akty spoza „Weszło” (np. obserwowana ustawa z zakładki „Prawo”) – tytuł z katalogu law_acts.
+    const missing = actRows.map((r) => r.eli).filter((eli) => !found.has(eli));
+    const law = new Map<string, WatchedLawInfo>();
+    if (missing.length > 0) {
+      const rows = unwrap(
+        await this.db.from('law_acts').select('eli,title,subject,type,display_address').in('eli', missing),
+      ) as (WatchedLawInfo & { eli: string })[];
+      for (const { eli, ...info } of rows) law.set(eli, info);
+    }
     return {
-      acts: actRows.map((r) => ({ ...r, act: found.get(r.eli) ?? null })),
+      acts: actRows.map((r) => ({ ...r, act: found.get(r.eli) ?? null, law: law.get(r.eli) ?? null })),
       processes: processRows.map((r) => ({ ...r, process: r.process ?? null })),
     };
   }
