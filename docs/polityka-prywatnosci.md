@@ -42,4 +42,4 @@ Usunięcie danych: [opcja „Usuń moje dane” w aplikacji / e-mail na adres ad
 ## 6. Źródła treści
 
 Teksty aktów i dane o projektach ustaw pochodzą z publicznych API Sejmu RP (api.sejm.gov.pl), orzeczenia z SAOS
-(saos.org.pl). Aplikacja nie korzysta ze sztucznej inteligencji i nie udziela porad prawnych.
+(saos.org.pl), a prawo Unii Europejskiej i orzeczenia Trybunału Sprawiedliwości UE – z EUR-Lex (© Unia Europejska). Aplikacja nie korzysta ze sztucznej inteligencji i nie udziela porad prawnych.

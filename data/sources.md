@@ -190,6 +190,10 @@ Cel: orzeczenia NSA/WSA powołujące akt (np. Prawo o ruchu drogowym Dz.U. 1997 
 
 ## EUR-Lex / CELLAR (zwiad 2026-12-19)
 
+Ustalenia z wdrożenia (ADR `docs/decyzje/003-prawo-ue.md`): akty sprzed 2004 r. mają po polsku tylko starszy HTML
+(`Accept: text/html`, treść w `#TexteOnly`); większe strony SPARQL są wydajniejsze (2500 aktów ≈ 14–20 s, 2500 orzeczeń
+≈ 4,5 s, 9000 wersji skonsolidowanych ≈ 4,7 s) – całość w 4 równoległych zakresach ok. 40 s.
+
 Cel: prawo UE (rozporządzenia, dyrektywy, decyzje) dla „Prawa” – szczególnie transport (561/2006, 165/2014, 1071/2009, 1072/2009, 2020/1054, 2020/1055, 2020/1057, 952/2013). Próbki: `data/samples/eurlex/`.
 
 - **SPARQL**: `https://publications.europa.eu/webapi/rdf/sparql`, działa z `POST` (form `query=…`, `Accept: application/sparql-results+json`), UA `RadarPrzepisow/0.1`, pauza 0,6 s. Nie testowano GET.

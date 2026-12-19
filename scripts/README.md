@@ -85,13 +85,27 @@ Logika: `supabase/functions/_shared/law/catalog.ts`.
 - `--dry-run` – pobiera i liczy (wg typu i rodzaju), bez bazy (bez tematów).
 - W GitHub Actions: codziennie, przed `law:texts`.
 
-## `npm run law:texts -- [--types=Ustawa] [--kinds=base] [--deferred] [--limit=50] [--force] [--eli=DU/1997/602,…] [--dry-run]`
+## `npm run eu:catalog -- [--dry-run]`
+
+Prawo UE → `law_acts` (`publisher = 'EU'`) i orzeczenia TSUE → `eu_cases` (ADR 003, `docs/decyzje/003-prawo-ue.md`;
+migracja `20261219120000_eu_law.sql`). Źródło: SPARQL Urzędu Publikacji UE (CELLAR), ok. 45 s. Logika:
+`supabase/functions/_shared/eu/`.
+
+- Obowiązujące rozporządzenia i dyrektywy z polskim tytułem, najnowsze wersje skonsolidowane, orzeczenia po polsku.
+- Liczba pobranych aktów jest porównywana z licznikiem; akty, które wypadły z listy, są usuwane tylko przy pełnej
+  liście i gdy jest ich mniej niż 5%.
+- Zapisuje zdarzenia powiadomień (nowy akt w temacie, zmiana albo orzeczenie do obserwowanego aktu); pierwsze
+  wczytanie ich nie tworzy.
+- W GitHub Actions: codziennie po `law:catalog`.
+
+## `npm run law:texts -- [--types=Ustawa] [--kinds=base] [--topic=logistyka] [--deferred] [--limit=50] [--force] [--eli=DU/1997/602,…] [--dry-run]`
 
 Teksty aktów z katalogu → `law_texts` (tylko `clean_text` i przypisy, bez PDF w Storage). Źródło
 (`_shared/law/text-source.ts`): najnowszy tekst jednolity, a gdy go nie ma – sam akt; HTML z API ELI (akty do
 2024 r., `_shared/law/html-text.ts`), a gdy go nie ma albo jest pusty („patrz oryginał”) – PDF: O → T → U
 (czyszczenie `text/clean.ts`, kopie ISAP przez `removeIsapStamps`). Zmieniany akt bez tekstu jednolitego
 (np. Konstytucja) – najpierw tekst ujednolicony ISAP (U, `…Lj.pdf`), bo oryginał nie zawiera zmian.
+Akty UE: wersja skonsolidowana z CELLAR, a gdy jej nie ma – tekst z Dziennika Urzędowego (`_shared/eu/html-text.ts`).
 
 - Domyślnie: akty bez tekstu i te, których źródło się zmieniło (nowy tekst jednolity), potem ponowienie nieudanych;
   kolejność: Konstytucja, kodeksy, akty najczęściej zmieniane. `--limit` domyślnie 50 (0 = bez limitu).

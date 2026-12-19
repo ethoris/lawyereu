@@ -3,7 +3,8 @@
 Aplikacja mobilna (Android + iOS), która śledzi polskie prawo:
 1. **W drodze** – projekty ustaw w Sejmie i ich etapy.
 2. **Weszło** – nowe akty w Dzienniku Ustaw, z datą wejścia w życie.
-3. **Prawo** – całe obowiązujące prawo z Dziennika Ustaw z orzecznictwem (SAOS); kodeksy z objaśnieniami do artykułów.
+3. **Prawo** – całe obowiązujące prawo z Dziennika Ustaw z orzecznictwem (SAOS), rozporządzenia i dyrektywy UE
+   z orzeczeniami TSUE; kodeksy z objaśnieniami do artykułów.
 
 Pełna specyfikacja: `docs/PLAN.md`. Przeczytaj ją przed rozpoczęciem pracy.
 
@@ -81,3 +82,8 @@ Zasada: zanim napiszesz klienta dla jakiegoś API, wyślij zwiadowcę po prawdzi
   (TJ / akt / ujednolicony ISAP; `npm run law:texts`, funkcja `law-text` na żądanie), orzecznictwo z SAOS do każdego
   aktu (funkcja `law-case-law`, cache 24 h). Aplikacja: zakładka „Prawo” (zamiast „Kodeksy”), ekran `/prawo/[...eli]`.
   Sprawdzone na lokalnej bazie i w web; NSA/WSA nie ma w SAOS (osobna baza CBOSA – niezrobione).
+- [x] Prawo UE – 2026-12-19 (ADR `docs/decyzje/003-prawo-ue.md`). Katalog obowiązujących rozporządzeń i dyrektyw
+  z CELLAR w `law_acts` (`EU/<CELEX>`, ok. 16,7 tys., `npm run eu:catalog`), teksty po polsku (wersje skonsolidowane),
+  orzeczenia TSUE (`eu_cases`, ok. 4 tys.) i polskich sądów (SAOS po numerze aktu), powiadomienia `eu_*`.
+  Aplikacja: filtr „Prawo UE”, ekran `/prawo/EU/…` (parser `lib/euText.ts`), nowe akty UE w „Moim radarze”.
+  Sprawdzone na lokalnej bazie i w web; bez decyzji UE.
