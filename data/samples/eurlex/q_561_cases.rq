@@ -1,0 +1,10 @@
+PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>
+SELECT ?case ?celex ?date ?ecli ?titlePL WHERE {
+  ?case cdm:case-law_interpretes_resource_legal <http://publications.europa.eu/resource/cellar/5cf5ebde-d494-40eb-86a7-2131294ccbd9> ;
+        cdm:resource_legal_id_celex ?celex ;
+        cdm:work_date_document ?date .
+  OPTIONAL { ?case cdm:case-law_ecli ?ecli }
+  OPTIONAL { ?ex cdm:expression_belongs_to_work ?case ;
+                 cdm:expression_uses_language <http://publications.europa.eu/resource/authority/language/POL> ;
+                 cdm:expression_title ?titlePL }
+} ORDER BY ?date

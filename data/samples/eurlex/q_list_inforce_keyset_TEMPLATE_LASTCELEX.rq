@@ -1,0 +1,21 @@
+PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>
+SELECT ?celex (SAMPLE(?rt) AS ?rtype) (SAMPLE(?dateDoc) AS ?dateDocument) (GROUP_CONCAT(DISTINCT STR(?eif);separator=" ") AS ?entryIntoForceAll)
+       (GROUP_CONCAT(DISTINCT STR(?modified);separator=" ") AS ?workDateCreationAll) (SAMPLE(?title) AS ?titlePL) (GROUP_CONCAT(DISTINCT ?dir;separator=" ") AS ?dirCodes) WHERE {
+  ?work cdm:resource_legal_id_celex ?celex ;
+        cdm:work_has_resource-type ?rt ;
+        cdm:resource_legal_in-force ?f ;
+        cdm:work_date_document ?dateDoc .
+  FILTER(str(?f) IN ("1","true"))
+  FILTER(str(?rt) IN ("http://publications.europa.eu/resource/authority/resource-type/REG","http://publications.europa.eu/resource/authority/resource-type/REG_IMPL","http://publications.europa.eu/resource/authority/resource-type/DIR","http://publications.europa.eu/resource/authority/resource-type/DIR_IMPL","http://publications.europa.eu/resource/authority/resource-type/DEC","http://publications.europa.eu/resource/authority/resource-type/DEC_IMPL"))
+  FILTER(REGEX(str(?celex), "^3[0-9]{4}[RLD][0-9]{4}$"))
+  FILTER(str(?celex) > "LASTCELEX")
+  OPTIONAL { ?work cdm:resource_legal_date_entry-into-force ?eif }
+  OPTIONAL { ?work cdm:work_date_creation ?modified }
+  OPTIONAL { ?work cdm:resource_legal_is_about_concept_directory-code ?dir }
+  OPTIONAL { ?expr cdm:expression_belongs_to_work ?work ;
+                   cdm:expression_uses_language <http://publications.europa.eu/resource/authority/language/POL> ;
+                   cdm:expression_title ?title . }
+}
+GROUP BY ?celex
+ORDER BY ?celex
+LIMIT 500

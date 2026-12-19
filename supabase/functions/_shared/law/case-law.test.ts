@@ -46,7 +46,7 @@ describe('parseCaseLawQuery', () => {
 
 describe('parametry SAOS', () => {
   it('akt bazowy, od najnowszych, do dziś, 10 na stronę; fraza w cudzysłowie; sąd', () => {
-    const p = saosSearchParams({ eli: 'DU/1997/602', court: 'SUPREME', q: 'art. 10', page: 1 }, '1997/602', '2026-12-19');
+    const p = saosSearchParams({ eli: 'DU/1997/602', court: 'SUPREME', q: 'art. 10', page: 1 }, { journalEntry: '1997/602' }, '2026-12-19');
     expect(p).toEqual({
       lawJournalEntryCode: '1997/602',
       sortingField: 'JUDGMENT_DATE',

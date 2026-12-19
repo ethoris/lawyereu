@@ -23,7 +23,7 @@ export function eventReadiness(e: PendingEvent, now: Date, cfg: NotifyConfig): '
   return 'ready';
 }
 
-const isActEvent = (e: Pick<PendingEvent, 'kind'>) => e.kind === 'act_published' || e.kind === 'act_entry';
+const isActEvent = (e: Pick<PendingEvent, 'kind'>) => !e.kind.startsWith('process_');
 
 /** Co trzeba doczytać z bazy, żeby dopasować te zdarzenia. */
 export function subscriptionQuery(events: readonly PendingEvent[]): SubscriptionQuery {

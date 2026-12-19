@@ -1,4 +1,4 @@
-// npm run law:texts -- [--types=Ustawa] [--kinds=base] [--deferred] [--limit=50] [--force] [--eli=DU/1997/602,…] [--dry-run]
+// npm run law:texts -- [--types=Ustawa] [--kinds=base] [--topic=logistyka] [--deferred] [--limit=50] [--force] [--eli=DU/1997/602,…] [--dry-run]
 //
 // Teksty aktów z katalogu „Prawo” → public.law_texts (ADR 002), offline – bez limitu CPU Edge Function,
 // także duże PDF-y. Źródło: najnowszy tekst jednolity albo akt; HTML (do 2024 r.) albo PDF
@@ -8,6 +8,7 @@
 
 import { extractText } from 'unpdf';
 import { EliClient } from '../supabase/functions/_shared/eli/client.ts';
+import { CellarClient } from '../supabase/functions/_shared/eu/client.ts';
 import { SupabaseLawTextStore } from '../supabase/functions/_shared/law/supabase-store.ts';
 import { loadLawText, selectTextCandidates } from '../supabase/functions/_shared/law/text-source.ts';
 import { adminClient, errorMessage, intOption, parseArgs } from './lib.ts';
@@ -22,12 +23,13 @@ async function main(): Promise<number> {
   const types = listOption(args.options.get('types'));
   const kinds = listOption(args.options.get('kinds'));
   const only = listOption(args.options.get('eli'));
+  const topic = args.options.get('topic') ?? null;
   const deferredOnly = args.flags.has('deferred');
   const force = args.flags.has('force');
   const limit = intOption(args, 'limit', deferredOnly ? 0 : 50);
 
   const store = new SupabaseLawTextStore(adminClient());
-  let acts = await store.listCandidateActs(deferredOnly ? null : types, deferredOnly ? null : kinds);
+  let acts = await store.listCandidateActs(deferredOnly ? null : types, deferredOnly ? null : kinds, deferredOnly ? null : topic);
   if (only) acts = acts.filter((a) => only.includes(a.eli));
   const texts = await store.listTextStates();
   const todo = selectTextCandidates(acts, texts, { deferredOnly, force: force || only !== null, limit });
@@ -41,11 +43,12 @@ async function main(): Promise<number> {
   }
 
   const eli = new EliClient();
+  const cellar = new CellarClient();
   const counts = { done: 0, deferred: 0, failed: 0 };
   for (const [i, act] of todo.entries()) {
     if (i > 0) await new Promise((r) => setTimeout(r, PAUSE_MS));
     const t0 = Date.now();
-    const row = await loadLawText(act, { eli, extractText });
+    const row = await loadLawText(act, { eli, extractText, cellar });
     try {
       await store.saveText(row);
     } catch (e) {

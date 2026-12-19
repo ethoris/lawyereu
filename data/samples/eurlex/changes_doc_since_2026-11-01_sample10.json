@@ -1,0 +1,13 @@
+
+{ "head": { "link": [], "vars": ["celex", "dateDoc"] },
+  "results": { "distinct": false, "ordered": true, "bindings": [
+    { "celex": { "type": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string", "value": "32026D2848" }	, "dateDoc": { "type": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#date", "value": "2026-12-17" }},
+    { "celex": { "type": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string", "value": "32026R2846" }	, "dateDoc": { "type": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#date", "value": "2026-12-17" }},
+    { "celex": { "type": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string", "value": "32026D2827" }	, "dateDoc": { "type": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#date", "value": "2026-12-17" }},
+    { "celex": { "type": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string", "value": "32026R2828" }	, "dateDoc": { "type": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#date", "value": "2026-12-17" }},
+    { "celex": { "type": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string", "value": "32026R2843" }	, "dateDoc": { "type": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#date", "value": "2026-12-17" }},
+    { "celex": { "type": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string", "value": "32026D2847" }	, "dateDoc": { "type": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#date", "value": "2026-12-17" }},
+    { "celex": { "type": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string", "value": "32026D2844" }	, "dateDoc": { "type": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#date", "value": "2026-12-17" }},
+    { "celex": { "type": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string", "value": "32026R2845" }	, "dateDoc": { "type": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#date", "value": "2026-12-17" }},
+    { "celex": { "type": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string", "value": "32026D2842" }	, "dateDoc": { "type": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#date", "value": "2026-12-17" }},
+    { "celex": { "type": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#string", "value": "32026R2829" }	, "dateDoc": { "type": "literal", "datatype": "http://www.w3.org/2001/XMLSchema#date", "value": "2026-12-17" }} ] } }

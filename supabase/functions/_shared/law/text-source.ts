@@ -16,6 +16,9 @@ import { CLEANER_VERSION, cleanActText } from '../text/clean.ts';
 import { type ExtractTextFn, extractPages } from '../text/extract.ts';
 import { HTML_CLEANER_VERSION, htmlToActText } from './html-text.ts';
 import { CONSTITUTION_ELI } from './catalog.ts';
+import { celexOf } from '../eu/catalog.ts';
+import type { CellarClient } from '../eu/client.ts';
+import { loadEuText } from '../eu/text-source.ts';
 
 /** PDF większy niż to nie zmieści się w limicie CPU Edge Function (jak DEFAULT_MAX_PDF_BYTES w kolejce). */
 export const EDGE_MAX_PDF_BYTES = 600_000;
@@ -79,6 +82,8 @@ export interface LawTextPayload {
 export interface LawTextDeps {
   eli: Pick<EliClient, 'getAct' | 'getHtml' | 'downloadText'>;
   extractText: ExtractTextFn;
+  /** Akty UE (eli 'EU/<CELEX>'); bez klienta akt UE kończy się błędem. */
+  cellar?: Pick<CellarClient, 'getPolishHtml'>;
   /** Domyślnie bez limitu (skrypt). Edge Function: EDGE_MAX_PDF_BYTES. */
   maxPdfBytes?: number;
   maxHtmlBytes?: number;
@@ -138,6 +143,10 @@ const errorMessage = (e: unknown): string => (e instanceof Error ? e.message : S
  * Nie rzuca – błąd sieci/parsowania trafia do `error`.
  */
 export async function loadLawText(act: LawActForText, deps: LawTextDeps): Promise<LawTextRow> {
+  if (celexOf(act.eli)) {
+    if (!deps.cellar) throw new Error(`Brak klienta CELLAR dla aktu UE ${act.eli}`);
+    return await loadEuText(act, { cellar: deps.cellar, maxHtmlBytes: deps.maxHtmlBytes, now: deps.now });
+  }
   const now = deps.now ?? (() => new Date());
   const plan = plannedSource(act);
   const base = {
@@ -278,6 +287,8 @@ export function toPayload(row: LawTextRow): LawTextPayload {
 }
 
 function pdfUrlOf(row: Pick<LawTextRow, 'format' | 'source_url' | 'source_eli'>): string {
+  const celex = celexOf(row.source_eli);
+  if (celex) return `https://eur-lex.europa.eu/legal-content/PL/TXT/PDF/?uri=CELEX:${celex}`;
   return row.format === 'pdf' && row.source_url ? row.source_url : genericPdfUrl(row.source_eli);
 }
 
@@ -286,6 +297,19 @@ export function responseFor(row: LawTextRow): LawTextResponse {
   if (row.status === 'done' && row.clean_text) return { status: 'ready', text: toPayload(row) };
   if (row.status === 'deferred') return { status: 'deferred', pdf_url: pdfUrlOf(row) };
   return { status: 'unavailable', reason: row.error ?? 'nie udało się pobrać tekstu', pdf_url: pdfUrlOf(row) };
+}
+
+/** Wersja skonsolidowana UE bywa opublikowana bez polskiego HTML – tekst pierwotny zostaje, ponawiamy po tygodniu. */
+export const EU_FALLBACK_RETRY_MS = 7 * 24 * 60 * 60 * 1000;
+
+function isFallbackCurrent(act: LawActForText, t: Pick<LawTextRow, 'status' | 'source_eli' | 'fetched_at'>, now: Date): boolean {
+  return (
+    celexOf(act.eli) !== null &&
+    act.tj_eli !== null &&
+    t.status === 'done' &&
+    t.source_eli === act.eli &&
+    now.getTime() - Date.parse(t.fetched_at) < EU_FALLBACK_RETRY_MS
+  );
 }
 
 /**
@@ -302,6 +326,7 @@ export async function resolveLawText(
   if (!act) return null;
   const want = textSourceEli(act);
   const existing = await deps.store.getText(eli);
+  if (existing && isFallbackCurrent(act, existing, now())) return responseFor(existing);
   if (existing && existing.source_eli === want) {
     if (existing.status === 'done' || existing.status === 'deferred') return responseFor(existing);
     const age = now().getTime() - Date.parse(existing.requested_at ?? existing.fetched_at);

@@ -25,6 +25,7 @@ export function truncate(text: string, max: number): string {
 
 /** Ścieżka ekranu w aplikacji (Expo Router). */
 export function eventUrl(e: Pick<DeliveryEvent, 'act_eli' | 'process_term' | 'process_number'>): string {
+  if (e.act_eli?.startsWith('EU/')) return `/prawo/${e.act_eli}`;
   if (e.act_eli) return `/act/${e.act_eli}`;
   if (e.process_term !== null && e.process_number !== null) return `/process/${e.process_term}/${e.process_number}`;
   return DIGEST_URL;
@@ -94,6 +95,20 @@ function singleContent(d: PendingDelivery, names: Readonly<Record<string, string
       const provisions = e.payload.staged && e.payload.provisions ? `\nDotyczy: ${truncate(e.payload.provisions, 80)}` : '';
       return { title: head, body: `${title}${provisions}`, data };
     }
+    case 'eu_published': {
+      const entry = entryPhrase(e.entry_into_force, today);
+      return { title: withTopic('Nowy akt prawa UE', topic), body: entry ? `${title}\n${entry}` : title, data };
+    }
+    case 'eu_consolidated': {
+      const date = e.payload.date ? `\nWersja skonsolidowana z ${formatDatePl(e.payload.date)}` : '';
+      return { title: 'Zmieniony tekst obserwowanego aktu UE', body: `${title}${date}`, data };
+    }
+    case 'eu_case':
+      return {
+        title: `Nowe orzeczenie TSUE${e.payload.case_number ? ` (${e.payload.case_number})` : ''}`,
+        body: `${e.payload.heading ? `${truncate(e.payload.heading, 90)}\n` : ''}Dotyczy: ${title}`,
+        data,
+      };
     case 'process_new':
       return { title: withTopic('Nowy projekt ustawy', topic), body: title, data };
     case 'process_step':
@@ -103,7 +118,9 @@ function singleContent(d: PendingDelivery, names: Readonly<Record<string, string
   }
 }
 
-const DIGEST_ORDER: readonly EventKind[] = ['act_published', 'act_entry', 'process_new', 'process_step', 'process_closed'];
+const DIGEST_ORDER: readonly EventKind[] = [
+  'act_published', 'act_entry', 'eu_published', 'eu_consolidated', 'eu_case', 'process_new', 'process_step', 'process_closed',
+];
 
 function digestPart(kind: EventKind, n: number): string {
   switch (kind) {
@@ -111,6 +128,12 @@ function digestPart(kind: EventKind, n: number): string {
       return `${n} ${plural(n, 'nowy akt', 'nowe akty', 'nowych aktów')}`;
     case 'act_entry':
       return `${n} ${plural(n, 'akt wchodzi', 'akty wchodzą', 'aktów wchodzi')} jutro w życie`;
+    case 'eu_published':
+      return `${n} ${plural(n, 'nowy akt prawa UE', 'nowe akty prawa UE', 'nowych aktów prawa UE')}`;
+    case 'eu_consolidated':
+      return `${n} ${plural(n, 'zmieniony tekst aktu UE', 'zmienione teksty aktów UE', 'zmienionych tekstów aktów UE')}`;
+    case 'eu_case':
+      return `${n} ${plural(n, 'nowe orzeczenie TSUE', 'nowe orzeczenia TSUE', 'nowych orzeczeń TSUE')}`;
     case 'process_new':
       return `${n} ${plural(n, 'nowy projekt ustawy', 'nowe projekty ustaw', 'nowych projektów ustaw')}`;
     case 'process_step':

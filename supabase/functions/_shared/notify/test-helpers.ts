@@ -35,7 +35,7 @@ let nextEventId = 1;
 
 export function pendingEvent(over: Partial<PendingEvent> & Pick<PendingEvent, 'kind'>): PendingEvent {
   const id = over.id ?? nextEventId++;
-  const isAct = over.kind === 'act_published' || over.kind === 'act_entry';
+  const isAct = !over.kind.startsWith('process_');
   return {
     id,
     event_key: over.event_key ?? `${over.kind}:${id}`,

@@ -1,0 +1,7 @@
+PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>
+SELECT ?s ?p ?sCelex ?sDate WHERE {
+  ?s ?p <http://publications.europa.eu/resource/cellar/5cf5ebde-d494-40eb-86a7-2131294ccbd9> .
+  FILTER(?p != <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>)
+  OPTIONAL { ?s cdm:resource_legal_id_celex ?sCelex }
+  OPTIONAL { ?s cdm:work_date_document ?sDate }
+} LIMIT 300

@@ -1,0 +1,8 @@
+PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>
+SELECT ?work ?celex ?eif ?dateCreation ?inForce WHERE {
+  ?work cdm:resource_legal_id_celex ?celex .
+  FILTER(str(?celex) = "32006R0561")
+  OPTIONAL { ?work cdm:resource_legal_date_entry-into-force ?eif }
+  OPTIONAL { ?work cdm:work_date_creation ?dateCreation }
+  OPTIONAL { ?work cdm:resource_legal_in-force ?inForce }
+}

@@ -6,6 +6,7 @@
 
 import { courtName, htmlToText, mentionFragment } from '../saos/case-law.ts';
 import { SAOS_BASE_URL, type SaosClient, type SaosJudgmentBase, type SaosSearchParams, saosJudgmentUrl } from '../saos/client.ts';
+import { celexOf } from '../eu/catalog.ts';
 import { saosCode } from './catalog.ts';
 
 export const CASE_LAW_PAGE_SIZE = 10;
@@ -62,7 +63,7 @@ export function parseCaseLawQuery(params: URLSearchParams | Record<string, unkno
     return s === '' ? null : s;
   };
   const eli = get('eli');
-  if (!eli || !DU_ELI_RE.test(eli)) return { error: 'Parametr eli: oczekiwano np. DU/1997/602 (tylko Dziennik Ustaw)' };
+  if (!eli || !(DU_ELI_RE.test(eli) || celexOf(eli))) return { error: 'Parametr eli: oczekiwano np. DU/1997/602 albo EU/32006R0561' };
   const courtRaw = get('court');
   let court: CourtType | null = null;
   if (courtRaw) {
@@ -90,9 +91,20 @@ export function saosPhrase(q: string): string {
   return `"${t.replace(/"/g, '')}"`;
 }
 
-export function saosSearchParams(query: CaseLawQuery, journalEntry: string, today: string): SaosSearchParams {
+/**
+ * Numer aktu UE tak, jak cytują go polskie sądy: „(WE) nr 561/2006” → 561/2006, „96/71/WE” → 96/71/WE.
+ * SAOS nie wiąże orzeczeń z aktami UE, więc szukamy numeru w treści.
+ */
+export function euCitation(displayAddress: string | null | undefined): string | null {
+  return /\d+\/\d+(?:\/\p{L}+)?/u.exec(displayAddress ?? '')?.[0] ?? null;
+}
+
+/** Wskazanie aktu w SAOS: kod Dziennika Ustaw albo numer aktu UE szukany w treści. */
+export type SaosActRef = { journalEntry: string } | { citation: string };
+
+export function saosSearchParams(query: CaseLawQuery, ref: SaosActRef, today: string): SaosSearchParams {
   const p: SaosSearchParams = {
-    lawJournalEntryCode: journalEntry,
+    ...('journalEntry' in ref ? { lawJournalEntryCode: ref.journalEntry } : {}),
     sortingField: 'JUDGMENT_DATE',
     sortingDirection: 'DESC',
     judgmentDateTo: today,
@@ -100,7 +112,8 @@ export function saosSearchParams(query: CaseLawQuery, journalEntry: string, toda
     pageNumber: query.page,
   };
   if (query.court) p.courtType = query.court;
-  if (query.q) p.all = saosPhrase(query.q);
+  const phrases = ['citation' in ref ? `"${ref.citation}"` : null, query.q ? saosPhrase(query.q) : null].filter(Boolean);
+  if (phrases.length > 0) p.all = phrases.join(' ');
   return p;
 }
 
@@ -130,8 +143,9 @@ function stemPattern(word: string): string {
 }
 
 /** Wzmianki o akcie: „poz. 602” i przedmiot aktu („Prawo o ruchu drogowym”, „o podatku dochodowym…”). */
-export function actMentionPatterns(act: { eli: string; subject?: string | null }): RegExp[] {
+export function actMentionPatterns(act: { eli: string; subject?: string | null; citation?: string | null }): RegExp[] {
   const out: RegExp[] = [];
+  if (act.citation) out.push(new RegExp(`(?<!\\d)${escapeRe(act.citation)}(?!\\d)`, 'iu'));
   const m = /^DU\/\d{4}\/(\d+)$/.exec(act.eli);
   if (m) out.push(new RegExp(`poz\\.\\s*${m[1]}(?!\\d)`, 'iu'));
   const words = (act.subject ?? '').split(/\s+/).filter(Boolean).slice(0, 6);
@@ -237,7 +251,7 @@ export interface CaseLawDeps {
 /** Odpowiedź `law-case-law`. `act` – wiersz katalogu (przedmiot do fragmentów), gdy jest. */
 export async function getCaseLaw(
   query: CaseLawQuery,
-  act: { saos_code?: string | null; subject?: string | null } | null,
+  act: { saos_code?: string | null; subject?: string | null; display_address?: string | null } | null,
   deps: CaseLawDeps,
 ): Promise<CaseLawResponse> {
   const now = deps.now ?? (() => new Date());
@@ -246,14 +260,15 @@ export async function getCaseLaw(
     const hit = await deps.cache.get(key);
     if (hit && now().getTime() - Date.parse(hit.fetched_at) < CASE_LAW_CACHE_TTL_MS) return hit.payload;
   }
+  const citation = celexOf(query.eli) ? euCitation(act?.display_address) : null;
   const journalEntry = act?.saos_code ?? saosCode(query.eli);
-  if (!journalEntry) throw new RangeError(`Brak kodu SAOS dla ${query.eli}`);
+  if (!journalEntry && !citation) throw new RangeError(`Brak kodu SAOS dla ${query.eli}`);
   const today = warsawDate(now());
-  const params = saosSearchParams(query, journalEntry, today);
+  const params = saosSearchParams(query, citation ? { citation } : { journalEntry: journalEntry! }, today);
   const result = await deps.saos.search(params);
   const mentions = {
     query: queryMentionPattern(query.q),
-    act: actMentionPatterns({ eli: query.eli, subject: act?.subject ?? null }),
+    act: actMentionPatterns({ eli: query.eli, subject: act?.subject ?? null, citation }),
   };
   const payload: CaseLawResponse = {
     eli: query.eli,

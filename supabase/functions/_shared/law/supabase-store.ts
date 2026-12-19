@@ -54,11 +54,16 @@ export class SupabaseLawTextStore implements LawTextStore {
   }
 
   /** Akty do skryptu law:texts (filtr typów i rodzajów; null = wszystkie). */
-  async listCandidateActs(types: readonly string[] | null, kinds: readonly string[] | null): Promise<TextCandidateAct[]> {
+  async listCandidateActs(
+    types: readonly string[] | null,
+    kinds: readonly string[] | null,
+    topic: string | null = null,
+  ): Promise<TextCandidateAct[]> {
     return await selectAll<TextCandidateAct>('law_acts', (from, to) => {
       let q = this.db.from('law_acts').select(`${ACT_FOR_TEXT_COLUMNS},type,kind,code_slug`).order('eli');
       if (types?.length) q = q.in('type', [...types]);
       if (kinds?.length) q = q.in('kind', [...kinds]);
+      if (topic) q = q.contains('topics', [topic]);
       return q.range(from, to) as unknown as PromiseLike<{ data: TextCandidateAct[] | null; error: { message: string } | null }>;
     });
   }
@@ -93,9 +98,14 @@ export class SupabaseCaseLawCache implements CaseLawCache {
     );
   }
 
-  async getActForCaseLaw(eli: string): Promise<{ saos_code: string | null; subject: string | null } | null> {
-    const row = check('law_acts', await this.db.from('law_acts').select('saos_code,subject').eq('eli', eli).maybeSingle());
-    return (row as { saos_code: string | null; subject: string | null } | null) ?? null;
+  async getActForCaseLaw(
+    eli: string,
+  ): Promise<{ saos_code: string | null; subject: string | null; display_address: string | null } | null> {
+    const row = check(
+      'law_acts',
+      await this.db.from('law_acts').select('saos_code,subject,display_address').eq('eli', eli).maybeSingle(),
+    );
+    return (row as { saos_code: string | null; subject: string | null; display_address: string | null } | null) ?? null;
   }
 }
 
@@ -107,9 +117,10 @@ export class SupabaseLawCatalogStore {
     return (rows ?? []) as TopicKeywords[];
   }
 
-  async listElis(): Promise<string[]> {
+  /** ELI aktów jednego wydawcy – Dziennik Ustaw ('DU') i prawo UE ('EU') mają osobne listy i osobne usuwanie. */
+  async listElis(publisher: 'DU' | 'EU'): Promise<string[]> {
     const rows = await selectAll<{ eli: string }>('law_acts', (from, to) =>
-      this.db.from('law_acts').select('eli').order('eli').range(from, to) as unknown as PromiseLike<{
+      this.db.from('law_acts').select('eli').eq('publisher', publisher).order('eli').range(from, to) as unknown as PromiseLike<{
         data: { eli: string }[] | null;
         error: { message: string } | null;
       }>,

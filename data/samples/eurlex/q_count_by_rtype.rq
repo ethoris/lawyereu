@@ -1,0 +1,7 @@
+PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>
+SELECT ?rt (COUNT(DISTINCT ?work) AS ?n) (SUM(IF(str(?f) IN ("1","true"),1,0)) AS ?inforce) WHERE {
+  ?work cdm:resource_legal_id_celex ?celex ;
+        cdm:work_has_resource-type ?rt ;
+        cdm:resource_legal_in-force ?f .
+  FILTER(REGEX(str(?celex), "^3[0-9]{4}[RLD][0-9]{4}$"))
+} GROUP BY ?rt

@@ -45,7 +45,7 @@ export interface HtmlTextResult {
 // Drzewo HTML (minimalny parser – HTML z ISAP jest generowany, regularny)
 // ---------------------------------------------------------------------------
 
-interface El {
+export interface El {
   tag: string;
   cls: string[];
   id: string;
@@ -54,7 +54,7 @@ interface El {
   children: Node[];
   parent: El | null;
 }
-type Node = El | string;
+export type Node = El | string;
 
 const VOID_TAGS = new Set(['br', 'img', 'meta', 'link', 'hr', 'input', 'col', 'area', 'base', 'wbr', 'source']);
 const RAW_TEXT_TAGS = new Set(['script', 'style']);
@@ -65,7 +65,7 @@ function attr(attrs: string, name: string): string {
   return m ? (m[1] ?? m[2] ?? m[3] ?? '') : '';
 }
 
-function parseHtml(html: string): El {
+export function parseHtml(html: string): El {
   const root: El = { tag: '#root', cls: [], id: '', href: '', attrs: '', children: [], parent: null };
   let cur = root;
   TOKEN_RE.lastIndex = 0;
@@ -110,8 +110,8 @@ function parseHtml(html: string): El {
   return root;
 }
 
-const hasClass = (el: El, c: string): boolean => el.cls.includes(c);
-const isEl = (n: Node): n is El => typeof n !== 'string';
+export const hasClass = (el: El, c: string): boolean => el.cls.includes(c);
+export const isEl = (n: Node): n is El => typeof n !== 'string';
 
 // ---------------------------------------------------------------------------
 // Tekst w wierszu (inline)
@@ -134,17 +134,17 @@ export function decodeEntities(s: string): string {
 }
 
 // Indeksy górne – ta sama tabela co text/clean.ts (SUPERSCRIPT_MAP), żeby „Art. 22¹.” wyglądał jak z PDF.
-const SUPERSCRIPT_MAP: Readonly<Record<string, string>> = {
+export const SUPERSCRIPT_MAP: Readonly<Record<string, string>> = {
   '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹',
   a: 'ᵃ', b: 'ᵇ', c: 'ᶜ', d: 'ᵈ', e: 'ᵉ', f: 'ᶠ', g: 'ᵍ', h: 'ʰ', i: 'ⁱ', j: 'ʲ', k: 'ᵏ', l: 'ˡ',
   m: 'ᵐ', n: 'ⁿ', o: 'ᵒ', p: 'ᵖ', r: 'ʳ', s: 'ˢ', t: 'ᵗ', u: 'ᵘ', v: 'ᵛ', w: 'ʷ', x: 'ˣ', y: 'ʸ',
   z: 'ᶻ',
 };
-const SUBSCRIPT_MAP: Readonly<Record<string, string>> = {
+export const SUBSCRIPT_MAP: Readonly<Record<string, string>> = {
   '0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄', '5': '₅', '6': '₆', '7': '₇', '8': '₈', '9': '₉',
 };
 
-function mapChars(s: string, map: Readonly<Record<string, string>>): string | null {
+export function mapChars(s: string, map: Readonly<Record<string, string>>): string | null {
   let out = '';
   for (const ch of s) {
     const mapped = map[ch];
@@ -162,7 +162,7 @@ export function footnoteRef(label: string): string {
 const SUP_CHARS = Object.values(SUPERSCRIPT_MAP).join('');
 const FOOTNOTE_GAP_RE = new RegExp(`\\s+(?=[${SUP_CHARS}]+⁾)`, 'gu');
 
-const collapse = (s: string): string => s.replace(/[\s ​]+/g, ' ').trim();
+export const collapse = (s: string): string => s.replace(/[\s ​]+/g, ' ').trim();
 
 class Collector {
   readonly footnotes = new Map<string, HtmlFootnote>();
@@ -178,12 +178,12 @@ class Collector {
   }
 }
 
-function rawText(n: Node): string {
+export function rawText(n: Node): string {
   if (!isEl(n)) return decodeEntities(n);
   return n.children.map(rawText).join('');
 }
 
-function findFirst(el: El, pred: (e: El) => boolean): El | null {
+export function findFirst(el: El, pred: (e: El) => boolean): El | null {
   for (const c of el.children) {
     if (!isEl(c)) continue;
     if (pred(c)) return c;

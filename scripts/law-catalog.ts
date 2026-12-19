@@ -73,7 +73,7 @@ async function main(): Promise<number> {
   if (partialTypes) {
     console.log('--types: pomijam usuwanie aktów spoza listy (lista niepełna)');
   } else {
-    const stale = staleElis(await store.listElis(), rows, allComplete);
+    const stale = staleElis(await store.listElis('DU'), rows, allComplete);
     if (!allComplete) console.log('Któraś lista niepełna – pomijam usuwanie aktów');
     else if (stale.length > 0) {
       await store.deleteActs(stale);

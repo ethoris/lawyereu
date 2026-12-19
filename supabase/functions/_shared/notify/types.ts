@@ -10,7 +10,16 @@
 
 import type { ClosedKind, LegislativeStep } from '../sejm/stages.ts';
 
-export type EventKind = 'act_published' | 'act_entry' | 'process_new' | 'process_step' | 'process_closed';
+export type EventKind =
+  | 'act_published'
+  | 'act_entry'
+  | 'process_new'
+  | 'process_step'
+  | 'process_closed'
+  // prawo UE (zdarzenia ze skryptu eu:catalog, _shared/eu/events.ts)
+  | 'eu_published'
+  | 'eu_consolidated'
+  | 'eu_case';
 
 /**
  * Dlaczego użytkownik dostaje zdarzenie (od najsilniejszego powodu):
@@ -32,6 +41,9 @@ export interface EventPayload {
   /** act_entry: wchodzi tylko część przepisów (etap z staged_entry_dates) */
   staged?: boolean;
   provisions?: string | null;
+  /** eu_case: numer sprawy TSUE i nagłówek orzeczenia */
+  case_number?: string;
+  heading?: string;
 }
 
 /** Zdarzenie czekające na rozesłanie + aktualny stan aktu/projektu (widok notification_events_pending). */

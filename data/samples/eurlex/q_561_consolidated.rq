@@ -1,0 +1,6 @@
+PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>
+SELECT ?cons ?celex ?date WHERE {
+  ?cons cdm:resource_legal_id_celex ?celex ;
+        cdm:work_date_document ?date .
+  FILTER(REGEX(str(?celex), "^02006R0561-[0-9]{8}$"))
+} ORDER BY DESC(?celex)

@@ -1,0 +1,5 @@
+PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>
+SELECT DISTINCT ?p ?celex ?date WHERE {
+  ?s ?p <http://publications.europa.eu/resource/cellar/5cf5ebde-d494-40eb-86a7-2131294ccbd9> ; cdm:resource_legal_id_celex ?celex ; cdm:work_date_document ?date .
+  FILTER(?p IN (cdm:resource_legal_amends_resource_legal, cdm:resource_legal_corrects_resource_legal, cdm:resource_legal_implicitly_repeals_resource_legal, cdm:resource_legal_extends_application_resource_legal, cdm:resource_legal_completes_resource_legal, cdm:resource_legal_repeals_resource_legal))
+} ORDER BY ?date

@@ -1,0 +1,6 @@
+PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>
+SELECT ?work ?p ?o WHERE {
+  ?work cdm:resource_legal_id_celex "32006R0561"^^<http://www.w3.org/2001/XMLSchema#string> .
+  ?work ?p ?o .
+  FILTER(?p != cdm:work_cites_work)
+} LIMIT 200

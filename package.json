@@ -13,7 +13,8 @@
     "codes:amendments": "node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/code-amendments.ts",
     "official:sync": "node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/official-sync.ts",
     "law:catalog": "node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/law-catalog.ts",
-    "law:texts": "node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/law-texts.ts"
+    "law:texts": "node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/law-texts.ts",
+    "eu:catalog": "node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/eu-catalog.ts"
   },
   "devDependencies": {
     "@supabase/server": "1.10.0",
