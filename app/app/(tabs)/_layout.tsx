@@ -21,6 +21,10 @@ export default function TabLayout() {
         tabBarLabelStyle: { fontSize: 12, fontWeight: '600' },
         headerStyle: { backgroundColor: colors.background },
         headerTintColor: colors.text,
+        // Android: bez tego pasek zakładek staje nad klawiaturą i zasłania wyniki wyszukiwania.
+        tabBarHideOnKeyboard: true,
+        // Przy dużej czcionce nazwy zakładek były ucinane („Mój rad…”); ikony i etykiety dla czytnika zostają.
+        tabBarAllowFontScaling: false,
       }}
     >
       <Tabs.Screen

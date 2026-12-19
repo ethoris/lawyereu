@@ -12,6 +12,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   FlatList,
+  Keyboard,
   Pressable,
   StyleSheet,
   View,
@@ -132,6 +133,9 @@ export default function LawActScreen() {
   const barHeight = useRef(0);
   const headerHeight = useRef(0);
   const scrollY = useRef(0);
+  const scrollTarget = useRef<number | null>(null);
+  const scrollRetry = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => clearTimeout(scrollRetry.current ?? undefined), []);
 
   // Zmiana zakładki głęboko w tekście → początek nowej zakładki pod przyklejonym paskiem.
   const changeTab = (t: Tab) => {
@@ -141,8 +145,18 @@ export default function LawActScreen() {
     }
   };
 
+  // Przy długim tytule pola są w dolnej połowie ekranu – klawiatura by je zasłoniła, więc podciągamy pasek pod nagłówek.
+  const pinBar = () => {
+    if (scrollY.current < headerHeight.current) {
+      listRef.current?.scrollToOffset({ offset: headerHeight.current, animated: true });
+    }
+  };
+
   const scrollToLine = useCallback((i: number) => {
     setFocusLine(i);
+    // Ponowienie po poprzednich literach zapytania nie może przewinąć listy w stare miejsce.
+    clearTimeout(scrollRetry.current ?? undefined);
+    scrollTarget.current = LINES_OFFSET + i;
     listRef.current?.scrollToIndex({ index: LINES_OFFSET + i, viewOffset: barHeight.current + spacing.sm, animated: true });
   }, []);
 
@@ -170,6 +184,7 @@ export default function LawActScreen() {
       return;
     }
     setArtMessage(null);
+    Keyboard.dismiss();
     scrollToLine(i);
   };
 
@@ -243,6 +258,7 @@ export default function LawActScreen() {
                   <SearchField
                     value={search}
                     onChangeText={setSearch}
+                    onFocus={pinBar}
                     placeholder="Szukaj w tekście"
                     accessibilityLabel="Szukaj w tekście aktu"
                     onSubmitEditing={() => step(1)}
@@ -254,6 +270,7 @@ export default function LawActScreen() {
                       setArtInput(v);
                       setArtMessage(null);
                     }}
+                    onFocus={pinBar}
                     placeholder="Art."
                     accessibilityLabel="Numer artykułu"
                     returnKeyType="go"
@@ -340,6 +357,7 @@ export default function LawActScreen() {
         maxToRenderPerBatch={30}
         windowSize={11}
         keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
         contentContainerStyle={styles.content}
         onScroll={(e) => {
           scrollY.current = e.nativeEvent.contentOffset.y;
@@ -348,15 +366,15 @@ export default function LawActScreen() {
         onScrollToIndexFailed={(info) => {
           // Wiersze mają różną wysokość: najpierw w przybliżone miejsce, potem dokładnie.
           listRef.current?.scrollToOffset({ offset: info.averageItemLength * info.index, animated: false });
-          setTimeout(
-            () =>
-              listRef.current?.scrollToIndex({
-                index: info.index,
-                viewOffset: barHeight.current + spacing.sm,
-                animated: true,
-              }),
-            120,
-          );
+          clearTimeout(scrollRetry.current ?? undefined);
+          scrollRetry.current = setTimeout(() => {
+            if (scrollTarget.current !== info.index) return;
+            listRef.current?.scrollToIndex({
+              index: info.index,
+              viewOffset: barHeight.current + spacing.sm,
+              animated: true,
+            });
+          }, 120);
         }}
       />
     </View>

@@ -2,6 +2,7 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js';
 
+import { userErrorMessage } from '../../lib/errors';
 import { eliPdfUrl } from '../../lib/eli';
 import { caseLawSearchParams, toLawTextResult } from '../../lib/law';
 import { baseArticlePath } from '../../lib/provisions';
@@ -62,8 +63,10 @@ export class DataError extends Error {
     message: string,
     readonly code?: string,
   ) {
-    super(message);
+    super(userErrorMessage(message));
     this.name = 'DataError';
+    // Użytkownik widzi prosty komunikat; pierwotny błąd sieci zostaje w dzienniku.
+    if (this.message !== message) console.warn('[data]', message);
   }
 }
 

@@ -17,7 +17,7 @@ export function SwitchRow({
   onValueChange: (value: boolean) => void;
   disabled?: boolean;
 }) {
-  const { colors } = useTheme();
+  const { colors, scheme } = useTheme();
   return (
     <Pressable
       onPress={() => onValueChange(!value)}
@@ -41,7 +41,8 @@ export function SwitchRow({
         onValueChange={onValueChange}
         disabled={disabled}
         trackColor={{ false: colors.stepTodo, true: colors.primary }}
-        thumbColor={colors.background}
+        // Wyłączony w trybie ciemnym: gałka w kolorze tła była niewidoczna.
+        thumbColor={value || scheme === 'light' ? colors.background : colors.textMuted}
         // Wiersz obsługuje dostępność – sam przełącznik nie jest osobnym elementem.
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"

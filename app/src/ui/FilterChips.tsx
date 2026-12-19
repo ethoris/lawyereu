@@ -91,7 +91,14 @@ export function Segments<K extends string>({
               { opacity: pressed ? 0.7 : 1 },
             ]}
           >
-            <AppText variant="bodyStrong" color={selected ? colors.text : colors.textMuted} numberOfLines={1}>
+            <AppText
+              variant="bodyStrong"
+              color={selected ? colors.text : colors.textMuted}
+              numberOfLines={1}
+              // Duża czcionka w telefonie: pomniejszamy napis zamiast ucinać („Orzeczni…”).
+              adjustsFontSizeToFit
+              minimumFontScale={0.6}
+            >
               {o.label}
             </AppText>
           </Pressable>

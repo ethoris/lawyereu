@@ -219,8 +219,10 @@ export default function CodeScreen() {
         }
         getItemType={(r) => (r.type === 'toc' ? r.row.kind : r.type)}
         extraData={amendedOps}
-        ListHeaderComponent={header}
+        // Przy wyszukiwaniu bez opisu kodeksu: na telefonie klawiatura i opis zasłaniały wyniki.
+        ListHeaderComponent={trimmed ? null : header}
         keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
         contentContainerStyle={styles.list}
         renderItem={({ item }) => (
           <RowView row={item} amendedOps={amendedOps} onToggle={toggle} onOpen={openProvision} onReveal={revealHeading} />
