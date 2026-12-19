@@ -303,6 +303,47 @@ describe('footnotes', () => {
     expect(r.cleanText).toBe('Art. 1. (Dz. U. z 2024 r. poz. 1, z późn. zm.ᵃ⁾) albo (wibracji)')
     expect(r.footnotes).toEqual([{ label: 'a', page: 1, pages: [1], text: 'Zmiany tekstu jednolitego.' }])
   })
+  it('resumes the numbering after a missed footnote (DU/2025/1490, art. 4)', () => {
+    const r = cleanActText([
+      'Art. 4. Użyte w ustawie określenia oznaczają:\n1)3) krajowy transport drogowy – podejmowanie działalności;\n' +
+        '2) międzynarodowy transport drogowy – wykonywanie działalności.\n' +
+        '3) W brzmieniu ustalonym przez art. 1 pkt 2 lit. a ustawy z dnia 21 listopada 2024 r.',
+    ])
+    expect(r.cleanText).toBe(
+      'Art. 4. Użyte w ustawie określenia oznaczają:\n1)³⁾ krajowy transport drogowy – podejmowanie działalności;\n' +
+        '2) międzynarodowy transport drogowy – wykonywanie działalności.',
+    )
+    expect(r.footnotes.map((f) => f.label)).toEqual(['3'])
+  })
+  it('recognises references after ":" and in a series, and a footnote with its own footnote', () => {
+    const r = cleanActText([
+      'o zawodach lekarza i lekarza dentysty1), 2)\nArt. 1. Przysługują, w przypadku gdy:3)\n1) pierwszy;\n2) drugi.\n' +
+        '1)I) Niniejsza ustawa w zakresie swojej regulacji wdraża dyrektywę.\n2) Przypis drugi.\n3) Przypis trzeci.',
+    ])
+    expect(r.cleanText).toBe(
+      'o zawodach lekarza i lekarza dentysty¹⁾, ²⁾\nArt. 1. Przysługują, w przypadku gdy:³⁾\n1) pierwszy;\n2) drugi.',
+    )
+    expect(r.footnotes.map((f) => f.text)).toEqual([
+      'I) Niniejsza ustawa w zakresie swojej regulacji wdraża dyrektywę.',
+      'Przypis drugi.',
+      'Przypis trzeci.',
+    ])
+  })
+  it('keeps a capitalised point in the body when the real footnote follows (DU/2026/20, art. 2)', () => {
+    const r = cleanActText([
+      'o krajowym systemie cyberbezpieczeństwa1)\nArt. 2. Użyte w ustawie określenia oznaczają:2)\n' +
+        '1) CSIRT GOV – Zespół prowadzony przez Szefa ABW;\n2) CSIRT MON – Zespół prowadzony przez Ministra.\n' +
+        '1) Niniejsza ustawa w zakresie swojej regulacji wdraża dyrektywę.\n' +
+        '2) Ze zmianą wprowadzoną przez art. 58 pkt 1 ustawy z dnia 12 lipca 2024 r.',
+    ])
+    expect(r.cleanText).toContain('\n1) CSIRT GOV – Zespół prowadzony przez Szefa ABW;\n2) CSIRT MON – Zespół')
+    expect(r.footnotes.map((f) => f.text.slice(0, 16))).toEqual(['Niniejsza ustawa', 'Ze zmianą wprowa'])
+  })
+  it('does NOT take a point for a footnote when articles follow it', () => {
+    const r = cleanActText(['Art. 1. Tekst1) wylicza:\n1) Minister;\n2) Prezes.\nArt. 2. Dalszy przepis.'])
+    expect(r.footnotes).toEqual([])
+    expect(r.cleanText).toContain('Art. 2. Dalszy przepis.')
+  })
   it('joins a footnote list continued on the next page', () => {
     const r = cleanActText([
       'Kodeks pracy1)\n1) Wdraża dyrektywy:\n1) dyrektywy A,\n2) dyrektywy B,',

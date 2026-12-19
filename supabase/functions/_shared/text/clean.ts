@@ -22,7 +22,7 @@
  * single spaces, no empty lines.
  */
 
-export const CLEANER_VERSION = 'clean@1.1.0'
+export const CLEANER_VERSION = 'clean@1.2.0'
 
 export interface PageOffset {
   /** 1-based page number. */
@@ -177,7 +177,39 @@ const ABBREVIATIONS = new Set([
 ])
 
 /** Footnote line at the bottom of a page: "14) W brzmieniu…", "a) Zmiany…". */
-const FOOTNOTE_LINE_RE = /^(\d{1,3}|[a-z])\) (\S.*)$/
+// "1)I) Niniejsza ustawa…" – the footnote itself has a (Roman) footnote.
+const FOOTNOTE_LINE_RE = /^(\d{1,3}|[a-z])\)((?:[IVX]+\))? \S.*)$/
+const ROMAN_REF_RE = /^[IVX]+\) /
+
+/**
+ * Openings used only by editorial footnotes of consolidated texts. They identify a footnote even when its
+ * reference in the body was not recognised and let the numbering resume after a missed footnote.
+ */
+const EDITORIAL_NOTE_RE = new RegExp(
+  '^(?:' +
+    [
+      'W brzmieniu (?:ustalonym|nadanym|określonym)',
+      '(?:Dodan|Uchylon|Skreślon)\\p{Ll}+ przez art\\.',
+      'Ze zmian(?:ą|ami) wprowadzon',
+      'Przez art\\.',
+      'Zmian[ay] (?:tekstu|wymienion|niniejsz)',
+      'W tym brzmieniu obowiązuje',
+      '(?:Wprowadzenie do wyliczenia|Część wspólna|Zdanie \\p{Ll}+|Oznaczenie|Tytuł|Rozdział|Dział|Oddział)\\b.{0,40}?' +
+        '(?:w brzmieniu|ze zmian|dodan|uchylon|nadan|ustalon)',
+      'Niniejsza ustawa (?:w zakresie|dokonuje|służy|wdraża|wykonuje|stanowi)',
+      'Obowiązuje do ',
+      'Utracił\\p{Ll}* moc',
+      'Z dniem .{5,60}na podstawie wyroku',
+      'Uznan\\p{Ll}+ za niezgodn',
+      'We(?:jdzie|szł[aoy]|szedł) w życie',
+    ].join('|') +
+    ')',
+  'u',
+)
+/** Line that can only be the act itself, never a footnote: "Art. 5. …", "§ 3. …", "2. Minister…", "Rozdział 4". */
+const BODY_UNIT_RE = /^(?:Art\. \d+[a-z]*\.|§ \d+[a-z]*\.|\d{1,2}[a-z]{0,2}\. \p{Lu}|(?:Rozdział|DZIAŁ|Oddział) [\dIVXLC]+)/u
+/** How many missed footnotes the numbering may skip at once. */
+const MAX_NOTE_GAP = 40
 /** Numbered item inside a footnote (e.g. list of directives in footnote 1 of Kodeks pracy). */
 const INNER_ITEM_RE = /^(\d{1,3})\) /
 /**
@@ -185,7 +217,7 @@ const INNER_ITEM_RE = /^(\d{1,3})\) /
  * "Art. 18[3d].11)". Preceded by a lower-case letter, ".", ")", "]" or "”" – never by a space,
  * digit, dash, slash or "(" (so "pkt 1–3)", "(poz. 25)" and "art. 22[1])" are not references).
  */
-const NUM_REF_RE = /(?<=[\p{Ll}.)\]”])(\d{1,3})\)/gu
+const NUM_REF_RE = /(?<=[\p{Ll}.)\]”]|\p{L}[:;,]|\p{L}\p{Lu}|\p{L}\d{1,3}\), )(\d{1,3})\)/gu
 /** Letter footnote reference ("z późn. zm.a))") – only after "." or ")" to avoid "(wibracji)". */
 const ALPHA_REF_RE = /(?<=[.)])([a-z])\)/g
 
@@ -375,6 +407,8 @@ function removeHeaders(lines: string[], pageNo: number, stats: CleanStats): stri
  *  - continues with an upper-case letter (footnote texts are sentences: "W brzmieniu…", "Dodany…";
  *    body points and items of lists inside footnotes start with lower case),
  *  - and the label is referenced (glued "<label>)") in the body above it on the same page.
+ * A line with an editorial opening (EDITORIAL_NOTE_RE) needs no reference and may skip missed numbers, so that
+ * one unrecognised footnote does not leave all the following ones in the body.
  * Everything from there to the end of the page belongs to footnotes. A new footnote begins at a line
  * meeting the same conditions for the following label; other lines continue the current footnote.
  *
@@ -403,9 +437,8 @@ function extractFootnotes(
       const m = FOOTNOTE_LINE_RE.exec(line)
       if (i > 0 && m) {
         const label = m[1] ?? ''
-        const rest = m[2] ?? ''
-        const expected = /^\d/.test(label) ? String(nextNum) : nextAlpha
-        if (label === expected && UPPER_START_RE.test(rest) && refsAbove.has(label)) {
+        const rest = (m[2] ?? '').trim()
+        if (startsFootnote(label, rest, nextNum, nextAlpha, refsAbove) && !isBodyPoint(lines, i, label, rest)) {
           blockStart = i
           break
         }
@@ -439,15 +472,14 @@ function extractFootnotes(
       const line = lines[i] ?? ''
       const m = FOOTNOTE_LINE_RE.exec(line)
       const label = m?.[1] ?? ''
-      const rest = m?.[2] ?? ''
-      const expected = /^\d/.test(label) ? String(nextNum) : nextAlpha
-      const startsNew = m !== null && label === expected && UPPER_START_RE.test(rest) && blockRefs.has(label)
+      const rest = (m?.[2] ?? '').trim()
+      const startsNew = m !== null && startsFootnote(label, rest, nextNum, nextAlpha, blockRefs)
       if (startsNew) {
         if (open !== null) finalizeFootnote(open)
         const footnote: Footnote = { label, page: pageNo, pages: [pageNo], text: '' }
         footnotes.push(footnote)
         open = { footnote, lines: [rest] }
-        if (/^\d/.test(label)) nextNum++
+        if (/^\d/.test(label)) nextNum = Number(label) + 1
         else nextAlpha = String.fromCharCode(nextAlpha.charCodeAt(0) + 1)
       } else if (open !== null) {
         open.lines.push(line)
@@ -468,6 +500,35 @@ function extractFootnotes(
     warnings.push(`Odwołanie do przypisu ${orphanRefs.join(', ')}) bez wykrytego tekstu przypisu.`)
   }
   return { bodyLines, footnotes }
+}
+
+/**
+ * A point of the act that starts with a capital letter ("2) CSIRT MON – Zespół…") looks like a footnote when its
+ * number happens to be the next footnote number. It is body text if the editorial footnote with the same number
+ * comes later on the page, or if articles, sections or chapters follow it.
+ */
+function isBodyPoint(lines: readonly string[], at: number, label: string, text: string): boolean {
+  if (EDITORIAL_NOTE_RE.test(text.replace(ROMAN_REF_RE, ''))) return false
+  return lines.slice(at + 1).some((line) => {
+    if (BODY_UNIT_RE.test(line)) return true
+    const m = FOOTNOTE_LINE_RE.exec(line)
+    return m?.[1] === label && EDITORIAL_NOTE_RE.test((m[2] ?? '').trim().replace(ROMAN_REF_RE, ''))
+  })
+}
+
+function startsFootnote(
+  label: string,
+  rest: string,
+  nextNum: number,
+  nextAlpha: string,
+  refs: ReadonlySet<string>,
+): boolean {
+  const text = rest.replace(ROMAN_REF_RE, '')
+  if (!UPPER_START_RE.test(text)) return false
+  if (!/^\d/.test(label)) return label === nextAlpha && refs.has(label)
+  const skipped = Number(label) - nextNum
+  if (skipped === 0) return refs.has(label) || EDITORIAL_NOTE_RE.test(text)
+  return skipped > 0 && skipped <= MAX_NOTE_GAP && EDITORIAL_NOTE_RE.test(text)
 }
 
 function findRefs(line: string): string[] {
