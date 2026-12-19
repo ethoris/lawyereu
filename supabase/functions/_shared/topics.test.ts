@@ -14,7 +14,7 @@ describe('patternToRegExp', () => {
 
 describe('assignTopicsByText – wzorce z seed.sql', () => {
   it('ma wzorce dla każdego tematu', () => {
-    expect(topics).toHaveLength(11);
+    expect(topics).toHaveLength(12);
     for (const t of topics) expect(t.title_patterns.length).toBeGreaterThan(0);
   });
 

@@ -18,6 +18,12 @@
   "sort_order": 30
  },
  {
+  "slug": "logistyka",
+  "name": "Transport i logistyka",
+  "description": "Przewóz towarów i osób, spedycja, cło, kolej, lotnictwo, żegluga, tachografy",
+  "sort_order": 35
+ },
+ {
   "slug": "rodzina",
   "name": "Rodzina",
   "description": "Dzieci, alimenty, świadczenia rodzinne, opieka",

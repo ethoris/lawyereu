@@ -914,8 +914,10 @@
   "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001604",
   "change_date": "2026-12-07T13:30:59.000Z",
   "fetched_at": "2026-12-17T20:50:00.000Z",
-  "topics": [],
-  "topics_source": null
+  "topics": [
+   "logistyka"
+  ],
+  "topics_source": "keywords"
  },
  {
   "eli": "DU/2026/1600",
@@ -1008,8 +1010,10 @@
   "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001598",
   "change_date": "2026-12-03T09:00:19.000Z",
   "fetched_at": "2026-12-17T20:50:00.000Z",
-  "topics": [],
-  "topics_source": null
+  "topics": [
+   "logistyka"
+  ],
+  "topics_source": "keywords"
  },
  {
   "eli": "DU/2026/1597",
@@ -1039,8 +1043,10 @@
   "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001597",
   "change_date": "2026-12-03T09:00:18.000Z",
   "fetched_at": "2026-12-17T20:50:00.000Z",
-  "topics": [],
-  "topics_source": null
+  "topics": [
+   "logistyka"
+  ],
+  "topics_source": "keywords"
  },
  {
   "eli": "DU/2026/1596",
@@ -1071,8 +1077,10 @@
   "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001596",
   "change_date": "2026-12-03T09:00:17.000Z",
   "fetched_at": "2026-12-17T20:50:00.000Z",
-  "topics": [],
-  "topics_source": null
+  "topics": [
+   "logistyka"
+  ],
+  "topics_source": "keywords"
  },
  {
   "eli": "DU/2026/1595",
@@ -1103,8 +1111,10 @@
   "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001595",
   "change_date": "2026-12-03T09:00:16.000Z",
   "fetched_at": "2026-12-17T20:50:00.000Z",
-  "topics": [],
-  "topics_source": null
+  "topics": [
+   "logistyka"
+  ],
+  "topics_source": "keywords"
  },
  {
   "eli": "DU/2026/1594",
@@ -1135,8 +1145,10 @@
   "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001594",
   "change_date": "2026-12-03T09:00:15.000Z",
   "fetched_at": "2026-12-17T20:50:00.000Z",
-  "topics": [],
-  "topics_source": null
+  "topics": [
+   "logistyka"
+  ],
+  "topics_source": "keywords"
  },
  {
   "eli": "DU/2026/1593",
@@ -1434,7 +1446,8 @@
   "change_date": "2026-12-01T09:36:04.000Z",
   "fetched_at": "2026-12-17T20:50:00.000Z",
   "topics": [
-   "kierowcy"
+   "kierowcy",
+   "logistyka"
   ],
   "topics_source": "keywords"
  },
@@ -1780,7 +1793,8 @@
   "change_date": "2026-12-01T09:14:33.000Z",
   "fetched_at": "2026-12-17T20:50:00.000Z",
   "topics": [
-   "kierowcy"
+   "kierowcy",
+   "logistyka"
   ],
   "topics_source": "keywords"
  },

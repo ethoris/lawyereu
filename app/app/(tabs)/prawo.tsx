@@ -1,14 +1,15 @@
 // „Prawo”: wyszukiwarka obowiązującego prawa z Dziennika Ustaw (RPC search_law). Bez zapytania: Konstytucja,
 // kodeksy (z liczbą nowelizacji po tekście jednolitym – RPC code_amendments, jedno zapytanie na kodeks) i najnowsze
-// ustawy. Filtry: typ aktu, „Pokaż też akty zmieniające”. Wyniki stronicowane (onEndReached).
+// ustawy. Filtry: typ aktu, temat (te same co w „Tematach”), „Pokaż też akty zmieniające”. Wyniki stronicowane.
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { ActivityIndicator, FlatList, RefreshControl, StyleSheet, View } from 'react-native';
 
 import { useDataSource, useRepository } from '@/src/data/DataProvider';
 import { useAsync, useDebouncedValue, usePagedList } from '@/src/data/hooks';
 import { fixtures } from '@/src/data/mock/fixtures';
 import { DEFAULT_PAGE_SIZE } from '@/src/data/repository';
+import { useTopicNames } from '@/src/data/topicNames';
 import type { CodeListItem, LawActListItem } from '@/src/data/types';
 import { amendmentsCountLabel } from '@/src/lib/amendments';
 import { articlesLabel, consolidatedTextLabel } from '@/src/lib/codeText';
@@ -35,16 +36,25 @@ import { spacing, useTheme } from '@/src/ui/theme';
 /** Akty pokazane wyżej (Konstytucja, kodeksy) nie powtarzają się na liście najnowszych ustaw. */
 const notFeatured = (a: LawActListItem): boolean => a.eli !== CONSTITUTION_ELI && !a.code_slug;
 
+const ANY_TOPIC = 'any';
+
 export default function PrawoScreen() {
   const repo = useRepository();
   const { colors } = useTheme();
   const [input, setInput] = useState('');
   const [filterKey, setFilterKey] = useState<LawTypeFilter['key']>('all');
   const [withAmending, setWithAmending] = useState(false);
+  const [topicKey, setTopicKey] = useState(ANY_TOPIC);
+  const topicNames = useTopicNames();
+  const topicOptions = useMemo(
+    () => [{ key: ANY_TOPIC, label: 'Każdy temat' }, ...[...topicNames].map(([key, label]) => ({ key, label }))],
+    [topicNames],
+  );
+  const topic = topicKey === ANY_TOPIC ? null : topicKey;
   const query = normalizeLawQuery(useDebouncedValue(input, 350));
   const filter = LAW_TYPE_FILTERS.find((f) => f.key === filterKey) ?? LAW_TYPE_FILTERS[0]!;
-  /** Ekran startowy: bez zapytania i bez filtra typu – Konstytucja, kodeksy, najnowsze ustawy. */
-  const home = query === null && filter.key === 'all';
+  /** Ekran startowy: bez zapytania i bez filtrów – Konstytucja, kodeksy, najnowsze ustawy. */
+  const home = query === null && filter.key === 'all' && topic === null;
 
   const list = usePagedList(
     (page) =>
@@ -53,8 +63,9 @@ export default function PrawoScreen() {
         query,
         types: home ? ['Ustawa'] : filter.types,
         kinds: lawKindsFor(withAmending),
+        topic,
       }),
-    [repo, query, filter.key, withAmending, home],
+    [repo, query, filter.key, withAmending, topic, home],
     DEFAULT_PAGE_SIZE,
     home ? notFeatured : undefined,
   );
@@ -77,13 +88,9 @@ export default function PrawoScreen() {
           onChange={setFilterKey}
           accessibilityLabel="Rodzaj aktu"
         />
-        <View style={styles.switch}>
-          <SwitchRow
-            label="Pokaż też akty zmieniające"
-            value={withAmending}
-            onValueChange={setWithAmending}
-          />
-        </View>
+        {topicOptions.length > 1 ? (
+          <FilterChips options={topicOptions} value={topicKey} onChange={setTopicKey} accessibilityLabel="Temat" />
+        ) : null}
       </View>
 
       {list.loading ? (
@@ -102,13 +109,16 @@ export default function PrawoScreen() {
           ListHeaderComponent={
             <View style={styles.header}>
               <MockDataBanner />
+              <SwitchRow label="Pokaż też akty zmieniające" value={withAmending} onValueChange={setWithAmending} />
               {home ? <HomeSections /> : null}
               <AppText variant="heading" accessibilityLiveRegion="polite">
                 {home
                   ? 'Najnowsze ustawy'
                   : query
                     ? `Wyniki${typing ? '…' : ''}`
-                    : `${filter.label} – od najnowszych`}
+                    : `${[topic ? topicNames.get(topic) : null, filter.key === 'all' && topic ? null : filter.label]
+                        .filter(Boolean)
+                        .join(' · ')} – ustawy najpierw, od najnowszych`}
               </AppText>
             </View>
           }
@@ -120,7 +130,7 @@ export default function PrawoScreen() {
                   ? `Żaden ${withAmending ? '' : 'podstawowy '}akt nie ma w tytule wszystkich słów „${query}”.${
                       withAmending ? '' : ' Spróbuj włączyć „Pokaż też akty zmieniające”.'
                     }`
-                  : 'W katalogu nie ma jeszcze aktów tego rodzaju.'
+                  : 'W katalogu nie ma aktów pasujących do wybranych filtrów.'
               }
             />
           }
@@ -259,7 +269,6 @@ const styles = StyleSheet.create({
   screen: { flex: 1 },
   controls: { paddingTop: spacing.sm, borderBottomWidth: StyleSheet.hairlineWidth },
   search: { marginHorizontal: spacing.lg },
-  switch: { paddingHorizontal: spacing.lg },
   list: { padding: spacing.lg, paddingBottom: spacing.xl * 2 },
   header: { gap: spacing.md, marginBottom: spacing.md },
   sections: { gap: spacing.xl },
