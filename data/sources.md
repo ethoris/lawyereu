@@ -112,3 +112,66 @@ Zweryfikowane: każdy TJ wskazuje akt bazowy w `references["Tekst jednolity dla 
 Uwaga: `text.html` aktu bazowego (np. `kp_text.html` dla DU/1974/141) to tekst PIERWOTNY z 1974 r. – nie używać jako aktualnego.
 Próbki: `kp_tj_DU_2026_1245.json`, `kp_tj_2026_1245.pdf` (aktualny KP), `kp_struct.json` (struct aktu pierwotnego),
 `kp_fragment_art22.html`, `tj_DU_*.json` (metadane TJ).
+
+## Całe prawo (zwiad 2026-12-19)
+
+Pobrano 2026-12-19 (curl/urllib, `Accept: application/json`; pliki w `data/samples/eli/all/` i `data/samples/saos/all/`). Zapytania: ok. 125 ELI + ok. 25 SAOS.
+
+### ELI – liczby i parametry
+
+- `inForce`: działa TYLKO `inForce=1` (= tylko obowiązujące). Wartości `IN_FORCE`, `true`, `0`, `false`, `UNKNOWN`, `abc` są ignorowane (zwracają cały zbiór: 98314 dla publisher=DU).
+- DU, `inForce=1`: **39 798** aktów (suma po typach = 39 798). Główne typy: Rozporządzenie 21354, Ustawa 6134, Oświadczenie rządowe 5762, Obwieszczenie 3184, Orzeczenie 1403, Umowa międzynarodowa 951, Konwencja 420, Protokół 133, Dekret 89, Porozumienie 79, Uchwała 70, Traktat 55, Postanowienie 47, Komunikat 44, Dokument wypowiedzenia 29, Układ 24, Zarządzenie 6, Statut 5, Decyzja 3, Deklaracja 3, Oświadczenie 1, Rezolucja 1, Akt 1. Pozostałe typy z `/eli/types` (28 typów) – 0. Liczby: `type_counts_inforce1.json`.
+- **Konstytucja RP nie ma osobnego typu** – to `type=Ustawa` (DU/1997/483, status obowiązujący). `type=Akt` (1 akt) to rewizja konwencji patentowej.
+- Brak typu „Rozporządzenie z mocą ustawy” i „Konstytucja” w `/eli/types`; „Dekret” istnieje (89).
+- Paginacja: `limit` max 500 (`limit=1000` → count 500; domyślnie 500), `offset`. Wszystkie obowiązujące ustawy = **13 zapytań** (`ustawy_inforce_all_pages.json`, 6134 unikalnych ELI). Obwieszczenia = 7 zapytań (`obwieszczenia_inforce_all_pages.json`, 3184).
+- Pozycje z `/acts/search` zawierają pełne metadane: `ELI, address, status, inForce, title, type, year, pos, publisher, announcementDate, entryIntoForce` (brak u obwieszczeń), `promulgation, changeDate, textHTML, textPDF, keywords` (lista stringów), `references` (słownik), `texts` (lista `{type, fileName}`), `prints, authorizedBody, releasedBy, comments`. Próbka: `search_inforce_ustawy.json` (pierwsza strona 500).
+- Nie zaobserwowano HTTP 429 ani nagłówków rate-limit (ok. 125 zapytań ELI, pauza 0.3 s).
+
+### ELI – status i inForce
+
+- `status` (wartości w danych): obowiązujący, akt objęty tekstem jednolitym, akt posiada tekst jednolity, akt jednorazowy, uchylony, wygaśnięcie aktu, bez statusu, (w schemacie też: akt indywidualny, brak mocy prawnej, uznany za uchylony, tekst jednolity dla aktu jednorazowego, wydane z naruszeniem prawa, nieobowiązujący - …).
+- `inForce` (schema: IN_FORCE / NOT_IN_FORCE / UNKNOWN). Przy `inForce=1` wszystkie 6134 ustawy mają `IN_FORCE`, także uchylone (3), „wygaśnięcie aktu” (1) i „bez statusu” (1). **Pola `inForce` nie wolno używać jako jedynego filtra „obowiązuje”.** Filtrować po `status`.
+- Ustawy (`type=Ustawa`, `inForce=1`, n=6134): obowiązujący 2874; akt objęty tekstem jednolitym 1306; akt posiada tekst jednolity 821; akt jednorazowy 1128; uchylony 3; wygaśnięcie 1; bez statusu 1.
+- Akty zmieniające: 3638 z 6134 ma w tytule „o zmianie ustawy”. Status „akt objęty tekstem jednolitym” (1306) = akt zmieniający, którego zmiany weszły do TJ aktu zmienianego: 1300/1306 ma w `Akty zmienione` akt, dla którego istnieje obwieszczenie TJ. To jest szum do odfiltrowania z „obowiązujących”. „Obowiązujący” (2874) też zawiera wiele aktów zmieniających (np. DU/2026/1728 – „zmieniająca ustawę…”).
+- Obwieszczenia TJ (`type=Obwieszczenie`, `inForce=1`): status obowiązujący 2771, „bez statusu” 392, objęty TJ 9, jednorazowy 8, posiada TJ 3, indywidualny 1. Są obwieszczenia sprostowań i zmian w rozporządzeniach (nie tylko ustaw).
+
+### ELI – mapowanie tekst jednolity (TJ)
+
+- Obwieszczenie TJ ma w `references["Tekst jednolity dla aktu"]` ID aktu bazowego (2707 obwieszczeń). Ten klucz jest **jedynym wiarygodnym łącznikiem** w obu kierunkach.
+- Akt bazowy (ustawa) ma `references["Inf. o tekście jednolitym"]` tylko dla 820 aktów (nieposortowane). Akty ze statusem „akt objęty tekstem jednolitym” nie mają tego klucza (0 z 1306 znalezionych w obwieszczeniach) – ich zmiany są w TJ aktu zmienianego (patrz wyżej).
+- Ustawy z TJ: 817 z 821 „posiada TJ” ma obwieszczenie TJ w naszym zbiorze. 16 aktów ma >1 obwieszczenie TJ (np. DU/2015/2274 → DU/2025/362 i DU/2026/1367) – wybór: max (rok, poz.).
+- Klucz `Nowelizacje po tekście jednolitym` (583 obwieszczeń) wskazuje akty zmieniające PO danym TJ – sygnał, że TJ jest nieaktualny.
+- Obwieszczenie może być po dacie TJ nieaktualne: np. DU/1990/179 (Policja) – TJ DU/2025/636, a akt bazowy ma 200+ zmian (m.in. DU/2026/864, DU/2026/821…).
+
+### ELI – pliki i HTML
+
+- `textHTML`: ustawy 5708/6134 mają HTML; **wszystkie 422 akty z 2025+ mają textHTML=false** (potwierdzenie ustaleń z 2026-12-17); z ≤2024 tylko 4 bez HTML.
+- Obwieszczenia: ≤2024 – 2067 z HTML, 146 bez; 2025+ – 971 bez HTML.
+- Typy plików w `texts`: O (oryginał PDF), I (PDF), H (text.html), T (`…L.pdf`, tekst jednolity w wersji opublikowanej), U (`…Lj.pdf`, tekst ujednolicony), W (docx). U jest w 1432 ustawach (217 z 1169 z lat 2020+).
+- Pliki (Accept `*/*`, zakres bajtów; wszystko 206 PDF): DU/1990/179 U = 1 693 262 B (TJ DU/2025/636 U = 1 693 708 B); DU/1997/777 U = 311 140 B; DU/2004/963 U = 493 280 B; DU/2010/44 U = 321 248 B; DU/2015/1916 U = 383 069 B (TJ DU/2026/149 U = 382 988 B); DU/2020/1875 U = 339 849 B; TJ-T (L.pdf) 330–520 KB. Plik U bazowego aktu wydaje się zawierać bieżący tekst (ten sam rozmiar co U obwieszczenia), ale **nie zweryfikowano treści** (brak porównania tekstu).
+- Próbka HTML TJ ≤2024: `tj_DU_1996_390_text.html` (obwieszczenie DU/1996/390, 162 KB): `<div class="unit unit_arti …" id="…arti_N">` z `<h3>Art.&nbsp;N.</h3>`, ustępy `unit_pass`, punkty `unit_pint`, przypisy `pro-gloss-inner`/`tooltip`. Wykryto 37 nagłówków „Art.”. Szczegóły: `act_DU_1996_390_TJ.json`.
+
+### ELI – 8 losowych ustaw (lata 1990–2025), szczegóły `act_DU_*.json`
+
+- DU/1990/431 (akt objęty TJ, zmienia DU/1982/230 – TJ DU/2023/2151); DU/1997/692 (obow.); DU/2004/889 (obow.); DU/2010/625 (obow.); DU/2015/1700 (objęty TJ); DU/2020/2023 (obow.); DU/2023/28 (posiada TJ: DU/2025/9, ma U); DU/2025/1191 (obow., bez HTML).
+- Większość wylosowanych to akty zmieniające – nie reprezentują aktów bazowych. Próbki baz z TJ: `base_with_tj_sample.json`, `u_file_probe.json`.
+
+### SAOS
+
+- `courtType`: COMMON, SUPREME, CONSTITUTIONAL_TRIBUNAL, NATIONAL_APPEAL_CHAMBER. **ADMINISTRATIVE = 0 wyników** (brak NSA/WSA; query „Wojewódzkiego Sądu Administracyjnego” trafia w COMMON). `search_courttype_administrative_count.json`.
+- 1997/602 (Prawo o ruchu drogowym): **totalCount 10 175** (COMMON 10 149, SUPREME 14, TK 11, KIO 1). 1991/350 (PIT): 3438. 1994/83 (prawo autorskie): 1660. 1974/141 (KP): **40 107** (stare 40 099 z 2026-12-17 – dane się zmieniają). 2026/1245 (TJ KP): 0.
+- TJ nie daje wyników: lawJournalEntryCode=2024/1251 (TJ 1997/602) → 0; 2023/1465, 2022/1510, 2025/277 → 0. Sądy cytują akt bazowy w formie „Dz. U. z 1997 r. Nr 98, poz. 602” (`referencedRegulations`: `journalYear`, `journalNo`, `journalEntry`, `journalTitle`, `text`). **Wniosek: orzeczenia liczymy po ID aktu bazowego**, nie po TJ.
+- Sortowanie: `sortingField=JUDGMENT_DATE`, `sortingDirection=DESC` działa, ale bez filtra daty zwraca anomalię 3013-12-04; z `judgmentDateTo=2026-12-19` najnowsze = **2026-12-16** (546 915 wyników ogółem). Anomalia 2101-04-14 (id 227221) potwierdzona w poprzednim zwiadzie.
+- `pageSize`: max 100 (1000 → HTTP 400). Pola wyniku wyszukiwania: `id, href, courtType, courtCases, judgmentType, judgmentDate, judges, division, keywords, textContent` (**pełny tekst** w wyniku wyszukiwania). Szczegóły `/api/judgments/{id}` dodatkowo: `summary, legalBases, referencedRegulations, referencedCourtCases, lowerCourtJudgments, decision, judgmentResult, source` (`judgment_557257_recheck.json`).
+- Frazy `all="poz. 1251"` → 1471 wyników (szum – tekst, nie cytowanie aktu). Do wiarygodnego powiązania używać `lawJournalEntryCode`.
+- Głębokie stronicowanie: wcześniej `pageNumber=101` przy `pageSize=100` dawało błąd. Przy 40 000 orzeczeń na jeden akt (KP) search nie wystarczy – potrzebny dump lub `courtType`/`judgmentDate` podział. Nie sprawdzono dumpa w tym zwiadzie.
+- Rate limit: brak 429 i nagłówków limitów w ok. 25 zapytaniach (pauza 0.3 s).
+
+### Wnioski dla planu „całe prawo”
+
+1. Lista obowiązujących: `/eli/acts/search?publisher=DU&inForce=1&type=<typ>&limit=500&offset=…` (ok. 80 stron dla wszystkich typów; 13 dla ustaw). Filtr „faktycznie obowiązujące” = status ∈ {obowiązujący, akt posiada tekst jednolity}; wykluczyć „akt objęty tekstem jednolitym”, „uchylony”, „wygaśnięcie”.
+2. Aktualny tekst ustawy: (a) plik U (`…Lj.pdf`) jeśli jest (1432 ustaw); (b) inaczej najnowsze obwieszczenie TJ z `Tekst jednolity dla aktu` (T/U/HTML); (c) inaczej O/I. HTML jest tylko dla ≤2024 (5708 ustaw); od 2025 wyłącznie PDF.
+3. Orzeczenia: po ID aktu bazowego (`lawJournalEntryCode=RRRR/POZ` z `DU` bazowego), nie po TJ; per-akt wyniki mogą wymagać dumpa.
+4. Nie zweryfikowano: czy plik U zawiera zmiany po ostatnim TJ (wymaga porównania tekstu) oraz zakres `/saos/dump`.
+
+Próbki: `data/samples/eli/all/` (search_inforce_ustawy.json, ustawy_inforce_all_pages.json, obwieszczenia_inforce_all_pages.json, act_DU_*.json, tj_DU_1996_390_text.html, u_file_probe.json, base_with_tj_sample.json, type_counts_inforce1.json, types.json, statuses.json); `data/samples/saos/all/` (search_ruchu_drogowego_1997_602.json, search_code_*.json, judgment_557257_recheck.json, search_newest_before_today.json, search_courttype_administrative_count.json).

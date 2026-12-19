@@ -1,0 +1,81 @@
+{
+ "address": "WDU20250001191",
+ "announcementDate": "2025-07-25",
+ "changeDate": "2025-09-03T10:07:50",
+ "displayAddress": "Dz.U. 2025 poz. 1191",
+ "pos": 1191,
+ "promulgation": "2025-08-28",
+ "publisher": "DU",
+ "status": "obowiązujący",
+ "textHTML": false,
+ "textPDF": true,
+ "title": "Ustawa z dnia 25 lipca 2025 r. o zmianie ustawy - Prawo bankowe oraz niektórych innych ustaw",
+ "type": "Ustawa",
+ "volume": 0,
+ "year": 2025,
+ "authorizedBody": [],
+ "directives": [],
+ "entryIntoForce": "2025-11-29",
+ "inForce": "IN_FORCE",
+ "keywords": [
+  "spółdzielcze kasy oszczędnościowo-kredytowe",
+  "ewidencja ludności",
+  "bankowe prawo"
+ ],
+ "keywordsNames": [],
+ "obligated": [],
+ "previousTitle": [],
+ "prints": [
+  {
+   "link": "https://www.sejm.gov.pl/Sejm10.nsf/PrzebiegProc.xsp?nr=1377",
+   "linkPrintAPI": "https://api.sejm.gov.pl/sejm/term10/prints/1377",
+   "linkProcessAPI": "https://api.sejm.gov.pl/sejm/term10/processes/1377",
+   "number": "1377",
+   "term": 10
+  }
+ ],
+ "references": {
+  "Akty uznane za uchylone": [
+   {
+    "id": "DU/2022/1493",
+    "date": "2025-11-29"
+   }
+  ],
+  "Akty zmienione": [
+   {
+    "id": "DU/2012/855",
+    "date": "2025-11-29"
+   },
+   {
+    "id": "DU/2010/1427",
+    "date": "2025-11-29"
+   },
+   {
+    "id": "DU/2000/1252",
+    "date": "2025-11-29"
+   },
+   {
+    "id": "DU/1997/939",
+    "date": "2025-11-29"
+   }
+  ]
+ },
+ "releasedBy": [
+  "SEJM"
+ ],
+ "texts": [
+  {
+   "fileName": "D20251191.pdf",
+   "type": "O"
+  },
+  {
+   "fileName": "D20251191.pdf",
+   "type": "I"
+  },
+  {
+   "fileName": "D20251191L.pdf",
+   "type": "T"
+  }
+ ],
+ "ELI": "DU/2025/1191"
+}

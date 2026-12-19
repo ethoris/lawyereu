@@ -1,0 +1,73 @@
+{
+ "address": "WDU19900730431",
+ "announcementDate": "1990-07-19",
+ "changeDate": "2024-03-15T11:36:40",
+ "displayAddress": "Dz.U. 1990 nr 73 poz. 431",
+ "pos": 431,
+ "promulgation": "1990-10-29",
+ "publisher": "DU",
+ "status": "akt objęty tekstem jednolitym",
+ "textHTML": true,
+ "textPDF": true,
+ "title": "Ustawa z dnia 19 lipca 1990 r. o zmianie ustawy o wychowaniu w trzeźwości i przeciwdziałaniu alkoholizmowi.",
+ "type": "Ustawa",
+ "volume": 73,
+ "year": 1990,
+ "authorizedBody": [],
+ "comments": "Objęte tekstem jednolitym Dz. U. 2002 r. nr 147, poz. 1231 z dniem 22 lipca 2002 r.",
+ "directives": [],
+ "entryIntoForce": "1990-11-29",
+ "inForce": "IN_FORCE",
+ "keywords": [
+  "przeciwdziałanie alkoholizmowi",
+  "alkohol"
+ ],
+ "keywordsNames": [],
+ "obligated": [
+  "PRZEW. GŁÓWNEGO KOMITETU TURYSTYKI"
+ ],
+ "previousTitle": [],
+ "prints": [],
+ "references": {
+  "Akty uznane za uchylone": [
+   {
+    "id": "MP/1983/100",
+    "date": "1990-11-28"
+   }
+  ],
+  "Akty zmienione": [
+   {
+    "id": "DU/1982/230",
+    "date": "1990-11-28"
+   }
+  ],
+  "Odesłania": [
+   {
+    "id": "DU/1988/324"
+   }
+  ]
+ },
+ "releasedBy": [
+  "SEJM"
+ ],
+ "texts": [
+  {
+   "fileName": "text.html",
+   "type": "H"
+  },
+  {
+   "fileName": "D19900431.pdf",
+   "type": "O"
+  },
+  {
+   "fileName": "D19900431.pdf",
+   "type": "I"
+  },
+  {
+   "fileName": "D19900431L.pdf",
+   "type": "T"
+  }
+ ],
+ "validFrom": "1990-11-29",
+ "ELI": "DU/1990/431"
+}

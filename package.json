@@ -11,7 +11,9 @@
     "queue:deferred": "node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/queue-deferred.ts",
     "saos:sync": "node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/saos-sync.ts",
     "codes:amendments": "node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/code-amendments.ts",
-    "official:sync": "node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/official-sync.ts"
+    "official:sync": "node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/official-sync.ts",
+    "law:catalog": "node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/law-catalog.ts",
+    "law:texts": "node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/law-texts.ts"
   },
   "devDependencies": {
     "@supabase/server": "1.10.0",

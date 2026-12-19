@@ -1,0 +1,68 @@
+{
+ "address": "WDU20100980625",
+ "announcementDate": "2010-04-29",
+ "changeDate": "2024-03-14T20:26:46",
+ "displayAddress": "Dz.U. 2010 nr 98 poz. 625",
+ "pos": 625,
+ "promulgation": "2010-06-07",
+ "publisher": "DU",
+ "status": "obowiązujący",
+ "textHTML": true,
+ "textPDF": true,
+ "title": "Ustawa z dnia 29 kwietnia 2010 r. zmieniająca ustawę o zmianie ustawy - Kodeks karny, ustawy - Kodeks postępowania karnego, ustawy - Kodeks karny wykonawczy, ustawy - Kodeks karny skarbowy oraz niektórych innych ustaw",
+ "type": "Ustawa",
+ "volume": 98,
+ "year": 2010,
+ "authorizedBody": [],
+ "directives": [],
+ "entryIntoForce": "2010-06-07",
+ "inForce": "IN_FORCE",
+ "keywords": [
+  "kodeks karny",
+  "kodeks karny wykonawczy",
+  "kodeks postępowania karnego"
+ ],
+ "keywordsNames": [],
+ "obligated": [],
+ "previousTitle": [],
+ "prints": [
+  {
+   "link": "https://orka.sejm.gov.pl/proc6.nsf/opisy/2856.htm",
+   "linkPrintAPI": "https://api.sejm.gov.pl/sejm/term6/prints/2856",
+   "linkProcessAPI": "https://api.sejm.gov.pl/sejm/term6/processes/2856",
+   "number": "2856",
+   "term": 6
+  }
+ ],
+ "references": {
+  "Akty zmienione": [
+   {
+    "id": "DU/2009/1589",
+    "date": "2010-06-07"
+   }
+  ]
+ },
+ "releasedBy": [
+  "SEJM"
+ ],
+ "texts": [
+  {
+   "fileName": "text.html",
+   "type": "H"
+  },
+  {
+   "fileName": "D20100625.pdf",
+   "type": "O"
+  },
+  {
+   "fileName": "D20100625.pdf",
+   "type": "I"
+  },
+  {
+   "fileName": "D20100625L.pdf",
+   "type": "T"
+  }
+ ],
+ "validFrom": "2010-06-07",
+ "ELI": "DU/2010/625"
+}

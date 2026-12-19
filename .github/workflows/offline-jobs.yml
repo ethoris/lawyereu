@@ -6,18 +6,18 @@ name: Zadania offline
 on:
   schedule:
     - cron: '0 3 * * 1'   # kodeksy: co poniedziałek 03:00 UTC (bez nowego tekstu jednolitego nic się nie dzieje)
-    - cron: '30 6 * * *'  # odłożone duże akty i zmiany kodeksów: codziennie po daily-sync
+    - cron: '30 6 * * *'  # odłożone duże akty, zmiany kodeksów, katalog „Prawo”: codziennie po daily-sync
   workflow_dispatch:
     inputs:
       job:
-        description: 'codes | deferred | amendments | official'
+        description: 'codes | deferred | amendments | official | law'
         required: true
         default: codes
 
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     env:
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
@@ -49,3 +49,12 @@ jobs:
       - name: Oficjalne objaśnienia (linki urzędowe)
         if: steps.guard.outputs.skip != 'true' && (github.event.schedule == '0 3 * * 1' || inputs.job == 'codes' || inputs.job == 'official')
         run: npm run official:sync -- --check-links
+      - name: Katalog „Prawo” (lista obowiązujących aktów)
+        if: ${{ !cancelled() && steps.guard.outputs.skip != 'true' && (github.event.schedule == '30 6 * * *' || inputs.job == 'law') }}
+        run: npm run law:catalog
+      - name: Teksty „Prawo” – odłożone przez aplikację
+        if: ${{ !cancelled() && steps.guard.outputs.skip != 'true' && (github.event.schedule == '30 6 * * *' || inputs.job == 'law') }}
+        run: npm run law:texts -- --deferred
+      - name: Teksty „Prawo” – ustawy bazowe (nowe i ze zmienionym tekstem jednolitym)
+        if: ${{ !cancelled() && steps.guard.outputs.skip != 'true' && (github.event.schedule == '30 6 * * *' || inputs.job == 'law') }}
+        run: npm run law:texts -- --types=Ustawa --kinds=base --limit=300

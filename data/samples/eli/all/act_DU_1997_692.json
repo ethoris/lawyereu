@@ -1,0 +1,82 @@
+{
+ "address": "WDU19971070692",
+ "announcementDate": "1997-08-29",
+ "changeDate": "2024-03-15T11:35:24",
+ "displayAddress": "Dz.U. 1997 nr 107 poz. 692",
+ "pos": 692,
+ "promulgation": "1997-09-15",
+ "publisher": "DU",
+ "status": "obowiązujący",
+ "textHTML": true,
+ "textPDF": true,
+ "title": "Ustawa z dnia 29 sierpnia 1997 r. o zmianie ustawy o stosowaniu szczególnych rozwiązań w związku z likwidacją skutków powodzi, która miała miejsce w lipcu 1997 r., oraz ustawy o zatrudnieniu i przeciwdziałaniu bezrobociu.",
+ "type": "Ustawa",
+ "volume": 107,
+ "year": 1997,
+ "authorizedBody": [
+  "MIN. PRACY I POLITYKI SOCJALNEJ"
+ ],
+ "directives": [],
+ "entryIntoForce": "1997-09-15",
+ "inForce": "IN_FORCE",
+ "keywords": [
+  "klęski żywiołowe",
+  "pomoc społeczna",
+  "bezrobocie",
+  "urzędy pracy"
+ ],
+ "keywordsNames": [],
+ "obligated": [
+  "MIN. SPRAW WEWNĘTRZNYCH I ADMINISTRACJI",
+  "MIN. PRACY I POLITYKI SOCJALNEJ",
+  "RADA MINISTRÓW"
+ ],
+ "previousTitle": [],
+ "prints": [],
+ "references": {
+  "Akty zmieniające": [
+   {
+    "id": "DU/2004/1001",
+    "date": "2004-06-01"
+   }
+  ],
+  "Akty zmienione": [
+   {
+    "id": "DU/1997/491",
+    "date": "1997-09-15"
+   },
+   {
+    "id": "DU/1995/1",
+    "date": "1997-09-15"
+   }
+  ],
+  "Odesłania": [
+   {
+    "id": "DU/1981/122"
+   }
+  ]
+ },
+ "releasedBy": [
+  "SEJM"
+ ],
+ "texts": [
+  {
+   "fileName": "text.html",
+   "type": "H"
+  },
+  {
+   "fileName": "D19970692.pdf",
+   "type": "O"
+  },
+  {
+   "fileName": "D19970692.pdf",
+   "type": "I"
+  },
+  {
+   "fileName": "D19970692L.pdf",
+   "type": "T"
+  }
+ ],
+ "validFrom": "1997-09-15",
+ "ELI": "DU/1997/692"
+}

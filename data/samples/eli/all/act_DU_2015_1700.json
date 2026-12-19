@@ -1,0 +1,79 @@
+{
+ "address": "WDU20150001700",
+ "announcementDate": "2015-09-25",
+ "changeDate": "2024-03-14T20:52:05",
+ "displayAddress": "Dz.U. 2015 poz. 1700",
+ "pos": 1700,
+ "promulgation": "2015-10-23",
+ "publisher": "DU",
+ "status": "akt objęty tekstem jednolitym",
+ "textHTML": true,
+ "textPDF": true,
+ "title": "Ustawa z dnia 25 września 2015 r. o zmianie ustawy o ustanowieniu programu wieloletniego \"Program ochrony brzegów morskich\"",
+ "type": "Ustawa",
+ "volume": 0,
+ "year": 2015,
+ "authorizedBody": [],
+ "comments": "Objęte tekstem jednolitym (Dz. U. z 2016 r. poz. 678)",
+ "directives": [],
+ "entryIntoForce": "2016-01-01",
+ "inForce": "IN_FORCE",
+ "keywords": [
+  "morza",
+  "programy wieloletnie",
+  "monitoring",
+  "ochrona wód"
+ ],
+ "keywordsNames": [],
+ "obligated": [],
+ "previousTitle": [],
+ "prints": [
+  {
+   "link": "https://www.sejm.gov.pl/Sejm7.nsf/PrzebiegProc.xsp?nr=3925",
+   "linkPrintAPI": "https://api.sejm.gov.pl/sejm/term7/prints/3925",
+   "linkProcessAPI": "https://api.sejm.gov.pl/sejm/term7/processes/3925",
+   "number": "3925",
+   "term": 7
+  }
+ ],
+ "references": {
+  "Akty zmienione": [
+   {
+    "id": "DU/2003/621",
+    "date": "2016-01-01"
+   }
+  ],
+  "Odesłania": [
+   {
+    "id": "DU/1991/131"
+   }
+  ]
+ },
+ "releasedBy": [
+  "SEJM"
+ ],
+ "texts": [
+  {
+   "fileName": "text.html",
+   "type": "H"
+  },
+  {
+   "fileName": "D20151700.pdf",
+   "type": "O"
+  },
+  {
+   "fileName": "D20151700.pdf",
+   "type": "I"
+  },
+  {
+   "fileName": "D20151700L.pdf",
+   "type": "T"
+  },
+  {
+   "fileName": "D20151700.docx",
+   "type": "W"
+  }
+ ],
+ "validFrom": "2016-01-01",
+ "ELI": "DU/2015/1700"
+}

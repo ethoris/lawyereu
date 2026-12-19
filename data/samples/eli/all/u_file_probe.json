@@ -1,0 +1,157 @@
+[
+ {
+  "base": "DU/1990/179",
+  "tj": "DU/2025/636",
+  "base_U": [
+   "D19900179Lj.pdf"
+  ],
+  "tj_U": [
+   "D20250636Lj.pdf"
+  ],
+  "tj_T": [
+   "D20250636L.pdf"
+  ],
+  "akty_zmieniajace_po_TJ": [
+   "DU/2026/864",
+   "DU/2026/821",
+   "DU/2026/815",
+   "DU/2026/760",
+   "DU/2026/646",
+   "DU/2026/421",
+   "DU/2026/187",
+   "DU/2026/1281",
+   "DU/2026/1123",
+   "DU/2026/1004"
+  ],
+  "n_zmieniajace": 203,
+  "base_U_head": [
+   206,
+   "application/pdf",
+   "1693262"
+  ],
+  "tj_U_head": [
+   206,
+   "application/pdf",
+   "1693708"
+  ]
+ },
+ {
+  "base": "DU/1997/777",
+  "tj": "DU/2023/1559",
+  "base_U": [
+   "D19970777Lj.pdf"
+  ],
+  "tj_U": [],
+  "tj_T": [
+   "D20231559L.pdf"
+  ],
+  "akty_zmieniajace_po_TJ": [],
+  "n_zmieniajace": 12,
+  "base_U_head": [
+   206,
+   "application/pdf",
+   "311140"
+  ],
+  "tj_T_head": [
+   206,
+   "application/pdf",
+   "391616"
+  ]
+ },
+ {
+  "base": "DU/2004/963",
+  "tj": "DU/2019/1606",
+  "base_U": [
+   "D20040963Lj.pdf"
+  ],
+  "tj_U": [],
+  "tj_T": [
+   "D20191606L.pdf"
+  ],
+  "akty_zmieniajace_po_TJ": [],
+  "n_zmieniajace": 5,
+  "base_U_head": [
+   206,
+   "application/pdf",
+   "493280"
+  ],
+  "tj_T_head": [
+   206,
+   "application/pdf",
+   "517641"
+  ]
+ },
+ {
+  "base": "DU/2010/44",
+  "tj": "DU/2024/1485",
+  "base_U": [
+   "D20100044Lj.pdf"
+  ],
+  "tj_U": [],
+  "tj_T": [
+   "D20241485L.pdf"
+  ],
+  "akty_zmieniajace_po_TJ": [],
+  "n_zmieniajace": 4,
+  "base_U_head": [
+   206,
+   "application/pdf",
+   "321248"
+  ],
+  "tj_T_head": [
+   206,
+   "application/pdf",
+   "367676"
+  ]
+ },
+ {
+  "base": "DU/2015/1916",
+  "tj": "DU/2026/149",
+  "base_U": [
+   "D20151916Lj.pdf"
+  ],
+  "tj_U": [
+   "D20260149Lj.pdf"
+  ],
+  "tj_T": [
+   "D20260149L.pdf"
+  ],
+  "akty_zmieniajace_po_TJ": [
+   "DU/2026/1004"
+  ],
+  "n_zmieniajace": 13,
+  "base_U_head": [
+   206,
+   "application/pdf",
+   "383069"
+  ],
+  "tj_U_head": [
+   206,
+   "application/pdf",
+   "382988"
+  ]
+ },
+ {
+  "base": "DU/2020/1875",
+  "tj": "DU/2026/499",
+  "base_U": [
+   "D20201875Lj.pdf"
+  ],
+  "tj_U": [],
+  "tj_T": [
+   "D20260499L.pdf"
+  ],
+  "akty_zmieniajace_po_TJ": [],
+  "n_zmieniajace": 3,
+  "base_U_head": [
+   206,
+   "application/pdf",
+   "339849"
+  ],
+  "tj_T_head": [
+   206,
+   "application/pdf",
+   "331952"
+  ]
+ }
+]

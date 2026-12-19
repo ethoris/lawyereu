@@ -59,6 +59,10 @@ export interface SaosSearchParams {
   pageNumber?: number
   sortingField?: 'JUDGMENT_DATE' | 'DATABASE_ID' | 'REFERENCING_JUDGMENTS_COUNT'
   sortingDirection?: 'ASC' | 'DESC'
+  /** yyyy-mm-dd. Bez górnej granicy SAOS zwraca też błędne daty z przyszłości (np. 3013-12-04). */
+  judgmentDateTo?: string
+  /** yyyy-mm-dd. */
+  judgmentDateFrom?: string
 }
 
 export interface SaosClientOptions {

@@ -21,3 +21,7 @@ supabase/.branches/
 *.log
 .DS_Store
 Thumbs.db
+
+# Duże próbki z zwiadu (pełne listy obowiązujących aktów) – tylko lokalnie, odtwarzalne z API ELI
+data/samples/eli/all/*_all_pages.json
+data/samples/eli/all/html/DU_2024_1251.html

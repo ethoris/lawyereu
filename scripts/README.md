@@ -67,6 +67,39 @@ na artykuł najwyżej `4 × per-article` pobranych szczegółów. Już zapisane 
 Numer artykułu w `--articles` jak w ścieżce: `22`, `22^1`, `18^3a`.
 Bezpłatne, ale nie uruchamiać dla całych kodeksów naraz – SAOS to publiczny serwis.
 
+## `npm run law:catalog -- [--dry-run] [--types=Ustawa,Rozporządzenie]`
+
+Katalog całego obowiązującego prawa z Dziennika Ustaw → `law_acts` (ADR 002, `docs/decyzje/002-cale-prawo.md`;
+migracja `20261219100000_law_catalog.sql`). Pełne listy z API ELI: `/eli/acts/search?publisher=DU&type=…&inForce=1`
+(strony po 500, przerwa 0,3 s; ok. 70 zapytań, ok. 40 s) dla typów Ustawa, Rozporządzenie, Umowa międzynarodowa,
+Konwencja, Traktat, Dekret, Orzeczenie + obwieszczenia (tylko jako źródło tekstów jednolitych).
+Logika: `supabase/functions/_shared/law/catalog.ts`.
+
+- Pomijane statusy: „akt objęty tekstem jednolitym”, „akt jednorazowy”, „uchylony”, „wygaśnięcie aktu”.
+- `subject` – przedmiot z tytułu („Prawo o ruchu drogowym”, „w sprawie …”); `kind` – `amending` („o zmianie”,
+  „zmieniając(a|e|y)”, „w sprawie zmiany rozporządzenia”), `ratification` („o ratyfikacji”), reszta `base`.
+- Tekst jednolity: obwieszczenie z `references["Tekst jednolity dla aktu"]`, najnowsze = max(rok, poz.);
+  `amendments_after_tj` = „Nowelizacje po tekście jednolitym” tego obwieszczenia.
+- Akty, których nie ma już na liście obowiązujących, są usuwane z `law_acts` (z tekstami – kaskada) **tylko** gdy
+  wszystkie listy pobrały się w całości i bez `--types`.
+- `--dry-run` – pobiera i liczy (wg typu i rodzaju), bez bazy (bez tematów).
+- W GitHub Actions: codziennie, przed `law:texts`.
+
+## `npm run law:texts -- [--types=Ustawa] [--kinds=base] [--deferred] [--limit=50] [--force] [--eli=DU/1997/602,…] [--dry-run]`
+
+Teksty aktów z katalogu → `law_texts` (tylko `clean_text` i przypisy, bez PDF w Storage). Źródło
+(`_shared/law/text-source.ts`): najnowszy tekst jednolity, a gdy go nie ma – sam akt; HTML z API ELI (akty do
+2024 r., `_shared/law/html-text.ts`), a gdy go nie ma albo jest pusty („patrz oryginał”) – PDF: O → T → U
+(czyszczenie `text/clean.ts`, kopie ISAP przez `removeIsapStamps`). Zmieniany akt bez tekstu jednolitego
+(np. Konstytucja) – najpierw tekst ujednolicony ISAP (U, `…Lj.pdf`), bo oryginał nie zawiera zmian.
+
+- Domyślnie: akty bez tekstu i te, których źródło się zmieniło (nowy tekst jednolity), potem ponowienie nieudanych;
+  kolejność: Konstytucja, kodeksy, akty najczęściej zmieniane. `--limit` domyślnie 50 (0 = bez limitu).
+- `--deferred` – tylko akty odłożone przez Edge Function `law-text` (PDF > 600 KB), bez limitu.
+- `--force` / `--eli=…` – przetwarza ponownie wskazane / wszystkie pasujące.
+- Przerwa 0,3 s między aktami; duży TJ (1 MB tekstu) ≈ 3 s.
+- W GitHub Actions: codziennie `--deferred` i `--types=Ustawa --kinds=base --limit=300`.
+
 ## Testy
 
 Logika skryptów jest w `supabase/functions/_shared/` (z testami w Vitest na atrapach): `npm test`, `npm run typecheck`.

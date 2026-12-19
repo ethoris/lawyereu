@@ -1,0 +1,99 @@
+{
+ "address": "WDU20200002023",
+ "announcementDate": "2020-10-28",
+ "changeDate": "2024-03-14T13:04:31",
+ "displayAddress": "Dz.U. 2020 poz. 2023",
+ "pos": 2023,
+ "promulgation": "2020-11-16",
+ "publisher": "DU",
+ "status": "obowiązujący",
+ "textHTML": true,
+ "textPDF": true,
+ "title": "Ustawa z dnia 28 października 2020 r. o zmianie ustawy o cudzoziemcach oraz niektórych innych ustaw",
+ "type": "Ustawa",
+ "volume": 0,
+ "year": 2020,
+ "authorizedBody": [],
+ "comments": "art. 6 wchodzi w życie z dniem 17 listopada 2020 r.",
+ "directives": [
+  {
+   "address": "32009R0810",
+   "date": "2009-07-13",
+   "title": "ROZPORZĄDZENIE PARLAMENTU EUROPEJSKIEGO I RADY (WE) NR 810/2009 z dnia 13 lipca 2009 r. ustanawiające Wspólnotowy Kodeks Wizowy (kodeks wizowy)"
+  }
+ ],
+ "entryIntoForce": "2020-12-01",
+ "inForce": "IN_FORCE",
+ "keywords": [
+  "cudzoziemcy",
+  "ochrona",
+  "opłata skarbowa",
+  "zatrudnianie"
+ ],
+ "keywordsNames": [],
+ "obligated": [],
+ "previousTitle": [],
+ "prints": [
+  {
+   "link": "https://www.sejm.gov.pl/Sejm9.nsf/PrzebiegProc.xsp?nr=484",
+   "linkPrintAPI": "https://api.sejm.gov.pl/sejm/term9/prints/484",
+   "linkProcessAPI": "https://api.sejm.gov.pl/sejm/term9/processes/484",
+   "number": "484",
+   "term": 9
+  }
+ ],
+ "references": {
+  "Akty zmienione": [
+   {
+    "id": "DU/2013/1650",
+    "date": "2020-12-01"
+   },
+   {
+    "id": "DU/2012/769",
+    "date": "2020-12-01"
+   },
+   {
+    "id": "DU/2011/1386",
+    "date": "2020-11-17"
+   },
+   {
+    "id": "DU/2006/1635",
+    "date": "2020-12-01"
+   },
+   {
+    "id": "DU/2006/1043",
+    "date": "2020-12-01"
+   },
+   {
+    "id": "DU/2004/1001",
+    "date": "2020-12-01"
+   },
+   {
+    "id": "DU/2003/1176",
+    "date": "2020-12-01"
+   }
+  ]
+ },
+ "releasedBy": [
+  "SEJM"
+ ],
+ "texts": [
+  {
+   "fileName": "text.html",
+   "type": "H"
+  },
+  {
+   "fileName": "D20202023.pdf",
+   "type": "O"
+  },
+  {
+   "fileName": "D20202023.pdf",
+   "type": "I"
+  },
+  {
+   "fileName": "D20202023L.pdf",
+   "type": "T"
+  }
+ ],
+ "ELI": "DU/2020/2023"
+}

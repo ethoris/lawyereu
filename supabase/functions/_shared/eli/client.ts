@@ -210,6 +210,17 @@ export class EliClient {
     return new Uint8Array(await res.arrayBuffer());
   }
 
+  /**
+   * HTML tekstu aktu: GET /acts/{publisher}/{year}/{pos}/text.html (tylko akty do 2024 r., `textHTML: true`).
+   * Uwaga: dla części aktów API zwraca 200 z pustą treścią (np. Konstytucja DU/1997/483, textHTML=false).
+   */
+  async getHtml(eli: string): Promise<string> {
+    const { publisher, year, position } = parseEli(eli);
+    const url = this.url(`/acts/${encodeURIComponent(publisher)}/${year}/${position}/text.html`);
+    const res = await this.request(url, 'text/html');
+    return await res.text();
+  }
+
   // -------------------------------------------------------------------------
 
   private url(path: string, query: Record<string, string> = {}): string {

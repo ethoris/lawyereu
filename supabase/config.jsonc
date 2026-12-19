@@ -474,6 +474,12 @@
     },
     "notify": {
       "verify_jwt": false
+    },
+    "law-text": {
+      "verify_jwt": false
+    },
+    "law-case-law": {
+      "verify_jwt": false
     }
   },
 

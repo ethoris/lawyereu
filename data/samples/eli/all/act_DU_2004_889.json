@@ -1,0 +1,85 @@
+{
+ "address": "WDU20040930889",
+ "announcementDate": "2004-04-16",
+ "changeDate": "2024-03-15T09:56:48",
+ "displayAddress": "Dz.U. 2004 nr 93 poz. 889",
+ "pos": 889,
+ "promulgation": "2004-04-30",
+ "publisher": "DU",
+ "status": "obowiązujący",
+ "textHTML": true,
+ "textPDF": true,
+ "title": "Ustawa z dnia 16 kwietnia 2004 r. o zmianie ustawy - kodeks karny oraz niektórych innych ustaw",
+ "type": "Ustawa",
+ "volume": 93,
+ "year": 2004,
+ "authorizedBody": [],
+ "directives": [],
+ "entryIntoForce": "2004-05-01",
+ "inForce": "IN_FORCE",
+ "keywords": [
+  "kodeks karny",
+  "kodeks karny wykonawczy",
+  "kodeks postępowania karnego"
+ ],
+ "keywordsNames": [],
+ "obligated": [],
+ "previousTitle": [],
+ "prints": [
+  {
+   "link": "https://orka.sejm.gov.pl/proc4.nsf/opisy/2407.htm",
+   "linkPrintAPI": "https://api.sejm.gov.pl/sejm/term4/prints/2407",
+   "linkProcessAPI": "https://api.sejm.gov.pl/sejm/term4/processes/2407",
+   "number": "2407",
+   "term": 4
+  }
+ ],
+ "references": {
+  "Akty zmienione": [
+   {
+    "id": "DU/2002/1661",
+    "date": "2004-05-01"
+   },
+   {
+    "id": "DU/1997/557",
+    "date": "2004-05-01"
+   },
+   {
+    "id": "DU/1997/555",
+    "date": "2004-05-01"
+   },
+   {
+    "id": "DU/1997/553",
+    "date": "2004-05-01"
+   }
+  ],
+  "Sprostowanie": [
+   {
+    "id": "DU/2011/130"
+   }
+  ]
+ },
+ "releasedBy": [
+  "SEJM"
+ ],
+ "texts": [
+  {
+   "fileName": "text.html",
+   "type": "H"
+  },
+  {
+   "fileName": "D20040889.pdf",
+   "type": "O"
+  },
+  {
+   "fileName": "D20040889.pdf",
+   "type": "I"
+  },
+  {
+   "fileName": "D20040889L.pdf",
+   "type": "T"
+  }
+ ],
+ "validFrom": "2004-05-01",
+ "ELI": "DU/2004/889"
+}
