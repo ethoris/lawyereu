@@ -87,3 +87,8 @@ Zasada: zanim napiszesz klienta dla jakiegoś API, wyślij zwiadowcę po prawdzi
   orzeczenia TSUE (`eu_cases`, ok. 4 tys.) i polskich sądów (SAOS po numerze aktu), powiadomienia `eu_*`.
   Aplikacja: filtr „Prawo UE”, ekran `/prawo/EU/…` (parser `lib/euText.ts`), nowe akty UE w „Moim radarze”.
   Sprawdzone na lokalnej bazie i w web; bez decyzji UE.
+- [x] Test na Androidzie – 2026-12-19 (emulator Android 16, Expo Go, lokalna baza; opis w `app/README.md`). Poprawione:
+  klawiatura zasłaniająca pola i wyniki wyszukiwania, skok do złego trafienia, przełącznik w trybie ciemnym, duża
+  czcionka, komunikat bez internetu. Czyszczenie tekstu 1.2.0: przypisy redakcyjne nie wpadają do przepisów (i odwrotnie);
+  istniejące teksty z PDF odświeża `law:texts --eli=…` / `codes:sync`. **Nadal niesprawdzone**: powiadomienia push
+  (Expo Go ich nie obsługuje – potrzebny development build), fizyczny telefon, iPhone.

@@ -16,6 +16,23 @@ npm start                 # Expo Go / emulator; `npm run web` – przeglądarka
 - w przeciwnym razie Supabase (`EXPO_PUBLIC_SUPABASE_URL` + `EXPO_PUBLIC_SUPABASE_ANON_KEY` lub `..._PUBLISHABLE_KEY`),
   z anonimowym logowaniem przy starcie (sesja w AsyncStorage).
 
+### Emulator Androida (Windows)
+
+Java: `%LOCALAPPDATA%\Android\jdk`, SDK: `%LOCALAPPDATA%\Android\Sdk`, wirtualny telefon: `radar_test` (Android 16).
+
+```bash
+# Git Bash; z -gpu host telefon zawieszał się przy starcie
+"$LOCALAPPDATA/Android/Sdk/emulator/emulator.exe" -avd radar_test -no-snapshot -gpu swiftshader_indirect -memory 2560
+"$LOCALAPPDATA/Android/Sdk/platform-tools/adb.exe" reverse tcp:8081 tcp:8081
+# w app/: baza lokalna z emulatora ma adres 10.0.2.2
+EXPO_PUBLIC_SUPABASE_URL=http://10.0.2.2:54321 EXPO_PUBLIC_SUPABASE_ANON_KEY=… npx expo start --localhost --go
+```
+
+- Potem w Expo Go otwórz `exp://127.0.0.1:8081`.
+- Z `--no-dev` Expo Go pokazuje najpierw poprzednią paczkę – po zmianach wyczyść jego dane
+  (`adb shell pm clear host.exp.exponent`).
+- `expo start` zmienia `app/tsconfig.json` – nie commituj tej zmiany.
+
 ## Sprawdzanie
 
 ```bash
