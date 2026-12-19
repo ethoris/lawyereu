@@ -14,7 +14,7 @@ export function notificationTargetPath(data: unknown): string | null {
   return safeAppPath(url);
 }
 
-const STATIC_PATHS = new Set(['/', '/w-drodze', '/weszlo', '/kodeksy', '/tematy', '/powiadomienia', '/o-aplikacji']);
+const STATIC_PATHS = new Set(['/', '/w-drodze', '/weszlo', '/prawo', '/tematy', '/powiadomienia', '/o-aplikacji']);
 const PROCESS_PATH_RE = /^\/process\/(\d{1,3})\/([0-9A-Za-z-]{1,20})$/;
 
 export function safeAppPath(url: string): string | null {

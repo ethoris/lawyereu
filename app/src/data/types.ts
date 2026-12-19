@@ -298,3 +298,170 @@ export interface CodeAmendment {
   source_url: string;
   fetched_at: string;
 }
+
+// ---------------------------------------------------------------------------
+// „Prawo”: katalog obowiązujących aktów DU + orzecznictwo (docs/decyzje/002-cale-prawo.md;
+// migracja 20261219100000_law_catalog.sql, RPC search_law / law_act / law_text, funkcje law-text i law-case-law)
+// ---------------------------------------------------------------------------
+
+/** Rodzaj aktu z przedmiotu tytułu: bazowy, zmieniający („o zmianie …”, „zmieniająca …”), ratyfikacyjny. */
+export type LawKind = 'base' | 'amending' | 'ratification';
+
+/** Pozycja wyniku RPC search_law. */
+export interface LawActListItem {
+  eli: string;
+  title: string;
+  /** Przedmiot aktu, np. „Prawo o ruchu drogowym”, „o podatku dochodowym od osób fizycznych”, „w sprawie …”. */
+  subject: string;
+  type: string;
+  status: string | null;
+  kind: LawKind;
+  display_address: string | null;
+  promulgation_date: IsoDate | null;
+  entry_into_force: IsoDate | null;
+  /** Najnowszy tekst jednolity (obwieszczenie) albo null. */
+  tj_eli: string | null;
+  /** Kodeks z tabeli codes (ekran /kodeks/[slug]) albo null. */
+  code_slug: string | null;
+  /** Tekst jest już w bazie (law_texts.status = 'done'). */
+  has_text: boolean;
+}
+
+/** Akt zmieniający ogłoszony po tekście jednolitym (ISAP: „Nowelizacje po tekście jednolitym”). */
+export interface LawAmendmentAfterTj {
+  eli: string;
+  /** Data aktu zmieniającego („z dnia …”). */
+  date: IsoDate | null;
+}
+
+/** Stan tekstu aktu w bazie (law_texts) – część odpowiedzi RPC law_act. */
+export interface LawTextInfo {
+  status: 'done' | 'deferred' | 'failed';
+  /** Akt, z którego pochodzi tekst: tekst jednolity albo sam akt. */
+  source_eli: string;
+  source_kind: 'tj' | 'act';
+  format: 'html' | 'pdf' | null;
+  /** Adres pliku / HTML w API ELI. */
+  source_url: string | null;
+  fetched_at: string | null;
+}
+
+/** RPC law_act: wszystkie pola law_acts + stan tekstu. */
+export interface LawAct {
+  eli: string;
+  publisher: string;
+  year: number;
+  position: number;
+  title: string;
+  subject: string;
+  type: string;
+  status: string | null;
+  in_force: string | null;
+  kind: LawKind;
+  announcement_date: IsoDate | null;
+  promulgation_date: IsoDate | null;
+  entry_into_force: IsoDate | null;
+  display_address: string | null;
+  keywords: string[];
+  topics: string[];
+  has_html: boolean;
+  tj_eli: string | null;
+  /** Np. „Dz.U. 2024 poz. 1251”. */
+  tj_display: string | null;
+  /** Data obwieszczenia o tekście jednolitym („z dnia …”). */
+  tj_announcement_date: IsoDate | null;
+  tj_has_html: boolean | null;
+  amendments_after_tj: LawAmendmentAfterTj[];
+  /** Liczba aktów zmieniających (ISAP „Akty zmieniające”). */
+  amending_count: number;
+  /** Orzeczenia Trybunału Konstytucyjnego ogłoszone w Dz.U. (ISAP „Orzeczenie TK”). */
+  tk_rulings: { eli: string }[];
+  /** Liczba aktów wykonawczych (ISAP „Akty wykonawcze”). */
+  executive_count: number;
+  code_slug: string | null;
+  /** Kod Dziennika dla SAOS (lawJournalEntryCode), np. '1997/602'. */
+  saos_code: string | null;
+  source_url: string;
+  isap_url: string | null;
+  change_date: string | null;
+  fetched_at: string;
+  text: LawTextInfo | null;
+}
+
+/** Przypis tekstu (law_texts.footnotes); w clean_text odnośnik ma postać „¹⁴⁾”. */
+export interface LawFootnote {
+  label: string;
+  text: string;
+  /** Strona PDF (od 1); null dla tekstów z HTML. */
+  page?: number | null;
+  pages?: number[];
+}
+
+/** RPC law_text / odpowiedź funkcji law-text: tekst aktu (jeden przepis / akapit na wiersz). */
+export interface LawText {
+  eli: string;
+  source_eli: string;
+  source_kind: 'tj' | 'act';
+  format: 'html' | 'pdf';
+  source_url: string;
+  fetched_at: string | null;
+  clean_text: string;
+  footnotes: LawFootnote[];
+}
+
+/** Wynik pobierania tekstu: gotowy, odłożony (duży PDF – pobierze go zadanie offline) albo niedostępny. */
+export type LawTextResult =
+  | { status: 'ready'; text: LawText }
+  | { status: 'deferred'; pdf_url: string | null }
+  | { status: 'unavailable'; reason: string | null; pdf_url: string | null };
+
+/** Rodzaje sądów w SAOS (NSA i WSA nie ma w SAOS). */
+export type SaosCourtType = 'COMMON' | 'SUPREME' | 'CONSTITUTIONAL_TRIBUNAL' | 'NATIONAL_APPEAL_CHAMBER';
+
+/** Orzeczenie z SAOS (funkcja law-case-law). */
+export interface LawCaseLawItem {
+  id: number;
+  /** Strona orzeczenia w SAOS. */
+  url: string;
+  court_type: string;
+  court_name: string;
+  case_numbers: string[];
+  judgment_date: IsoDate;
+  /** SENTENCE, DECISION, RESOLUTION, REASONS, REGULATION. */
+  judgment_type: string;
+  keywords: string[];
+  /** Zwykły tekst ≤ 400 znaków wokół wzmianki o akcie / frazie albo null. */
+  fragment: string | null;
+}
+
+export interface LawCaseLawPage {
+  eli: string;
+  /** Liczba wszystkich orzeczeń (przy podanych filtrach). */
+  total: number;
+  page: number;
+  page_size: number;
+  fetched_at: string;
+  /** Zapytanie do SAOS, z którego pochodzi wynik. */
+  source_url: string;
+  items: LawCaseLawItem[];
+}
+
+export interface LawCaseLawQuery {
+  court?: SaosCourtType | null;
+  /** Fraza w treści orzeczenia, np. „art. 10”. */
+  q?: string | null;
+  /** Numer strony od 0. */
+  page?: number;
+}
+
+export interface LawSearchQuery {
+  /** Słowa, które muszą wystąpić w tytule (bez wielkości liter); puste – lista domyślna. */
+  query?: string | null;
+  /** Typy aktów (law_acts.type); null – wszystkie. */
+  types?: readonly string[] | null;
+  /** Domyślnie tylko akty bazowe. */
+  kinds?: readonly LawKind[];
+  topic?: string | null;
+  limit?: number;
+  offset?: number;
+}

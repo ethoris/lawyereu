@@ -11,6 +11,9 @@ import type {
   CodeAmendment,
   CodeExplanation,
   CodeListItem,
+  LawAct,
+  LawCaseLawItem,
+  LawText,
   Process,
   ProcessStage,
   Topic,
@@ -23,6 +26,9 @@ import acts from './fixtures/acts.json';
 import codeExplanations from './fixtures/code_explanations.json';
 import codeKp from './fixtures/code_kp.json';
 import codes from './fixtures/codes.json';
+import lawActs from './fixtures/law_acts.json';
+import lawCaseLaw from './fixtures/law_case_law.json';
+import lawTexts from './fixtures/law_texts.json';
 import meta from './fixtures/meta.json';
 import processStages from './fixtures/process_stages.json';
 import processes from './fixtures/processes.json';
@@ -45,6 +51,19 @@ export interface Fixtures {
   codeExplanations: (CodeExplanation & { code_eli: string })[];
   /** Zmiany po tekście jednolitym, wg code_eli – dane ilustracyjne (mockAmendments.ts). */
   codeAmendments: Readonly<Record<string, CodeAmendment[]>>;
+  /** „Prawo” (scripts/build-law-fixtures.mts): wiersze law_acts bez pola text (liczone z lawTexts). */
+  lawActs: Omit<LawAct, 'text'>[];
+  /** Teksty (law_texts) wg ELI – tylko DU/1981/58 (tekst jednolity z HTML DU/1996/390). */
+  lawTexts: Record<string, LawText>;
+  /** Pierwsze wyniki SAOS wg ELI aktu; `text` – ucięty tekst orzeczenia do filtrowania po frazie. */
+  lawCaseLaw: Record<string, MockCaseLaw>;
+}
+
+export interface MockCaseLaw {
+  total: number;
+  source_url: string;
+  fetched_at: string;
+  items: (Omit<LawCaseLawItem, 'fragment'> & { text: string })[];
 }
 
 function mockCode(file: { code_eli: string; fragment: string; units: unknown[] }, list: CodeListItem[]): MockCode {
@@ -69,4 +88,7 @@ export const fixtures: Fixtures = {
   codeTexts: { [codeKp.code_eli]: mockCode(codeKp, codeList) },
   codeExplanations: codeExplanations as unknown as (CodeExplanation & { code_eli: string })[],
   codeAmendments: mockCodeAmendments,
+  lawActs: lawActs as unknown as Omit<LawAct, 'text'>[],
+  lawTexts: lawTexts as unknown as Record<string, LawText>,
+  lawCaseLaw: lawCaseLaw as unknown as Record<string, MockCaseLaw>,
 };

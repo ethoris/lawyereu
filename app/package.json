@@ -42,7 +42,8 @@
     "fixtures": "node scripts/build-mock-fixtures.mts",
     "export:android": "expo export --platform android",
     "export:web": "expo export --platform web",
-    "fixtures:codes": "node scripts/build-code-fixtures.mts"
+    "fixtures:codes": "node scripts/build-code-fixtures.mts",
+    "fixtures:law": "node scripts/build-law-fixtures.mts"
   },
   "private": true
 }

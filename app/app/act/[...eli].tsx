@@ -1,6 +1,6 @@
 // Szczegóły aktu: /act/DU/2026/1245 (ELI ma ukośniki – trasa catch-all).
 
-import { Stack, useLocalSearchParams } from 'expo-router';
+import { Redirect, Stack, useLocalSearchParams } from 'expo-router';
 import { useMemo } from 'react';
 import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 
@@ -12,6 +12,7 @@ import { formatDatePl, warsawToday } from '@/src/lib/dates';
 import { eliDisplay, eliFromRouteParam, isapUrlFromEli, parseEli, processPath } from '@/src/lib/eli';
 import { amendedArticlesSummary } from '@/src/lib/amendments';
 import { entryEvents } from '@/src/lib/entries';
+import { lawActPath } from '@/src/lib/law';
 import { codeByEli, codeScreenPath } from '@/src/lib/provisions';
 import { ActTextSection } from '@/src/ui/ActTextView';
 import { Card } from '@/src/ui/Card';
@@ -38,14 +39,16 @@ export default function ActScreen() {
 
   const state = useAsync(async () => {
     if (!eli) return null;
-    const [act, references, processes] = await Promise.all([
+    const [act, references, processes, law] = await Promise.all([
       repo.getAct(eli),
       repo.listActReferences(eli),
       repo.listProcessesForAct(eli),
+      // Czy akt jest w katalogu „Prawo” (aktualny tekst, orzecznictwo) – dodatek, błąd nie psuje ekranu.
+      repo.getLawAct(eli).catch(() => null),
     ]);
     // Akt spoza „Weszło”: tytuł i daty z listy zmian kodeksów (akt zmieniający kodeks), jeśli tam jest.
     const amendments = act ? [] : await repo.listAmendmentsByAct(eli).catch(() => []);
-    return { act, references, processes, amendments };
+    return { act, references, processes, amendments, inLaw: law !== null };
   }, [repo, eli]);
 
   const title = eli ? eliDisplay(eli) : 'Akt prawny';
@@ -64,6 +67,8 @@ export default function ActScreen() {
     const parts = parseEli(eli);
     const amendments = data?.amendments ?? [];
     const info = amendments[0] ?? null;
+    // Akt jest w „Prawie”, a tu nie mamy o nim nic więcej – od razu pełny ekran aktu.
+    if (data?.inLaw && amendments.length === 0) return <Redirect href={lawActPath(eli)} />;
     return (
       <ScrollView
         style={{ backgroundColor: colors.background }}
@@ -93,6 +98,7 @@ export default function ActScreen() {
             </>
           )}
           {isap ? <ExternalLink url={isap} label="Karta aktu w ISAP" /> : null}
+          {data?.inLaw ? <LawLink eli={eli} /> : null}
         </View>
         {amendments.length > 0 ? (
           <Section title="Zmienia kodeksy" subtitle="Zmiany jeszcze nieujęte w tekście jednolitym kodeksu.">
@@ -128,7 +134,7 @@ export default function ActScreen() {
     );
   }
 
-  const { act, references, processes } = data;
+  const { act, references, processes, inLaw } = data;
   return (
     <ScrollView
       style={{ backgroundColor: colors.background }}
@@ -144,6 +150,7 @@ export default function ActScreen() {
         <AppText variant="title">{act.title}</AppText>
         {act.status ? <StatusChip text={act.status} /> : null}
         <WatchButton kind="act" eli={act.eli} />
+        {inLaw ? <LawLink eli={act.eli} /> : null}
       </View>
 
       <EntrySection act={act} today={today} />
@@ -258,6 +265,18 @@ function ReferencesSection({ references }: { references: ActReference[] }) {
         </View>
       ))}
     </Section>
+  );
+}
+
+/** Akt jest w katalogu „Prawo”: tam aktualny tekst (także jednolity), orzecznictwo i orzeczenia TK. */
+function LawLink({ eli }: { eli: string }) {
+  return (
+    <Card href={lawActPath(eli)} accessibilityLabel="Zobacz w Prawie: aktualny tekst i orzecznictwo">
+      <AppText variant="bodyStrong">Zobacz w Prawie →</AppText>
+      <AppText variant="caption" muted>
+        Aktualny tekst, orzecznictwo sądów (SAOS) i orzeczenia Trybunału Konstytucyjnego.
+      </AppText>
+    </Card>
   );
 }
 

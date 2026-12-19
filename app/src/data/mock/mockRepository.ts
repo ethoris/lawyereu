@@ -25,6 +25,12 @@ import type {
   CodeSearchHit,
   CodeListItem,
   CodeToc,
+  LawAct,
+  LawActListItem,
+  LawCaseLawPage,
+  LawCaseLawQuery,
+  LawSearchQuery,
+  LawTextResult,
   NotificationLogEntry,
   Process,
   ProcessStage,
@@ -34,6 +40,7 @@ import type {
 import { fixtures, type Fixtures } from './fixtures';
 import { sortAmendments } from './mockAmendments';
 import { mockArticle, mockSearch, mockToc } from './mockCodes';
+import { mockLawAct, mockLawCaseLaw, mockLawText, mockSearchLaw } from './mockLaw';
 
 const byPublishedDesc = (a: Act, b: Act): number =>
   (b.promulgation_date ?? '').localeCompare(a.promulgation_date ?? '') || b.year - a.year || b.position - a.position;
@@ -248,6 +255,24 @@ export class MockRepository implements Repository {
       for (const a of list) if (a.act_eli === actEli) out.push({ ...a, code_eli });
     }
     return this.delay(out.sort((a, b) => a.code_eli.localeCompare(b.code_eli)));
+  }
+
+  // --- Prawo (src/data/mock/mockLaw.ts) ---
+
+  searchLaw(query: LawSearchQuery): Promise<LawActListItem[]> {
+    return this.delay(mockSearchLaw(this.data, query));
+  }
+
+  getLawAct(eli: string): Promise<LawAct | null> {
+    return this.delay(mockLawAct(this.data, eli));
+  }
+
+  getLawText(eli: string): Promise<LawTextResult> {
+    return this.delay(mockLawText(this.data, eli));
+  }
+
+  listLawCaseLaw(eli: string, query?: LawCaseLawQuery): Promise<LawCaseLawPage> {
+    return this.delay(mockLawCaseLaw(this.data, eli, query));
   }
 
   // --- Dane użytkownika w pamięci; zachowanie jak w bazie (klucze główne, kolejność, klucz obcy procesu). ---

@@ -35,7 +35,8 @@ co w backendzie. Procesy mają `description` z API Sejmu (mapper `sejm/map.ts`).
 
 ## Struktura
 
-- `app/` – trasy: `(tabs)/` (Mój radar, W drodze, Weszło, Kodeksy, Tematy), `act/[...eli]`,
+- `app/` – trasy: `(tabs)/` (Mój radar, W drodze, Weszło, Prawo, Tematy), `act/[...eli]`, `prawo/[...eli]` (akt z katalogu:
+  Tekst | Orzecznictwo | Informacje),
   `process/[term]/[number]`, `kodeks/[slug]` (spis treści), `kodeks/[slug]/[...path]` (artykuł),
   `powiadomienia` (historia), `o-aplikacji`
 - `src/lib/` – logika bez UI (strefa Europe/Warsaw bez Intl, licznik „za 14 dni”, pasek etapów, ELI,

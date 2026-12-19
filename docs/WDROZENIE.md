@@ -56,10 +56,16 @@ SUPABASE_URL=https://<project-ref>.supabase.co SUPABASE_SECRET_KEY=<secret> npm 
 SUPABASE_URL=... SUPABASE_SECRET_KEY=... npm run saos:sync -- kp --max-articles=30 --per-article=3
 SUPABASE_URL=... SUPABASE_SECRET_KEY=... npm run codes:amendments          # zmiany po tekście jednolitym
 SUPABASE_URL=... SUPABASE_SECRET_KEY=... npm run official:sync -- --check-links   # oficjalne objaśnienia
+SUPABASE_URL=... SUPABASE_SECRET_KEY=... npm run law:catalog                 # katalog całego prawa (~17,5 tys. aktów, ~40 s)
+SUPABASE_URL=... SUPABASE_SECRET_KEY=... npm run law:texts -- --types=Ustawa --kinds=base   # teksty ustaw (~1200, długo)
 ```
 
+Teksty pozostałych aktów (rozporządzenia, umowy) pobiera funkcja `law-text` przy pierwszym otwarciu w aplikacji;
+większe PDF-y odkłada, a dokańcza je codzienny `law:texts -- --deferred`. Miejsce w bazie: teksty ustaw to rząd
+100–200 MB (TOAST kompresuje) – przy planie darmowym (500 MB) pilnuj rozmiaru bazy.
+
 Potem automatycznie: workflow `.github/workflows/offline-jobs.yml` (kodeksy co tydzień, odłożone duże akty
-codziennie). Sekrety repozytorium GitHub: `SUPABASE_URL`, `SUPABASE_SECRET_KEY`.
+codziennie, katalog prawa i teksty codziennie). Sekrety repozytorium GitHub: `SUPABASE_URL`, `SUPABASE_SECRET_KEY`.
 
 ## 4. Aplikacja mobilna (Expo / EAS)
 

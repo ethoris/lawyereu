@@ -7,7 +7,7 @@ import { useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { useDataSource, useRepository, useSession } from '@/src/data/DataProvider';
-import { ABOUT_DISCLAIMER, ABOUT_DISCLAIMER_TITLE, ABOUT_NEUTRALITY } from '@/src/lib/aboutTexts';
+import { ABOUT_CASE_LAW, ABOUT_DISCLAIMER, ABOUT_DISCLAIMER_TITLE, ABOUT_NEUTRALITY } from '@/src/lib/aboutTexts';
 import { resolveAppInfo } from '@/src/lib/appInfo';
 import { usePush } from '@/src/push/PushProvider';
 import { Button } from '@/src/ui/Button';
@@ -39,7 +39,7 @@ export default function AboutScreen() {
         <AppText variant="title">Radar Przepisów</AppText>
         <AppText variant="body">
           <AppText variant="bodyStrong">Radar Przepisów</AppText> pokazuje, co zmienia się w polskim prawie: projekty
-          ustaw w Sejmie, nowe akty w Dzienniku Ustaw i teksty kodeksów.
+          ustaw w Sejmie, nowe akty w Dzienniku Ustaw oraz teksty obowiązujących aktów i kodeksów.
         </AppText>
       </View>
 
@@ -66,6 +66,10 @@ export default function AboutScreen() {
 
       <Section title="Neutralność">
         <AppText variant="body">{ABOUT_NEUTRALITY}</AppText>
+      </Section>
+
+      <Section title="Orzecznictwo">
+        <AppText variant="body">{ABOUT_CASE_LAW}</AppText>
       </Section>
 
       <Section title="Prywatność">

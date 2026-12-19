@@ -16,7 +16,7 @@ Pod uwagą zawsze: link do pliku PDF (źródło) i data pobrania.
 ## Ekran „O aplikacji”
 
 **Radar Przepisów** pokazuje, co zmienia się w polskim prawie: projekty ustaw w Sejmie, nowe akty w Dzienniku Ustaw
-i teksty kodeksów.
+oraz teksty obowiązujących aktów i kodeksów.
 
 **Aplikacja informuje, nie doradza.** Teksty aktów, opisy projektów i orzeczenia pochodzą z oficjalnych źródeł.
 Teksty odczytujemy automatycznie z plików PDF, więc mogą różnić się od oryginału układem lub drobnymi błędami.
@@ -30,6 +30,10 @@ W sprawach, które mają dla Ciebie znaczenie, sprawdź tekst przepisu w ISAP al
 Przy każdej informacji podajemy źródło i datę pobrania. Dane odświeżamy codziennie rano.
 
 **Neutralność.** Opisy projektów ustaw pochodzą z Sejmu. Nie dodajemy do nich ocen ani komentarzy.
+
+**Orzecznictwo.** Orzeczenia sądów pochodzą z Systemu Analizy Orzeczeń Sądowych (SAOS) – pokazujemy ich fragmenty
+i linki do pełnych tekstów. SAOS nie obejmuje orzeczeń sądów administracyjnych. Aplikacja nie pokazuje komentarzy
+prawniczych.
 
 **Prywatność.** Aplikacja nie wymaga konta. [Link do polityki prywatności]
 

@@ -124,7 +124,7 @@ export default function CodeScreen() {
   );
 
   if (!codeEli) {
-    return <EmptyView title="Nie ma takiego kodeksu" text="Wybierz kodeks z listy w zakładce Kodeksy." />;
+    return <EmptyView title="Nie ma takiego kodeksu" text="Wybierz kodeks z listy w zakładce Prawo." />;
   }
   if (toc.loading) return <LoadingView label="Wczytywanie spisu treści…" />;
   if (toc.error) return <ErrorView error={toc.error} onRetry={toc.refresh} />;

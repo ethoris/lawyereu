@@ -9,3 +9,7 @@ export const ABOUT_DISCLAIMER =
   'Ciebie znaczenie, sprawdź tekst przepisu w ISAP albo skonsultuj się z prawnikiem.';
 
 export const ABOUT_NEUTRALITY = 'Opisy projektów ustaw pochodzą z Sejmu. Nie dodajemy do nich ocen ani komentarzy.';
+
+export const ABOUT_CASE_LAW =
+  'Orzeczenia sądów pochodzą z Systemu Analizy Orzeczeń Sądowych (SAOS) – pokazujemy ich fragmenty i linki do pełnych ' +
+  'tekstów. SAOS nie obejmuje orzeczeń sądów administracyjnych. Aplikacja nie pokazuje komentarzy prawniczych.';

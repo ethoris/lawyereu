@@ -65,11 +65,15 @@ export interface PagedState<T> {
   refresh: () => void;
 }
 
-/** Lista stronicowana offsetem. Strona krótsza niż pageSize = koniec danych. */
+/**
+ * Lista stronicowana offsetem. Strona krótsza niż pageSize = koniec danych.
+ * `keep` – pozycje pomijane na liście (np. pokazane już wyżej); offset liczy się od pobranych, nie pokazanych.
+ */
 export function usePagedList<T>(
   fetchPage: (page: { limit: number; offset: number }) => Promise<T[]>,
   deps: readonly unknown[],
   pageSize: number,
+  keep?: (item: T) => boolean,
 ): PagedState<T> {
   const [items, setItems] = useState<T[]>([]);
   const [error, setError] = useState<Error | null>(null);
@@ -80,6 +84,11 @@ export function usePagedList<T>(
   const generation = useRef(0);
   const fetchRef = useRef(fetchPage);
   fetchRef.current = fetchPage;
+  const keepRef = useRef(keep);
+  keepRef.current = keep;
+  /** Ile pozycji pobrano (przed `keep`) – offset następnej strony. */
+  const fetched = useRef(0);
+  const visible = (page: T[]): T[] => (keepRef.current ? page.filter(keepRef.current) : page);
 
   const loadFirst = useCallback(
     (mode: 'initial' | 'refresh') => {
@@ -94,7 +103,8 @@ export function usePagedList<T>(
         .current({ limit: pageSize, offset: 0 })
         .then((page) => {
           if (gen !== generation.current) return;
-          setItems(page);
+          fetched.current = page.length;
+          setItems(visible(page));
           setHasMore(page.length >= pageSize);
         })
         .catch((e: unknown) => {
@@ -119,10 +129,11 @@ export function usePagedList<T>(
     const gen = generation.current;
     setLoadingMore(true);
     fetchRef
-      .current({ limit: pageSize, offset: items.length })
+      .current({ limit: pageSize, offset: fetched.current })
       .then((page) => {
         if (gen !== generation.current) return;
-        setItems((prev) => [...prev, ...page]);
+        fetched.current += page.length;
+        setItems((prev) => [...prev, ...visible(page)]);
         setHasMore(page.length >= pageSize);
       })
       .catch((e: unknown) => {
@@ -131,9 +142,20 @@ export function usePagedList<T>(
       .finally(() => {
         if (gen === generation.current) setLoadingMore(false);
       });
-  }, [loading, refreshing, loadingMore, hasMore, error, items.length, pageSize]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loading, refreshing, loadingMore, hasMore, error, pageSize]);
 
   const refresh = useCallback(() => loadFirst('refresh'), [loadFirst]);
 
   return { items, error, loading, refreshing, loadingMore, hasMore, loadMore, refresh };
+}
+
+/** Wartość opóźniona o `ms` (np. pole wyszukiwania – zapytanie dopiero po przerwie w pisaniu). */
+export function useDebouncedValue<T>(value: T, ms: number): T {
+  const [debounced, setDebounced] = useState(value);
+  useEffect(() => {
+    const t = setTimeout(() => setDebounced(value), ms);
+    return () => clearTimeout(t);
+  }, [value, ms]);
+  return debounced;
 }

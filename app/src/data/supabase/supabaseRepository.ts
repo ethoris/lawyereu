@@ -2,6 +2,8 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js';
 
+import { eliPdfUrl } from '../../lib/eli';
+import { caseLawSearchParams, toLawTextResult } from '../../lib/law';
 import { baseArticlePath } from '../../lib/provisions';
 
 import {
@@ -33,6 +35,13 @@ import {
   type CodeSearchHit,
   type CodeListItem,
   type CodeToc,
+  type LawAct,
+  type LawActListItem,
+  type LawCaseLawPage,
+  type LawCaseLawQuery,
+  type LawSearchQuery,
+  type LawText,
+  type LawTextResult,
   type NotificationLogEntry,
   type Process,
   type ProcessStage,
@@ -62,6 +71,23 @@ function unwrap<T>(result: { data: T | null; error: { message: string; code?: st
 function unwrapMaybe<T>(result: { data: T | null; error: { message: string; code?: string } | null }): T | null {
   if (result.error) throw new DataError(result.error.message, result.error.code);
   return result.data;
+}
+
+/** Komunikat z odpowiedzi funkcji ({error: '…'}) albo null. */
+function errorText(body: unknown): string | null {
+  const e = (body as { error?: unknown } | null)?.error;
+  return typeof e === 'string' && e ? e : null;
+}
+
+/** Treść JSON odpowiedzi funkcji przy błędzie HTTP (functions-js: error.context to Response); brak → null. */
+async function functionErrorBody(error: unknown): Promise<unknown> {
+  const ctx = (error as { context?: unknown } | null)?.context;
+  if (!ctx || typeof (ctx as Response).json !== 'function') return null;
+  try {
+    return await (ctx as Response).clone().json();
+  } catch {
+    return null;
+  }
 }
 
 const range = (q: { limit?: number; offset?: number } | undefined): [number, number] => {
@@ -270,6 +296,52 @@ export class SupabaseRepository implements Repository {
       .eq('act_eli', actEli)
       .order('code_eli');
     return unwrap(result) as unknown as ActCodeAmendment[];
+  }
+
+  // --- Prawo (migracja 20261219100000_law_catalog.sql, funkcje law-text i law-case-law) ---
+
+  async searchLaw(q: LawSearchQuery): Promise<LawActListItem[]> {
+    const result = await this.db.rpc('search_law', {
+      p_query: q.query?.trim() || null,
+      p_types: q.types?.length ? [...q.types] : null,
+      p_kinds: q.kinds?.length ? [...q.kinds] : ['base'],
+      p_topic: q.topic ?? null,
+      p_limit: q.limit ?? DEFAULT_PAGE_SIZE,
+      p_offset: q.offset ?? 0,
+    });
+    return (unwrapMaybe(result) as unknown as LawActListItem[] | null) ?? [];
+  }
+
+  async getLawAct(eli: string): Promise<LawAct | null> {
+    return unwrapMaybe(await this.db.rpc('law_act', { p_eli: eli })) as unknown as LawAct | null;
+  }
+
+  async getLawText(eli: string): Promise<LawTextResult> {
+    // Najpierw baza (tanie); brak tekstu → funkcja law-text pobiera go (HTML / mały PDF) albo odkłada duży PDF.
+    const stored = unwrapMaybe(await this.db.rpc('law_text', { p_eli: eli })) as unknown as LawText | null;
+    if (stored) return { status: 'ready', text: { ...stored, footnotes: stored.footnotes ?? [] } };
+    const { data, error } = await this.db.functions.invoke('law-text', { body: { eli } });
+    if (error) {
+      // 404 {status:'unavailable', …} – aktu nie ma w katalogu; to też odpowiedź do pokazania, nie awaria.
+      const body = await functionErrorBody(error);
+      const fromError = toLawTextResult(body, eliPdfUrl(eli));
+      if (fromError) return fromError;
+      throw new DataError(`Nie udało się pobrać tekstu aktu: ${errorText(body) ?? error.message}`);
+    }
+    const result = toLawTextResult(data, eliPdfUrl(eli));
+    if (!result) throw new DataError('Nieoczekiwana odpowiedź serwera (law-text).');
+    return result;
+  }
+
+  async listLawCaseLaw(eli: string, query?: LawCaseLawQuery): Promise<LawCaseLawPage> {
+    // functions-js buduje adres jako new URL(`${url}/${nazwa}`) – parametry GET można dopisać do nazwy funkcji.
+    const { data, error } = await this.db.functions.invoke(`law-case-law?${caseLawSearchParams(eli, query)}`, {
+      method: 'GET',
+    });
+    if (error) throw new DataError(errorText(await functionErrorBody(error)) ?? `SAOS: ${error.message}`);
+    const page = data as LawCaseLawPage | null;
+    if (!page || !Array.isArray(page.items)) throw new DataError('Nieoczekiwana odpowiedź serwera (law-case-law).');
+    return page;
   }
 
   // --- Dane użytkownika. Tabele nie mają domyślnego user_id = auth.uid(), więc podajemy go jawnie

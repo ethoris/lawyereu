@@ -12,6 +12,12 @@ import type { ActCodeAmendment,
   CodeListItem,
   CodeToc,
   IsoDate,
+  LawAct,
+  LawActListItem,
+  LawCaseLawPage,
+  LawCaseLawQuery,
+  LawSearchQuery,
+  LawTextResult,
   NotificationLogEntry,
   Process,
   ProcessStage,
@@ -61,6 +67,9 @@ export const BILL_DOCUMENT_TYPE = 'BILL';
 
 export const DEFAULT_PAGE_SIZE = 30;
 
+/** Rozmiar strony orzecznictwa (funkcja law-case-law: pageSize=10). */
+export const CASE_LAW_PAGE_SIZE = 10;
+
 export interface Repository {
   readonly kind: 'supabase' | 'mock';
 
@@ -107,6 +116,20 @@ export interface Repository {
   listCodeAmendments(codeEli: string): Promise<CodeAmendment[]>;
   /** Kodeksy zmieniane przez dany akt (tabela code_amendments) – tytuł i daty aktu spoza „Weszło”. */
   listAmendmentsByAct(actEli: string): Promise<ActCodeAmendment[]>;
+
+  // --- Prawo: katalog obowiązujących aktów DU (docs/decyzje/002-cale-prawo.md) ---
+
+  /**
+   * RPC search_law: każde słowo zapytania w tytule; bez zapytania – Konstytucja, kodeksy, potem akty wg daty
+   * ogłoszenia malejąco. Domyślnie tylko akty bazowe (kinds = ['base']).
+   */
+  searchLaw(query: LawSearchQuery): Promise<LawActListItem[]>;
+  /** RPC law_act; null – aktu nie ma w katalogu (np. uchylony, objęty tekstem jednolitym, obwieszczenie). */
+  getLawAct(eli: string): Promise<LawAct | null>;
+  /** Tekst z bazy (RPC law_text), a gdy go nie ma – funkcja law-text (pobiera albo odkłada duży PDF). */
+  getLawText(eli: string): Promise<LawTextResult>;
+  /** Orzeczenia z SAOS do aktu (funkcja law-case-law, 10 na stronę, od najnowszych). */
+  listLawCaseLaw(eli: string, query?: LawCaseLawQuery): Promise<LawCaseLawPage>;
 
   // --- Dane użytkownika (sesja anonimowa; w trybie mock – w pamięci) ---
 

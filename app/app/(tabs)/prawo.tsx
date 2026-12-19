@@ -1,27 +1,149 @@
-// „Kodeksy”: lista kodeksów z informacją o tekście jednolitym, z którego pochodzi tekst, datą pobrania i liczbą
-// nowelizacji ogłoszonych po tekście jednolitym (RPC code_amendments – jedno zapytanie na kodeks, 8 równolegle).
+// „Prawo”: wyszukiwarka obowiązującego prawa z Dziennika Ustaw (RPC search_law). Bez zapytania: Konstytucja,
+// kodeksy (z liczbą nowelizacji po tekście jednolitym – RPC code_amendments, jedno zapytanie na kodeks) i najnowsze
+// ustawy. Filtry: typ aktu, „Pokaż też akty zmieniające”. Wyniki stronicowane (onEndReached).
 
-import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
+import { useState } from 'react';
+import { ActivityIndicator, FlatList, RefreshControl, StyleSheet, View } from 'react-native';
 
 import { useDataSource, useRepository } from '@/src/data/DataProvider';
-import { useAsync } from '@/src/data/hooks';
+import { useAsync, useDebouncedValue, usePagedList } from '@/src/data/hooks';
 import { fixtures } from '@/src/data/mock/fixtures';
-import type { CodeListItem } from '@/src/data/types';
+import { DEFAULT_PAGE_SIZE } from '@/src/data/repository';
+import type { CodeListItem, LawActListItem } from '@/src/data/types';
 import { amendmentsCountLabel } from '@/src/lib/amendments';
 import { articlesLabel, consolidatedTextLabel } from '@/src/lib/codeText';
 import { formatDatePl, formatDateTimePl } from '@/src/lib/dates';
 import { eliDisplay } from '@/src/lib/eli';
+import {
+  CONSTITUTION_ELI,
+  LAW_TYPE_FILTERS,
+  lawActPath,
+  lawKindsFor,
+  lawListMeta,
+  normalizeLawQuery,
+  type LawTypeFilter,
+} from '@/src/lib/law';
 import { codeScreenPath } from '@/src/lib/provisions';
 import { Card } from '@/src/ui/Card';
+import { FilterChips, SearchField } from '@/src/ui/FilterChips';
+import { LawCard } from '@/src/ui/LawCard';
 import { EmptyView, ErrorView, LoadingView, MockDataBanner } from '@/src/ui/States';
+import { SwitchRow } from '@/src/ui/SwitchRow';
 import { AppText } from '@/src/ui/Text';
 import { spacing, useTheme } from '@/src/ui/theme';
 
-export default function KodeksyScreen() {
+/** Akty pokazane wyżej (Konstytucja, kodeksy) nie powtarzają się na liście najnowszych ustaw. */
+const notFeatured = (a: LawActListItem): boolean => a.eli !== CONSTITUTION_ELI && !a.code_slug;
+
+export default function PrawoScreen() {
+  const repo = useRepository();
+  const { colors } = useTheme();
+  const [input, setInput] = useState('');
+  const [filterKey, setFilterKey] = useState<LawTypeFilter['key']>('all');
+  const [withAmending, setWithAmending] = useState(false);
+  const query = normalizeLawQuery(useDebouncedValue(input, 350));
+  const filter = LAW_TYPE_FILTERS.find((f) => f.key === filterKey) ?? LAW_TYPE_FILTERS[0]!;
+  /** Ekran startowy: bez zapytania i bez filtra typu – Konstytucja, kodeksy, najnowsze ustawy. */
+  const home = query === null && filter.key === 'all';
+
+  const list = usePagedList(
+    (page) =>
+      repo.searchLaw({
+        ...page,
+        query,
+        types: home ? ['Ustawa'] : filter.types,
+        kinds: lawKindsFor(withAmending),
+      }),
+    [repo, query, filter.key, withAmending, home],
+    DEFAULT_PAGE_SIZE,
+    home ? notFeatured : undefined,
+  );
+
+  const typing = normalizeLawQuery(input) !== query;
+
+  return (
+    <View style={[styles.screen, { backgroundColor: colors.background }]}>
+      <View style={[styles.controls, { borderBottomColor: colors.border }]}>
+        <SearchField
+          value={input}
+          onChangeText={setInput}
+          placeholder="Szukaj w tytułach, np. ruchu drogowym"
+          accessibilityLabel="Szukaj aktów prawnych po tytule"
+          style={styles.search}
+        />
+        <FilterChips
+          options={LAW_TYPE_FILTERS}
+          value={filter.key}
+          onChange={setFilterKey}
+          accessibilityLabel="Rodzaj aktu"
+        />
+        <View style={styles.switch}>
+          <SwitchRow
+            label="Pokaż też akty zmieniające"
+            value={withAmending}
+            onValueChange={setWithAmending}
+          />
+        </View>
+      </View>
+
+      {list.loading ? (
+        <LoadingView label={query ? 'Szukanie…' : 'Wczytywanie…'} />
+      ) : list.error && list.items.length === 0 ? (
+        <ErrorView error={list.error} onRetry={list.refresh} />
+      ) : (
+        <FlatList
+          data={list.items}
+          keyExtractor={(a) => a.eli}
+          renderItem={({ item }) => <LawCard item={item} />}
+          contentContainerStyle={styles.list}
+          ItemSeparatorComponent={Separator}
+          keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="on-drag"
+          ListHeaderComponent={
+            <View style={styles.header}>
+              <MockDataBanner />
+              {home ? <HomeSections /> : null}
+              <AppText variant="heading" accessibilityLiveRegion="polite">
+                {home
+                  ? 'Najnowsze ustawy'
+                  : query
+                    ? `Wyniki${typing ? '…' : ''}`
+                    : `${filter.label} – od najnowszych`}
+              </AppText>
+            </View>
+          }
+          ListEmptyComponent={
+            <EmptyView
+              title={query ? 'Nic nie znaleziono' : 'Brak aktów'}
+              text={
+                query
+                  ? `Żaden ${withAmending ? '' : 'podstawowy '}akt nie ma w tytule wszystkich słów „${query}”.${
+                      withAmending ? '' : ' Spróbuj włączyć „Pokaż też akty zmieniające”.'
+                    }`
+                  : 'W katalogu nie ma jeszcze aktów tego rodzaju.'
+              }
+            />
+          }
+          ListFooterComponent={list.loadingMore ? <ActivityIndicator color={colors.primary} style={styles.more} /> : undefined}
+          onEndReached={list.loadMore}
+          onEndReachedThreshold={0.5}
+          refreshControl={<RefreshControl refreshing={list.refreshing} onRefresh={list.refresh} />}
+        />
+      )}
+    </View>
+  );
+}
+
+function Separator() {
+  return <View style={styles.separator} />;
+}
+
+/** Konstytucja i kodeksy (z liczbą nowelizacji po tekście jednolitym). */
+function HomeSections() {
   const repo = useRepository();
   const { config } = useDataSource();
-  const { colors } = useTheme();
-  const state = useAsync(async () => {
+  const constitution = useAsync(() => repo.getLawAct(CONSTITUTION_ELI), [repo]);
+  const codes = useAsync(async () => {
     const list = await repo.listCodes();
     // Liczba zmian to dodatek: błąd przy jednym kodeksie → bez licznika (null), lista działa dalej.
     const counts = await Promise.all(
@@ -37,31 +159,43 @@ export default function KodeksyScreen() {
     return list.map((code, i) => ({ code, amendments: counts[i] ?? null }));
   }, [repo]);
 
-  if (state.loading) return <LoadingView />;
-  if (state.error) return <ErrorView error={state.error} onRetry={state.refresh} />;
-  const codes = state.data ?? [];
-
+  const konst = constitution.data;
   return (
-    <ScrollView
-      style={{ backgroundColor: colors.background }}
-      contentContainerStyle={styles.content}
-      refreshControl={<RefreshControl refreshing={state.refreshing} onRefresh={state.refresh} />}
-    >
-      <MockDataBanner />
-      <AppText variant="caption" muted>
-        Teksty kodeksów z najnowszych tekstów jednolitych ogłoszonych w Dzienniku Ustaw (ISAP). Przy artykułach:
-        orzecznictwo sądów i oficjalne objaśnienia urzędów.
-      </AppText>
-      {codes.length === 0 ? <EmptyView title="Brak kodeksów" text="Lista kodeksów jest jeszcze pusta." /> : null}
-      {codes.map(({ code, amendments }) => (
-        <CodeCard
-          key={code.code_eli}
-          code={code}
-          amendments={amendments}
-          mockWithoutText={config.kind === 'mock' && !fixtures.codeTexts[code.code_eli]}
-        />
-      ))}
-    </ScrollView>
+    <View style={styles.sections}>
+      {konst ? (
+        <Card href={lawActPath(konst.eli)} accessibilityLabel={`${konst.subject}. ${lawListMeta(konst)}`}>
+          <AppText variant="label" muted>
+            Ustawa zasadnicza
+          </AppText>
+          <AppText variant="title">{konst.subject}</AppText>
+          <AppText variant="caption" muted>
+            {lawListMeta(konst)}
+          </AppText>
+        </Card>
+      ) : null}
+
+      <View style={styles.section}>
+        <AppText variant="heading">Kodeksy</AppText>
+        <AppText variant="caption" muted>
+          Teksty z najnowszych tekstów jednolitych (ISAP). Przy artykułach: orzecznictwo sądów i oficjalne objaśnienia
+          urzędów.
+        </AppText>
+        {codes.loading ? <ActivityIndicator /> : null}
+        {codes.error ? (
+          <AppText variant="caption" muted>
+            Nie udało się wczytać listy kodeksów ({codes.error.message}).
+          </AppText>
+        ) : null}
+        {(codes.data ?? []).map(({ code, amendments }) => (
+          <CodeCard
+            key={code.code_eli}
+            code={code}
+            amendments={amendments}
+            mockWithoutText={config.kind === 'mock' && !fixtures.codeTexts[code.code_eli]}
+          />
+        ))}
+      </View>
+    </View>
   );
 }
 
@@ -79,15 +213,13 @@ function CodeCard({
   const tj = code.tj_eli
     ? consolidatedTextLabel(eliDisplay(code.tj_eli), code.valid_from ? formatDatePl(code.valid_from) : null)
     : null;
+  const a11y = `${code.name}${tj ? `, tekst jednolity ${tj}` : ''}${
+    amendments ? `, ${amendmentsCountLabel(amendments)} po tekście jednolitym` : ''
+  }`;
   return (
-    <Card
-      href={codeScreenPath(code.slug)}
-      accessibilityLabel={`${code.name}${tj ? `, tekst jednolity ${tj}` : ''}${
-        amendments ? `, ${amendmentsCountLabel(amendments)} po tekście jednolitym` : ''
-      }`}
-    >
+    <Card href={codeScreenPath(code.slug)} accessibilityLabel={a11y}>
       <View style={styles.titleRow}>
-        <AppText variant="heading" style={styles.title}>
+        <AppText variant="bodyStrong" style={styles.title}>
           {code.name}
         </AppText>
         <AppText variant="label" color={colors.textMuted}>
@@ -124,7 +256,16 @@ function CodeCard({
 }
 
 const styles = StyleSheet.create({
-  content: { padding: spacing.lg, gap: spacing.md, paddingBottom: spacing.xl * 2 },
+  screen: { flex: 1 },
+  controls: { paddingTop: spacing.sm, borderBottomWidth: StyleSheet.hairlineWidth },
+  search: { marginHorizontal: spacing.lg },
+  switch: { paddingHorizontal: spacing.lg },
+  list: { padding: spacing.lg, paddingBottom: spacing.xl * 2 },
+  header: { gap: spacing.md, marginBottom: spacing.md },
+  sections: { gap: spacing.xl },
+  section: { gap: spacing.md },
+  separator: { height: spacing.md },
+  more: { marginTop: spacing.md },
   titleRow: { flexDirection: 'row', alignItems: 'baseline', gap: spacing.sm },
   title: { flex: 1 },
 });

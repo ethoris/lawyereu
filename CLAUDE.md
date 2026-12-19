@@ -3,7 +3,7 @@
 Aplikacja mobilna (Android + iOS), która śledzi polskie prawo:
 1. **W drodze** – projekty ustaw w Sejmie i ich etapy.
 2. **Weszło** – nowe akty w Dzienniku Ustaw, z datą wejścia w życie.
-3. **Kodeksy** – teksty obowiązujących kodeksów (pracy, karny, cywilny itd.) z objaśnieniami.
+3. **Prawo** – całe obowiązujące prawo z Dziennika Ustaw z orzecznictwem (SAOS); kodeksy z objaśnieniami do artykułów.
 
 Pełna specyfikacja: `docs/PLAN.md`. Przeczytaj ją przed rozpoczęciem pracy.
 
@@ -76,3 +76,8 @@ Zasada: zanim napiszesz klienta dla jakiegoś API, wyślij zwiadowcę po prawdzi
   Czyszczenie tekstu 1.1.0 (nazwy organów, przypisy w nagłówkach). Etap 5: zastrzeżenia, polityka prywatności, CI –
   gotowe; **niezrobione: testy na fizycznym Androidzie/iPhonie** (brak SDK na tej maszynie; wymaga `eas init`,
   development build albo Expo Go na telefonie) oraz kroki z kontami (`docs/WDROZENIE.md`).
+- [x] Całe prawo + orzecznictwo – 2026-12-19 (ADR `docs/decyzje/002-cale-prawo.md`; bez komentarzy prawniczych – decyzja
+  właściciela). Katalog `law_acts` (17 481 obowiązujących aktów DU, `npm run law:catalog`), teksty `law_texts`
+  (TJ / akt / ujednolicony ISAP; `npm run law:texts`, funkcja `law-text` na żądanie), orzecznictwo z SAOS do każdego
+  aktu (funkcja `law-case-law`, cache 24 h). Aplikacja: zakładka „Prawo” (zamiast „Kodeksy”), ekran `/prawo/[...eli]`.
+  Sprawdzone na lokalnej bazie i w web; NSA/WSA nie ma w SAOS (osobna baza CBOSA – niezrobione).

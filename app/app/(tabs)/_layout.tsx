@@ -51,9 +51,9 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="kodeksy"
+        name="prawo"
         options={{
-          title: 'Kodeksy',
+          title: 'Prawo',
           tabBarIcon: ({ color }) => (
             <TabIcon name={{ ios: 'books.vertical', android: 'menu_book', web: 'menu_book' }} color={color} />
           ),

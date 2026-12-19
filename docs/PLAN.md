@@ -27,6 +27,10 @@ linki do materiałów urzędowych). Tematy przypisuje deterministycznie: słowa 
    - „Orzecznictwo” – wybrane orzeczenia z SAOS powołujące ten przepis,
    - informacja o zmianach: „Ten artykuł zmieniono aktem DU/2026/xxx, obowiązuje od …” – z listy ISAP
      „Nowelizacje po tekście jednolitym” i tekstu aktu zmieniającego (`code_amendments`, `npm run codes:amendments`).
+4a. **Prawo** (zakładka zastąpiła „Kodeksy”, ADR `docs/decyzje/002-cale-prawo.md`) – całe obowiązujące prawo z Dziennika
+   Ustaw (ustawy, rozporządzenia, umowy międzynarodowe, orzeczenia; bez aktów zmieniających i jednorazowych):
+   wyszukiwarka, aktualny tekst (TJ albo akt, ze zmianami po TJ), orzecznictwo do każdego aktu z SAOS (SN, TK, sądy
+   powszechne, KIO – bez NSA/WSA). Bez komentarzy prawniczych.
 5. **Szczegóły aktu / projektu** – tekst aktu albo urzędowy opis projektu (Sejm), od kiedy, powiązania (projekt ↔ opublikowany akt), źródła.
 6. **Tematy i powiadomienia** – wybór tematów (praca, podatki, kierowcy, rodzina, mieszkanie, karne, cywilne…) i konkretnych aktów do obserwowania.
 7. **O aplikacji / Zastrzeżenia** – źródła danych, zastrzeżenia, kontakt.

@@ -44,6 +44,7 @@ export default function RootLayout() {
             <Stack screenOptions={{ headerBackTitle: 'Wstecz' }}>
               <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
               <Stack.Screen name="act/[...eli]" options={{ title: 'Akt prawny' }} />
+              <Stack.Screen name="prawo/[...eli]" options={{ title: 'Akt prawny' }} />
               <Stack.Screen name="process/[term]/[number]" options={{ title: 'Projekt ustawy' }} />
               <Stack.Screen name="kodeks/[slug]/index" options={{ title: 'Kodeks' }} />
               <Stack.Screen name="kodeks/[slug]/[...path]" options={{ title: 'Przepis' }} />

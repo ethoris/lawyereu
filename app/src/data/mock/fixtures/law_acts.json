@@ -1,0 +1,3563 @@
+[
+ {
+  "eli": "DU/1997/483",
+  "publisher": "DU",
+  "year": 1997,
+  "position": 483,
+  "title": "Konstytucja Rzeczypospolitej Polskiej z dnia 2 kwietnia 1997 r.",
+  "subject": "Konstytucja Rzeczypospolitej Polskiej",
+  "type": "Ustawa",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "base",
+  "announcement_date": "1997-04-02",
+  "promulgation_date": null,
+  "entry_into_force": "1997-10-17",
+  "display_address": "Dz.U. 1997 nr 78 poz. 483",
+  "keywords": [
+   "sądy powszechne",
+   "konstytucja",
+   "naczelne i centralne organy administracji",
+   "finansowa gospodarka",
+   "prawa obywatelskie",
+   "sędziowie",
+   "wyznania",
+   "tworzenie prawa",
+   "ustrój państwa",
+   "samorząd terytorialny",
+   "godło i barwy państwa",
+   "wybory",
+   "referendum"
+  ],
+  "topics": [],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 2,
+  "tk_rulings": [],
+  "executive_count": 3530,
+  "code_slug": null,
+  "saos_code": "1997/483",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/1997/483",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19970780483",
+  "change_date": "2026-12-16T00:00:00",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/1974/141",
+  "publisher": "DU",
+  "year": 1974,
+  "position": 141,
+  "title": "Ustawa z dnia 26 czerwca 1974 r. Kodeks pracy.",
+  "subject": "Kodeks pracy",
+  "type": "Ustawa",
+  "status": "akt posiada tekst jednolity",
+  "in_force": "IN_FORCE",
+  "kind": "base",
+  "announcement_date": "1974-06-26",
+  "promulgation_date": "1974-07-05",
+  "entry_into_force": "1975-01-01",
+  "display_address": "Dz.U. 1974 nr 24 poz. 141",
+  "keywords": [
+   "karne postępowanie w sprawach o wykroczenia",
+   "urlopy wypoczynkowe",
+   "prawo pracy",
+   "młodociani",
+   "komisje rozjemcze",
+   "administracyjne postępowanie",
+   "dni wolne od pracy",
+   "postępowanie egzekucyjne w administracji",
+   "sądy pracy i ubezpieczeń społecznych",
+   "postępowanie egzekucyjne",
+   "praktyki zawodowe",
+   "oświata i wychowanie",
+   "cywilne postępowanie",
+   "odprawy",
+   "święta",
+   "kodeks pracy",
+   "opinie pracownicze",
+   "czas pracy",
+   "wynagrodzenia",
+   "kobiety",
+   "dyscyplina pracy",
+   "przedawnienie",
+   "bhp",
+   "zatrudnianie",
+   "odzież ochronna, robocza i sprzęt ochrony osobistej",
+   "wykroczenia",
+   "choroby zawodowe",
+   "materialna odpowiedzialność pracowników",
+   "wypadki przy pracy",
+   "wysługa lat",
+   "układy zbiorowe pracy",
+   "związki zawodowe"
+  ],
+  "topics": [
+   "praca"
+  ],
+  "has_html": true,
+  "tj_eli": "DU/2026/1245",
+  "tj_display": "Dz.U. 2026 poz. 1245",
+  "tj_announcement_date": "2026-09-01",
+  "tj_has_html": false,
+  "amendments_after_tj": [],
+  "amending_count": 140,
+  "tk_rulings": [
+   {
+    "eli": "DU/2018/830"
+   },
+   {
+    "eli": "DU/2018/2377"
+   },
+   {
+    "eli": "DU/2018/1933"
+   },
+   {
+    "eli": "DU/2015/1982"
+   },
+   {
+    "eli": "DU/2013/904"
+   },
+   {
+    "eli": "DU/2013/653"
+   },
+   {
+    "eli": "DU/2012/1110"
+   },
+   {
+    "eli": "DU/2010/912"
+   },
+   {
+    "eli": "DU/2009/909"
+   },
+   {
+    "eli": "DU/2009/485"
+   },
+   {
+    "eli": "DU/2008/740"
+   },
+   {
+    "eli": "DU/2008/1409"
+   },
+   {
+    "eli": "DU/2007/1672"
+   },
+   {
+    "eli": "DU/2006/1464"
+   },
+   {
+    "eli": "DU/2006/1463"
+   },
+   {
+    "eli": "DU/2006/1363"
+   },
+   {
+    "eli": "DU/2005/610"
+   },
+   {
+    "eli": "DU/2005/1758"
+   },
+   {
+    "eli": "DU/2005/1678"
+   },
+   {
+    "eli": "DU/2005/1062"
+   },
+   {
+    "eli": "DU/2004/374"
+   },
+   {
+    "eli": "DU/2003/1037"
+   },
+   {
+    "eli": "DU/2002/1660"
+   },
+   {
+    "eli": "DU/2001/1378"
+   }
+  ],
+  "executive_count": 1163,
+  "code_slug": "kp",
+  "saos_code": "1974/141",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/1974/141",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19740240141",
+  "change_date": "2026-11-18T08:19:13",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/1964/93",
+  "publisher": "DU",
+  "year": 1964,
+  "position": 93,
+  "title": "Ustawa z dnia 23 kwietnia 1964 r. - Kodeks cywilny.",
+  "subject": "Kodeks cywilny",
+  "type": "Ustawa",
+  "status": "akt posiada tekst jednolity",
+  "in_force": "IN_FORCE",
+  "kind": "base",
+  "announcement_date": "1964-04-23",
+  "promulgation_date": "1964-05-18",
+  "entry_into_force": "1965-01-01",
+  "display_address": "Dz.U. 1964 nr 16 poz. 93",
+  "keywords": [
+   "dowody",
+   "świadczenia",
+   "czynsze",
+   "działalność gospodarcza",
+   "grunty",
+   "ogólne warunki umów",
+   "pojazdy mechaniczne",
+   "notariat",
+   "spadki",
+   "bankowe prawo",
+   "gwarancja",
+   "gminy",
+   "zwierzęta",
+   "handlowe prawo",
+   "odpowiedzialność cywilna",
+   "nieruchomości",
+   "skup i kontraktacja",
+   "umowa leasingu",
+   "kodeks cywilny",
+   "dokumenty",
+   "terminy",
+   "sprzedaż",
+   "odszkodowania",
+   "służebności gruntowe",
+   "użytkowanie wieczyste",
+   "cywilne prawo",
+   "roboty budowlane",
+   "znalezione rzeczy",
+   "gospodarstwa rolne",
+   "rolnicze spółdzielnie produkcyjne",
+   "zastaw",
+   "najem",
+   "darowizny",
+   "rękojmia",
+   "prawa i obowiązki",
+   "budowlano-montażowe przedsiębiorstwa",
+   "papiery wartościowe",
+   "przewóz osób",
+   "przewozowe prawo",
+   "noclegowe zakłady",
+   "umowa agencyjna",
+   "rodzinne i opiekuńcze prawo",
+   "lokal",
+   "mienie",
+   "ubezpieczenia",
+   "umowy",
+   "umowy o świadczenie usług",
+   "przetargi",
+   "komis",
+   "wierzytelności",
+   "przedawnienie",
+   "zysk",
+   "spółki",
+   "przedsiębiorstwa",
+   "ajenci",
+   "rachunki bankowe",
+   "transport drogowy i spedycja",
+   "umowa zlecenia",
+   "własność",
+   "hotele",
+   "własność przemysłowa",
+   "oferty"
+  ],
+  "topics": [],
+  "has_html": true,
+  "tj_eli": "DU/2026/795",
+  "tj_display": "Dz.U. 2026 poz. 795",
+  "tj_announcement_date": "2026-05-27",
+  "tj_has_html": false,
+  "amendments_after_tj": [],
+  "amending_count": 113,
+  "tk_rulings": [
+   {
+    "eli": "DU/2023/2116"
+   },
+   {
+    "eli": "DU/2018/760"
+   },
+   {
+    "eli": "DU/2017/2380"
+   },
+   {
+    "eli": "DU/2015/1791"
+   },
+   {
+    "eli": "DU/2014/607"
+   },
+   {
+    "eli": "DU/2013/140"
+   },
+   {
+    "eli": "DU/2013/1003"
+   },
+   {
+    "eli": "DU/2010/488"
+   },
+   {
+    "eli": "DU/2009/1703"
+   },
+   {
+    "eli": "DU/2009/1675"
+   },
+   {
+    "eli": "DU/2007/975"
+   },
+   {
+    "eli": "DU/2007/554"
+   },
+   {
+    "eli": "DU/2007/1188"
+   },
+   {
+    "eli": "DU/2006/1521"
+   },
+   {
+    "eli": "DU/2006/1166"
+   },
+   {
+    "eli": "DU/2005/462"
+   },
+   {
+    "eli": "DU/2005/233"
+   },
+   {
+    "eli": "DU/2005/2138"
+   },
+   {
+    "eli": "DU/2005/1980"
+   },
+   {
+    "eli": "DU/2003/773"
+   },
+   {
+    "eli": "DU/2001/91"
+   },
+   {
+    "eli": "DU/2001/1638"
+   },
+   {
+    "eli": "DU/2000/990"
+   },
+   {
+    "eli": "DU/1999/498"
+   },
+   {
+    "eli": "DU/1997/439"
+   }
+  ],
+  "executive_count": 223,
+  "code_slug": "kc",
+  "saos_code": "1964/93",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/1964/93",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19640160093",
+  "change_date": "2026-11-03T09:49:18",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/1997/553",
+  "publisher": "DU",
+  "year": 1997,
+  "position": 553,
+  "title": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks karny.",
+  "subject": "Kodeks karny",
+  "type": "Ustawa",
+  "status": "akt posiada tekst jednolity",
+  "in_force": "IN_FORCE",
+  "kind": "base",
+  "announcement_date": "1997-06-06",
+  "promulgation_date": "1997-08-02",
+  "entry_into_force": "1998-09-01",
+  "display_address": "Dz.U. 1997 nr 88 poz. 553",
+  "keywords": [
+   "odszkodowania",
+   "grzywny",
+   "kodeks karny",
+   "sądy powszechne",
+   "kary pieniężne i porządkowe",
+   "sądy wojskowe",
+   "przedawnienie",
+   "skazani",
+   "rejestr skazanych",
+   "więziennictwo",
+   "karne prawo"
+  ],
+  "topics": [],
+  "has_html": true,
+  "tj_eli": "DU/2026/1342",
+  "tj_display": "Dz.U. 2026 poz. 1342",
+  "tj_announcement_date": "2026-10-02",
+  "tj_has_html": false,
+  "amendments_after_tj": [
+   {
+    "eli": "DU/2026/1466",
+    "date": "2026-10-08"
+   }
+  ],
+  "amending_count": 123,
+  "tk_rulings": [
+   {
+    "eli": "DU/2021/22"
+   },
+   {
+    "eli": "DU/2021/20"
+   },
+   {
+    "eli": "DU/2020/1458"
+   },
+   {
+    "eli": "DU/2019/858"
+   },
+   {
+    "eli": "DU/2019/1135"
+   },
+   {
+    "eli": "DU/2017/851"
+   },
+   {
+    "eli": "DU/2017/1214"
+   },
+   {
+    "eli": "DU/2015/845"
+   },
+   {
+    "eli": "DU/2015/234"
+   },
+   {
+    "eli": "DU/2015/1632"
+   },
+   {
+    "eli": "DU/2015/1528"
+   },
+   {
+    "eli": "DU/2014/992"
+   },
+   {
+    "eli": "DU/2014/268"
+   },
+   {
+    "eli": "DU/2014/1459"
+   },
+   {
+    "eli": "DU/2013/905"
+   },
+   {
+    "eli": "DU/2011/879"
+   },
+   {
+    "eli": "DU/2011/450"
+   },
+   {
+    "eli": "DU/2010/790"
+   },
+   {
+    "eli": "DU/2010/1474"
+   },
+   {
+    "eli": "DU/2009/533"
+   },
+   {
+    "eli": "DU/2009/531"
+   },
+   {
+    "eli": "DU/2008/560"
+   },
+   {
+    "eli": "DU/2008/1080"
+   },
+   {
+    "eli": "DU/2006/1492"
+   },
+   {
+    "eli": "DU/2006/1409"
+   },
+   {
+    "eli": "DU/2003/1142"
+   },
+   {
+    "eli": "DU/2001/1272"
+   },
+   {
+    "eli": "DU/2000/666"
+   }
+  ],
+  "executive_count": 0,
+  "code_slug": "kk",
+  "saos_code": "1997/553",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/1997/553",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19970880553",
+  "change_date": "2026-11-23T10:36:06",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/1971/114",
+  "publisher": "DU",
+  "year": 1971,
+  "position": 114,
+  "title": "Ustawa z dnia 20 maja 1971 r. Kodeks wykroczeń.",
+  "subject": "Kodeks wykroczeń",
+  "type": "Ustawa",
+  "status": "akt posiada tekst jednolity",
+  "in_force": "IN_FORCE",
+  "kind": "base",
+  "announcement_date": "1971-05-20",
+  "promulgation_date": "1971-05-31",
+  "entry_into_force": "1972-01-01",
+  "display_address": "Dz.U. 1971 nr 12 poz. 114",
+  "keywords": [
+   "kodeks wykroczeń",
+   "wykroczenia"
+  ],
+  "topics": [],
+  "has_html": true,
+  "tj_eli": "DU/2026/1372",
+  "tj_display": "Dz.U. 2026 poz. 1372",
+  "tj_announcement_date": "2026-10-02",
+  "tj_has_html": false,
+  "amendments_after_tj": [],
+  "amending_count": 117,
+  "tk_rulings": [
+   {
+    "eli": "DU/2020/1307"
+   },
+   {
+    "eli": "DU/2019/1238"
+   },
+   {
+    "eli": "DU/2016/2208"
+   },
+   {
+    "eli": "DU/2015/1557"
+   },
+   {
+    "eli": "DU/2015/1539"
+   },
+   {
+    "eli": "DU/2014/375"
+   },
+   {
+    "eli": "DU/2014/1426"
+   },
+   {
+    "eli": "DU/2008/838"
+   },
+   {
+    "eli": "DU/2006/601"
+   },
+   {
+    "eli": "DU/2003/2012"
+   },
+   {
+    "eli": "DU/2003/1265"
+   },
+   {
+    "eli": "DU/1990/158"
+   }
+  ],
+  "executive_count": 0,
+  "code_slug": "kw",
+  "saos_code": "1971/114",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/1971/114",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19710120114",
+  "change_date": "2026-10-23T09:35:58",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/1964/59",
+  "publisher": "DU",
+  "year": 1964,
+  "position": 59,
+  "title": "Ustawa z dnia 25 lutego 1964 r. - Kodeks rodzinny i opiekuńczy.",
+  "subject": "Kodeks rodzinny i opiekuńczy",
+  "type": "Ustawa",
+  "status": "akt posiada tekst jednolity",
+  "in_force": "IN_FORCE",
+  "kind": "base",
+  "announcement_date": "1964-02-25",
+  "promulgation_date": "1964-03-05",
+  "entry_into_force": "1965-01-01",
+  "display_address": "Dz.U. 1964 nr 9 poz. 59",
+  "keywords": [
+   "alimenty",
+   "cywilne prawo",
+   "rodzinne i opiekuńcze prawo",
+   "akta stanu cywilnego",
+   "kuratorzy",
+   "kodeks rodzinny i opiekuńczy"
+  ],
+  "topics": [],
+  "has_html": true,
+  "tj_eli": "DU/2026/236",
+  "tj_display": "Dz.U. 2026 poz. 236",
+  "tj_announcement_date": "2026-02-20",
+  "tj_has_html": false,
+  "amendments_after_tj": [],
+  "amending_count": 39,
+  "tk_rulings": [
+   {
+    "eli": "DU/2018/950"
+   },
+   {
+    "eli": "DU/2016/2203"
+   },
+   {
+    "eli": "DU/2014/135"
+   },
+   {
+    "eli": "DU/2013/1439"
+   },
+   {
+    "eli": "DU/2012/1218"
+   },
+   {
+    "eli": "DU/2007/947"
+   },
+   {
+    "eli": "DU/2007/481"
+   },
+   {
+    "eli": "DU/2006/457"
+   },
+   {
+    "eli": "DU/2003/772"
+   }
+  ],
+  "executive_count": 0,
+  "code_slug": "kro",
+  "saos_code": "1964/59",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/1964/59",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19640090059",
+  "change_date": "2026-07-10T11:02:11",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/1964/296",
+  "publisher": "DU",
+  "year": 1964,
+  "position": 296,
+  "title": "Ustawa z dnia 17 listopada 1964 r. - Kodeks postępowania cywilnego.",
+  "subject": "Kodeks postępowania cywilnego",
+  "type": "Ustawa",
+  "status": "akt posiada tekst jednolity",
+  "in_force": "IN_FORCE",
+  "kind": "base",
+  "announcement_date": "1964-11-17",
+  "promulgation_date": "1964-12-01",
+  "entry_into_force": "1965-01-01",
+  "display_address": "Dz.U. 1964 nr 43 poz. 296",
+  "keywords": [
+   "morskie prawo",
+   "alimenty",
+   "organizacje społeczne",
+   "komornicy",
+   "rodzinne i opiekuńcze prawo",
+   "sądowe koszty i opłaty",
+   "cywilne postępowanie",
+   "emerytury i renty",
+   "kodeks postępowania cywilnego",
+   "statki morskie",
+   "bankowe prawo"
+  ],
+  "topics": [],
+  "has_html": true,
+  "tj_eli": "DU/2026/468",
+  "tj_display": "Dz.U. 2026 poz. 468",
+  "tj_announcement_date": "2026-03-27",
+  "tj_has_html": false,
+  "amendments_after_tj": [
+   {
+    "eli": "DU/2026/830",
+    "date": "2026-05-29"
+   },
+   {
+    "eli": "DU/2026/473",
+    "date": "2026-03-11"
+   },
+   {
+    "eli": "DU/2026/1296",
+    "date": "2026-09-04"
+   },
+   {
+    "eli": "DU/2026/1046",
+    "date": "2026-06-19"
+   },
+   {
+    "eli": "DU/2026/1003",
+    "date": "2026-07-03"
+   }
+  ],
+  "amending_count": 357,
+  "tk_rulings": [
+   {
+    "eli": "DU/2023/739"
+   },
+   {
+    "eli": "DU/2023/2116"
+   },
+   {
+    "eli": "DU/2022/480"
+   },
+   {
+    "eli": "DU/2022/1532"
+   },
+   {
+    "eli": "DU/2022/1371"
+   },
+   {
+    "eli": "DU/2021/734"
+   },
+   {
+    "eli": "DU/2020/1017"
+   },
+   {
+    "eli": "DU/2019/609"
+   },
+   {
+    "eli": "DU/2019/2406"
+   },
+   {
+    "eli": "DU/2019/2334"
+   },
+   {
+    "eli": "DU/2018/2367"
+   },
+   {
+    "eli": "DU/2018/1387"
+   },
+   {
+    "eli": "DU/2018/1363"
+   },
+   {
+    "eli": "DU/2018/1084"
+   },
+   {
+    "eli": "DU/2017/763"
+   },
+   {
+    "eli": "DU/2017/1883"
+   },
+   {
+    "eli": "DU/2017/1727"
+   },
+   {
+    "eli": "DU/2016/2201"
+   },
+   {
+    "eli": "DU/2016/2199"
+   },
+   {
+    "eli": "DU/2016/1238"
+   },
+   {
+    "eli": "DU/2016/1234"
+   },
+   {
+    "eli": "DU/2015/1791"
+   },
+   {
+    "eli": "DU/2015/1673"
+   },
+   {
+    "eli": "DU/2015/1527"
+   },
+   {
+    "eli": "DU/2013/1439"
+   },
+   {
+    "eli": "DU/2013/1428"
+   },
+   {
+    "eli": "DU/2013/1427"
+   },
+   {
+    "eli": "DU/2013/142"
+   },
+   {
+    "eli": "DU/2012/292"
+   },
+   {
+    "eli": "DU/2012/1254"
+   },
+   {
+    "eli": "DU/2012/1104"
+   },
+   {
+    "eli": "DU/2011/912"
+   },
+   {
+    "eli": "DU/2011/640"
+   },
+   {
+    "eli": "DU/2011/621"
+   },
+   {
+    "eli": "DU/2010/82"
+   },
+   {
+    "eli": "DU/2010/724"
+   },
+   {
+    "eli": "DU/2010/1435"
+   },
+   {
+    "eli": "DU/2010/1418"
+   },
+   {
+    "eli": "DU/2010/125"
+   },
+   {
+    "eli": "DU/2009/751"
+   },
+   {
+    "eli": "DU/2009/571"
+   },
+   {
+    "eli": "DU/2009/486"
+   },
+   {
+    "eli": "DU/2009/1395"
+   },
+   {
+    "eli": "DU/2009/1239"
+   },
+   {
+    "eli": "DU/2008/796"
+   },
+   {
+    "eli": "DU/2008/779"
+   },
+   {
+    "eli": "DU/2008/772"
+   },
+   {
+    "eli": "DU/2008/706"
+   },
+   {
+    "eli": "DU/2008/622"
+   },
+   {
+    "eli": "DU/2008/619"
+   },
+   {
+    "eli": "DU/2008/367"
+   },
+   {
+    "eli": "DU/2008/234"
+   },
+   {
+    "eli": "DU/2008/223"
+   },
+   {
+    "eli": "DU/2008/1400"
+   },
+   {
+    "eli": "DU/2008/1307"
+   },
+   {
+    "eli": "DU/2007/872"
+   },
+   {
+    "eli": "DU/2007/858"
+   },
+   {
+    "eli": "DU/2007/731"
+   },
+   {
+    "eli": "DU/2007/58"
+   },
+   {
+    "eli": "DU/2007/418"
+   },
+   {
+    "eli": "DU/2007/319"
+   },
+   {
+    "eli": "DU/2007/1845"
+   },
+   {
+    "eli": "DU/2007/1703"
+   },
+   {
+    "eli": "DU/2006/819"
+   },
+   {
+    "eli": "DU/2006/812"
+   },
+   {
+    "eli": "DU/2006/586"
+   },
+   {
+    "eli": "DU/2006/437"
+   },
+   {
+    "eli": "DU/2006/42"
+   },
+   {
+    "eli": "DU/2006/1656"
+   },
+   {
+    "eli": "DU/2006/1463"
+   },
+   {
+    "eli": "DU/2006/1379"
+   },
+   {
+    "eli": "DU/2005/215"
+   },
+   {
+    "eli": "DU/2005/1980"
+   },
+   {
+    "eli": "DU/2005/185"
+   },
+   {
+    "eli": "DU/2004/75"
+   },
+   {
+    "eli": "DU/2004/410"
+   },
+   {
+    "eli": "DU/2004/2504"
+   },
+   {
+    "eli": "DU/2004/2384"
+   },
+   {
+    "eli": "DU/2004/2296"
+   },
+   {
+    "eli": "DU/2004/2091"
+   },
+   {
+    "eli": "DU/2004/1825"
+   },
+   {
+    "eli": "DU/2004/1783"
+   },
+   {
+    "eli": "DU/2004/101"
+   },
+   {
+    "eli": "DU/2003/943"
+   },
+   {
+    "eli": "DU/2003/468"
+   },
+   {
+    "eli": "DU/2003/362"
+   },
+   {
+    "eli": "DU/2003/360"
+   },
+   {
+    "eli": "DU/2003/201"
+   },
+   {
+    "eli": "DU/2003/1121"
+   },
+   {
+    "eli": "DU/2003/1036"
+   },
+   {
+    "eli": "DU/2003/1035"
+   },
+   {
+    "eli": "DU/2002/764"
+   },
+   {
+    "eli": "DU/2002/265"
+   },
+   {
+    "eli": "DU/2002/1849"
+   },
+   {
+    "eli": "DU/2002/1486"
+   },
+   {
+    "eli": "DU/2000/665"
+   }
+  ],
+  "executive_count": 187,
+  "code_slug": "kpc",
+  "saos_code": "1964/296",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/1964/296",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19640430296",
+  "change_date": "2026-12-09T10:09:48",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/1997/555",
+  "publisher": "DU",
+  "year": 1997,
+  "position": 555,
+  "title": "Ustawa z dnia 6 czerwca 1997 r. - Kodeks postępowania karnego.",
+  "subject": "Kodeks postępowania karnego",
+  "type": "Ustawa",
+  "status": "akt posiada tekst jednolity",
+  "in_force": "IN_FORCE",
+  "kind": "base",
+  "announcement_date": "1997-06-06",
+  "promulgation_date": "1997-08-02",
+  "entry_into_force": "1998-09-01",
+  "display_address": "Dz.U. 1997 nr 89 poz. 555",
+  "keywords": [
+   "sąd apelacyjny",
+   "przymus bezpośredni",
+   "sądy powszechne",
+   "areszt tymczasowy",
+   "dokumenty",
+   "karne postępowanie",
+   "apelacja",
+   "wykroczenia",
+   "odszkodowania",
+   "adwokatura",
+   "sędziowie",
+   "biegli",
+   "kasacja",
+   "sądowe koszty i opłaty",
+   "kodeks postępowania karnego",
+   "kary pieniężne i porządkowe",
+   "sądy wojskowe"
+  ],
+  "topics": [],
+  "has_html": true,
+  "tj_eli": "DU/2026/490",
+  "tj_display": "Dz.U. 2026 poz. 490",
+  "tj_announcement_date": "2026-03-27",
+  "tj_has_html": false,
+  "amendments_after_tj": [
+   {
+    "eli": "DU/2026/901",
+    "date": "2026-06-11"
+   },
+   {
+    "eli": "DU/2026/882",
+    "date": "2026-05-15"
+   },
+   {
+    "eli": "DU/2026/760",
+    "date": "2026-05-15"
+   },
+   {
+    "eli": "DU/2026/638",
+    "date": "2026-03-27"
+   },
+   {
+    "eli": "DU/2026/421",
+    "date": "2026-02-13"
+   },
+   {
+    "eli": "DU/2026/1600",
+    "date": "2026-10-08"
+   }
+  ],
+  "amending_count": 174,
+  "tk_rulings": [
+   {
+    "eli": "DU/2023/2208"
+   },
+   {
+    "eli": "DU/2022/958"
+   },
+   {
+    "eli": "DU/2021/1423"
+   },
+   {
+    "eli": "DU/2020/413"
+   },
+   {
+    "eli": "DU/2020/1458"
+   },
+   {
+    "eli": "DU/2019/1378"
+   },
+   {
+    "eli": "DU/2019/1255"
+   },
+   {
+    "eli": "DU/2019/1242"
+   },
+   {
+    "eli": "DU/2018/942"
+   },
+   {
+    "eli": "DU/2018/1937"
+   },
+   {
+    "eli": "DU/2018/1387"
+   },
+   {
+    "eli": "DU/2017/2405"
+   },
+   {
+    "eli": "DU/2016/2200"
+   },
+   {
+    "eli": "DU/2016/1243"
+   },
+   {
+    "eli": "DU/2015/726"
+   },
+   {
+    "eli": "DU/2015/560"
+   },
+   {
+    "eli": "DU/2015/290"
+   },
+   {
+    "eli": "DU/2015/1788"
+   },
+   {
+    "eli": "DU/2014/694"
+   },
+   {
+    "eli": "DU/2014/440"
+   },
+   {
+    "eli": "DU/2014/1375"
+   },
+   {
+    "eli": "DU/2014/135"
+   },
+   {
+    "eli": "DU/2013/88"
+   },
+   {
+    "eli": "DU/2013/802"
+   },
+   {
+    "eli": "DU/2013/1436"
+   },
+   {
+    "eli": "DU/2013/1262"
+   },
+   {
+    "eli": "DU/2012/1426"
+   },
+   {
+    "eli": "DU/2012/1327"
+   },
+   {
+    "eli": "DU/2012/1141"
+   },
+   {
+    "eli": "DU/2012/1095"
+   },
+   {
+    "eli": "DU/2011/935"
+   },
+   {
+    "eli": "DU/2011/1645"
+   },
+   {
+    "eli": "DU/2011/1438"
+   },
+   {
+    "eli": "DU/2010/1566"
+   },
+   {
+    "eli": "DU/2010/1273"
+   },
+   {
+    "eli": "DU/2009/974"
+   },
+   {
+    "eli": "DU/2009/585"
+   },
+   {
+    "eli": "DU/2009/1343"
+   },
+   {
+    "eli": "DU/2008/874"
+   },
+   {
+    "eli": "DU/2008/802"
+   },
+   {
+    "eli": "DU/2008/686"
+   },
+   {
+    "eli": "DU/2008/648"
+   },
+   {
+    "eli": "DU/2008/162"
+   },
+   {
+    "eli": "DU/2008/1133"
+   },
+   {
+    "eli": "DU/2007/903"
+   },
+   {
+    "eli": "DU/2007/1482"
+   },
+   {
+    "eli": "DU/2006/1192"
+   },
+   {
+    "eli": "DU/2006/118"
+   },
+   {
+    "eli": "DU/2006/1026"
+   },
+   {
+    "eli": "DU/2006/1013"
+   },
+   {
+    "eli": "DU/2006/1009"
+   },
+   {
+    "eli": "DU/2005/821"
+   },
+   {
+    "eli": "DU/2005/680"
+   },
+   {
+    "eli": "DU/2005/461"
+   },
+   {
+    "eli": "DU/2004/592"
+   },
+   {
+    "eli": "DU/2004/514"
+   },
+   {
+    "eli": "DU/2004/302"
+   },
+   {
+    "eli": "DU/2004/2641"
+   },
+   {
+    "eli": "DU/2004/2568"
+   },
+   {
+    "eli": "DU/2004/2080"
+   },
+   {
+    "eli": "DU/2004/1545"
+   },
+   {
+    "eli": "DU/2004/1350"
+   },
+   {
+    "eli": "DU/2003/818"
+   },
+   {
+    "eli": "DU/2001/384"
+   },
+   {
+    "eli": "DU/2000/475"
+   }
+  ],
+  "executive_count": 164,
+  "code_slug": "kpk",
+  "saos_code": "1997/555",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/1997/555",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19970890555",
+  "change_date": "2026-12-10T10:19:29",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/1960/168",
+  "publisher": "DU",
+  "year": 1960,
+  "position": 168,
+  "title": "Ustawa z dnia 14 czerwca 1960 r. Kodeks postępowania administracyjnego.",
+  "subject": "Kodeks postępowania administracyjnego",
+  "type": "Ustawa",
+  "status": "akt posiada tekst jednolity",
+  "in_force": "IN_FORCE",
+  "kind": "base",
+  "announcement_date": "1960-06-14",
+  "promulgation_date": "1960-06-25",
+  "entry_into_force": "1961-01-01",
+  "display_address": "Dz.U. 1960 nr 30 poz. 168",
+  "keywords": [
+   "opłaty administracyjne",
+   "organizacje społeczne",
+   "podatki",
+   "prawa i obowiązki",
+   "skargi i wnioski",
+   "terenowe organy administracji rządowej",
+   "zaświadczenia",
+   "prasowe prawo",
+   "administracyjne postępowanie",
+   "prokuratura",
+   "kodeks postępowania administracyjnego"
+  ],
+  "topics": [],
+  "has_html": true,
+  "tj_eli": "DU/2025/1691",
+  "tj_display": "Dz.U. 2025 poz. 1691",
+  "tj_announcement_date": "2025-11-07",
+  "tj_has_html": false,
+  "amendments_after_tj": [],
+  "amending_count": 80,
+  "tk_rulings": [
+   {
+    "eli": "DU/2019/2196"
+   },
+   {
+    "eli": "DU/2015/702"
+   },
+   {
+    "eli": "DU/2014/607"
+   },
+   {
+    "eli": "DU/2011/1613"
+   },
+   {
+    "eli": "DU/2008/1539"
+   },
+   {
+    "eli": "DU/2008/1195"
+   },
+   {
+    "eli": "DU/2005/400"
+   },
+   {
+    "eli": "DU/2005/1524"
+   },
+   {
+    "eli": "DU/2003/1660"
+   },
+   {
+    "eli": "DU/1995/397"
+   },
+   {
+    "eli": "DU/1993/278"
+   }
+  ],
+  "executive_count": 52,
+  "code_slug": "kpa",
+  "saos_code": "1960/168",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/1960/168",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19600300168",
+  "change_date": "2025-12-12T14:35:06",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/1997/602",
+  "publisher": "DU",
+  "year": 1997,
+  "position": 602,
+  "title": "Ustawa z dnia 20 czerwca 1997 r. - Prawo o ruchu drogowym.",
+  "subject": "Prawo o ruchu drogowym",
+  "type": "Ustawa",
+  "status": "akt posiada tekst jednolity",
+  "in_force": "IN_FORCE",
+  "kind": "base",
+  "announcement_date": "1997-06-20",
+  "promulgation_date": "1997-08-19",
+  "entry_into_force": "1998-01-01",
+  "display_address": "Dz.U. 1997 nr 98 poz. 602",
+  "keywords": [
+   "kontrola ruchu drogowego",
+   "drogi publiczne",
+   "pojazdy mechaniczne",
+   "kierowcy",
+   "prawo o ruchu drogowym",
+   "ruch drogowy"
+  ],
+  "topics": [],
+  "has_html": true,
+  "tj_eli": "DU/2024/1251",
+  "tj_display": "Dz.U. 2024 poz. 1251",
+  "tj_announcement_date": "2024-06-21",
+  "tj_has_html": true,
+  "amendments_after_tj": [
+   {
+    "eli": "DU/2026/180",
+    "date": "2026-01-23"
+   },
+   {
+    "eli": "DU/2026/1466",
+    "date": "2026-10-08"
+   },
+   {
+    "eli": "DU/2025/820",
+    "date": "2025-05-09"
+   },
+   {
+    "eli": "DU/2025/1872",
+    "date": "2025-12-04"
+   },
+   {
+    "eli": "DU/2025/1843",
+    "date": "2025-11-21"
+   },
+   {
+    "eli": "DU/2025/1734",
+    "date": "2025-11-07"
+   },
+   {
+    "eli": "DU/2025/1676",
+    "date": "2025-10-17"
+   },
+   {
+    "eli": "DU/2025/1006",
+    "date": "2025-06-25"
+   }
+  ],
+  "amending_count": 214,
+  "tk_rulings": [
+   {
+    "eli": "DU/2018/2322"
+   },
+   {
+    "eli": "DU/2015/1038"
+   },
+   {
+    "eli": "DU/2009/956"
+   },
+   {
+    "eli": "DU/2009/713"
+   },
+   {
+    "eli": "DU/2008/649"
+   },
+   {
+    "eli": "DU/2008/214"
+   },
+   {
+    "eli": "DU/2006/141"
+   },
+   {
+    "eli": "DU/2005/925"
+   },
+   {
+    "eli": "DU/2004/143"
+   },
+   {
+    "eli": "DU/2000/649"
+   },
+   {
+    "eli": "DU/1999/431"
+   },
+   {
+    "eli": "DU/1999/1216"
+   }
+  ],
+  "executive_count": 710,
+  "code_slug": null,
+  "saos_code": "1997/602",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/1997/602",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19970980602",
+  "change_date": "2026-12-08T00:00:00",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/1981/58",
+  "publisher": "DU",
+  "year": 1981,
+  "position": 58,
+  "title": "Ustawa z dnia 6 maja 1981 r. o pracowniczych ogrodach działkowych.",
+  "subject": "o pracowniczych ogrodach działkowych",
+  "type": "Ustawa",
+  "status": "akt posiada tekst jednolity",
+  "in_force": "IN_FORCE",
+  "kind": "base",
+  "announcement_date": "1981-05-06",
+  "promulgation_date": "1981-05-12",
+  "entry_into_force": "1981-05-12",
+  "display_address": "Dz.U. 1981 nr 12 poz. 58",
+  "keywords": [
+   "ogrody działkowe",
+   "socjalna działalność",
+   "organizacje społeczne",
+   "pracownicze ogrody działkowe"
+  ],
+  "topics": [],
+  "has_html": true,
+  "tj_eli": "DU/1996/390",
+  "tj_display": "Dz.U. 1996 nr 85 poz. 390",
+  "tj_announcement_date": "1996-07-12",
+  "tj_has_html": true,
+  "amendments_after_tj": [
+   {
+    "eli": "DU/2014/40",
+    "date": "2013-12-13"
+   },
+   {
+    "eli": "DU/2003/1039",
+    "date": "2003-05-08"
+   },
+   {
+    "eli": "DU/2002/253",
+    "date": "2002-03-01"
+   },
+   {
+    "eli": "DU/2002/184",
+    "date": "2002-02-20"
+   },
+   {
+    "eli": "DU/2002/1683",
+    "date": "2002-10-30"
+   },
+   {
+    "eli": "DU/2000/581",
+    "date": "2000-05-26"
+   },
+   {
+    "eli": "DU/1999/965",
+    "date": "1999-09-14"
+   },
+   {
+    "eli": "DU/1998/668",
+    "date": "1998-07-24"
+   },
+   {
+    "eli": "DU/1997/943",
+    "date": "1997-09-04"
+   }
+  ],
+  "amending_count": 16,
+  "tk_rulings": [
+   {
+    "eli": "DU/2002/184"
+   },
+   {
+    "eli": "DU/1999/965"
+   }
+  ],
+  "executive_count": 3,
+  "code_slug": null,
+  "saos_code": "1981/58",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/1981/58",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19810120058",
+  "change_date": "2024-03-15T11:18:54",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/1991/350",
+  "publisher": "DU",
+  "year": 1991,
+  "position": 350,
+  "title": "Ustawa z dnia 26 lipca 1991 r. o podatku dochodowym od osób fizycznych.",
+  "subject": "o podatku dochodowym od osób fizycznych",
+  "type": "Ustawa",
+  "status": "akt posiada tekst jednolity",
+  "in_force": "IN_FORCE",
+  "kind": "base",
+  "announcement_date": "1991-07-26",
+  "promulgation_date": "1991-09-10",
+  "entry_into_force": "1992-01-01",
+  "display_address": "Dz.U. 1991 nr 80 poz. 350",
+  "keywords": [
+   "rolnicze spółdzielnie produkcyjne",
+   "ubezpieczenia rodzinne",
+   "wynagrodzenia",
+   "podatki",
+   "waloryzacja świadczeń",
+   "kodeks cywilny",
+   "inwalidzi",
+   "nakładcza praca",
+   "działalność gospodarcza",
+   "terenowe organy administracji rządowej",
+   "emerytury i renty",
+   "papiery wartościowe",
+   "podatek dochodowy od osób fizycznych",
+   "fundusze",
+   "spółki",
+   "cywilne prawo",
+   "podatek rolny",
+   "ulgi podatkowe",
+   "urzędy i izby skarbowe",
+   "ubezpieczenia społeczne",
+   "księgi przychodów i rozchodów",
+   "pracownicy",
+   "podatek dochodowy od osób prawnych"
+  ],
+  "topics": [
+   "podatki"
+  ],
+  "has_html": true,
+  "tj_eli": "DU/2026/592",
+  "tj_display": "Dz.U. 2026 poz. 592",
+  "tj_announcement_date": "2026-04-17",
+  "tj_has_html": false,
+  "amendments_after_tj": [
+   {
+    "eli": "DU/2026/846",
+    "date": "2026-05-29"
+   },
+   {
+    "eli": "DU/2026/779",
+    "date": "2026-05-15"
+   },
+   {
+    "eli": "DU/2026/1609",
+    "date": "2026-10-08"
+   },
+   {
+    "eli": "DU/2026/1556",
+    "date": "2026-10-22"
+   },
+   {
+    "eli": "DU/2026/1371",
+    "date": "2026-09-18"
+   },
+   {
+    "eli": "DU/2026/1347",
+    "date": "2026-09-04"
+   },
+   {
+    "eli": "DU/2026/1287",
+    "date": "2026-09-18"
+   },
+   {
+    "eli": "DU/2026/1079",
+    "date": "2026-07-17"
+   }
+  ],
+  "amending_count": 458,
+  "tk_rulings": [
+   {
+    "eli": "DU/2023/353"
+   },
+   {
+    "eli": "DU/2022/1564"
+   },
+   {
+    "eli": "DU/2019/674"
+   },
+   {
+    "eli": "DU/2015/1784"
+   },
+   {
+    "eli": "DU/2014/947"
+   },
+   {
+    "eli": "DU/2014/1052"
+   },
+   {
+    "eli": "DU/2013/985"
+   },
+   {
+    "eli": "DU/2012/440"
+   },
+   {
+    "eli": "DU/2011/492"
+   },
+   {
+    "eli": "DU/2007/977"
+   },
+   {
+    "eli": "DU/2007/1673"
+   },
+   {
+    "eli": "DU/2007/1549"
+   },
+   {
+    "eli": "DU/2006/748"
+   },
+   {
+    "eli": "DU/2006/1657"
+   },
+   {
+    "eli": "DU/2005/742"
+   },
+   {
+    "eli": "DU/2005/262"
+   },
+   {
+    "eli": "DU/2004/1163"
+   },
+   {
+    "eli": "DU/2002/715"
+   },
+   {
+    "eli": "DU/2002/199"
+   },
+   {
+    "eli": "DU/2002/1741"
+   },
+   {
+    "eli": "DU/2002/1487"
+   },
+   {
+    "eli": "DU/2001/63"
+   },
+   {
+    "eli": "DU/1999/545"
+   },
+   {
+    "eli": "DU/1996/188"
+   },
+   {
+    "eli": "DU/1994/626"
+   },
+   {
+    "eli": "DU/1994/263"
+   }
+  ],
+  "executive_count": 307,
+  "code_slug": null,
+  "saos_code": "1991/350",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/1991/350",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19910800350",
+  "change_date": "2026-12-15T00:00:00",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/1994/83",
+  "publisher": "DU",
+  "year": 1994,
+  "position": 83,
+  "title": "Ustawa z dnia 4 lutego 1994 r. o prawie autorskim i prawach pokrewnych.",
+  "subject": "o prawie autorskim i prawach pokrewnych",
+  "type": "Ustawa",
+  "status": "akt posiada tekst jednolity",
+  "in_force": "IN_FORCE",
+  "kind": "base",
+  "announcement_date": "1994-02-04",
+  "promulgation_date": "1994-02-23",
+  "entry_into_force": "1994-05-23",
+  "display_address": "Dz.U. 1994 nr 24 poz. 83",
+  "keywords": [
+   "tłumacze",
+   "przepisy karne",
+   "wynagrodzenia",
+   "wzory użytkowe i zdobnicze",
+   "biblioteki",
+   "sądy powszechne",
+   "informatyzacja",
+   "przedawnienie",
+   "autorskie prawo",
+   "fundusze",
+   "licencje",
+   "twórczość artystyczna i literacka",
+   "umowy międzynarodowe",
+   "wydawnictwa i publikacje",
+   "obywatelstwo",
+   "karne prawo"
+  ],
+  "topics": [],
+  "has_html": true,
+  "tj_eli": "DU/2025/24",
+  "tj_display": "Dz.U. 2025 poz. 24",
+  "tj_announcement_date": "2024-12-06",
+  "tj_has_html": false,
+  "amendments_after_tj": [
+   {
+    "eli": "DU/2026/1477",
+    "date": "2026-09-18"
+   },
+   {
+    "eli": "DU/2026/1296",
+    "date": "2026-09-04"
+   }
+  ],
+  "amending_count": 36,
+  "tk_rulings": [
+   {
+    "eli": "DU/2019/2193"
+   },
+   {
+    "eli": "DU/2015/932"
+   },
+   {
+    "eli": "DU/2015/280"
+   },
+   {
+    "eli": "DU/2011/1435"
+   },
+   {
+    "eli": "DU/2006/658"
+   },
+   {
+    "eli": "DU/2006/164"
+   },
+   {
+    "eli": "DU/2005/1979"
+   }
+  ],
+  "executive_count": 43,
+  "code_slug": null,
+  "saos_code": "1994/83",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/1994/83",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19940240083",
+  "change_date": "2026-12-15T14:53:22",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/1709",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 1709,
+  "title": "Ustawa z dnia 19 listopada 2026 r. o usprawnieniu procesu inwestycyjnego w zakresie kluczowych inwestycji infrastrukturalnych",
+  "subject": "o usprawnieniu procesu inwestycyjnego w zakresie kluczowych inwestycji infrastrukturalnych",
+  "type": "Ustawa",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "base",
+  "announcement_date": "2026-11-19",
+  "promulgation_date": "2026-12-16",
+  "entry_into_force": "2026-12-31",
+  "display_address": "Dz.U. 2026 poz. 1709",
+  "keywords": [
+   "budowlane prawo",
+   "inwestycje",
+   "energetyczne prawo",
+   "geologiczne prawo"
+  ],
+  "topics": [],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 0,
+  "code_slug": null,
+  "saos_code": "2026/1709",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1709",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001709",
+  "change_date": "2026-12-18T12:10:31",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/1609",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 1609,
+  "title": "Ustawa z dnia 8 października 2026 r. o pomocy beneficjentom - osobom fizycznym poszkodowanym w związku z realizacją Programu Priorytetowego \"Czyste Powietrze\"",
+  "subject": "o pomocy beneficjentom - osobom fizycznym poszkodowanym w związku z realizacją Programu Priorytetowego \"Czyste Powietrze\"",
+  "type": "Ustawa",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "base",
+  "announcement_date": "2026-10-08",
+  "promulgation_date": "2026-12-03",
+  "entry_into_force": "2026-12-18",
+  "display_address": "Dz.U. 2026 poz. 1609",
+  "keywords": [
+   "fundusze",
+   "pomoc publiczna",
+   "kontrola",
+   "ochrona środowiska",
+   "audyt",
+   "podatek dochodowy od osób fizycznych"
+  ],
+  "topics": [
+   "podatki"
+  ],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 0,
+  "code_slug": null,
+  "saos_code": "2026/1609",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1609",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001609",
+  "change_date": "2026-12-07T14:41:41",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/1584",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 1584,
+  "title": "Ustawa z dnia 5 listopada 2026 r. o wsparciu przedsiębiorców sektorów energochłonnych z tytułu ponoszenia kosztów energii elektrycznej",
+  "subject": "o wsparciu przedsiębiorców sektorów energochłonnych z tytułu ponoszenia kosztów energii elektrycznej",
+  "type": "Ustawa",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "base",
+  "announcement_date": "2026-11-05",
+  "promulgation_date": "2026-11-30",
+  "entry_into_force": "2027-01-01",
+  "display_address": "Dz.U. 2026 poz. 1584",
+  "keywords": [
+   "energetyczna gospodarka",
+   "działalność gospodarcza",
+   "energetyka",
+   "podatek dochodowy od osób prawnych"
+  ],
+  "topics": [],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 0,
+  "code_slug": null,
+  "saos_code": "2026/1584",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1584",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001584",
+  "change_date": "2026-12-01T11:36:16",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/1556",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 1556,
+  "title": "Ustawa z dnia 22 października 2026 r. o asystencji osobistej osób z niepełnosprawnościami",
+  "subject": "o asystencji osobistej osób z niepełnosprawnościami",
+  "type": "Ustawa",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "base",
+  "announcement_date": "2026-10-22",
+  "promulgation_date": "2026-11-25",
+  "entry_into_force": "2026-12-10",
+  "display_address": "Dz.U. 2026 poz. 1556",
+  "keywords": [
+   "asystencja osobista",
+   "niepełnosprawni"
+  ],
+  "topics": [],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 0,
+  "code_slug": null,
+  "saos_code": "2026/1556",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1556",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001556",
+  "change_date": "2026-11-30T10:14:13",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/1476",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 1476,
+  "title": "Ustawa z dnia 18 września 2026 r. o umorzeniu należności dochodzonych przez Zakład Ubezpieczeń Społecznych powstałych przed dniem 1 stycznia 1999 r.",
+  "subject": "o umorzeniu należności dochodzonych przez Zakład Ubezpieczeń Społecznych powstałych przed dniem 1 stycznia 1999 r",
+  "type": "Ustawa",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "base",
+  "announcement_date": "2026-09-18",
+  "promulgation_date": "2026-11-09",
+  "entry_into_force": "2027-05-01",
+  "display_address": "Dz.U. 2026 poz. 1476",
+  "keywords": [
+   "ubezpieczenia społeczne",
+   "należności państwowe"
+  ],
+  "topics": [],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 0,
+  "code_slug": null,
+  "saos_code": "2026/1476",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1476",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001476",
+  "change_date": "2026-11-13T11:27:12",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/1343",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 1343,
+  "title": "Ustawa z dnia 18 września 2026 r. o szczególnych rozwiązaniach związanych z organizacją XXVI Światowego Jamboree Skautowego w Rzeczypospolitej Polskiej w 2027 r.",
+  "subject": "o szczególnych rozwiązaniach związanych z organizacją XXVI Światowego Jamboree Skautowego w Rzeczypospolitej Polskiej w 2027 r",
+  "type": "Ustawa",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "base",
+  "announcement_date": "2026-09-18",
+  "promulgation_date": "2026-10-16",
+  "entry_into_force": "2026-10-31",
+  "display_address": "Dz.U. 2026 poz. 1343",
+  "keywords": [
+   "harcerstwo",
+   "imprezy masowe"
+  ],
+  "topics": [],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 0,
+  "code_slug": null,
+  "saos_code": "2026/1343",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1343",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001343",
+  "change_date": "2026-10-26T10:02:14",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/1287",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 1287,
+  "title": "Ustawa z dnia 18 września 2026 r. o podatku od nadzwyczajnych zysków osiągniętych w okresie od marca 2026 r. do marca 2027 r. ze zbycia paliw ciekłych",
+  "subject": "o podatku od nadzwyczajnych zysków osiągniętych w okresie od marca 2026 r. do marca 2027 r. ze zbycia paliw ciekłych",
+  "type": "Ustawa",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "base",
+  "announcement_date": "2026-09-18",
+  "promulgation_date": "2026-10-01",
+  "entry_into_force": "2026-11-01",
+  "display_address": "Dz.U. 2026 poz. 1287",
+  "keywords": [
+   "paliwa",
+   "podatek dochodowy od osób fizycznych",
+   "podatek dochodowy od osób prawnych"
+  ],
+  "topics": [
+   "podatki"
+  ],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 2,
+  "code_slug": null,
+  "saos_code": "2026/1287",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1287",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001287",
+  "change_date": "2026-10-29T00:00:00",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/1098",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 1098,
+  "title": "Ustawa z dnia 3 lipca 2026 r. o osobistych kontach inwestycyjnych",
+  "subject": "o osobistych kontach inwestycyjnych",
+  "type": "Ustawa",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "base",
+  "announcement_date": "2026-07-03",
+  "promulgation_date": "2026-08-18",
+  "entry_into_force": "2027-01-01",
+  "display_address": "Dz.U. 2026 poz. 1098",
+  "keywords": [
+   "fundusze",
+   "nadzór",
+   "instrumenty finansowe",
+   "podatki",
+   "ordynacja podatkowa",
+   "fundusze emerytalne",
+   "inwestycje",
+   "ryczałt",
+   "podatek dochodowy od osób fizycznych",
+   "bankowe prawo"
+  ],
+  "topics": [
+   "podatki"
+  ],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 2,
+  "code_slug": null,
+  "saos_code": "2026/1098",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1098",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001098",
+  "change_date": "2026-11-30T00:00:00",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/1003",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 1003,
+  "title": "Ustawa z dnia 3 lipca 2026 r. o systemach sztucznej inteligencji",
+  "subject": "o systemach sztucznej inteligencji",
+  "type": "Ustawa",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "base",
+  "announcement_date": "2026-07-03",
+  "promulgation_date": "2026-07-27",
+  "entry_into_force": "2026-08-11",
+  "display_address": "Dz.U. 2026 poz. 1003",
+  "keywords": [
+   "postępowanie egzekucyjne w administracji",
+   "radiofonia i telewizja",
+   "sztuczna inteligencja",
+   "cyberbezpieczeństwo",
+   "kodeks postępowania cywilnego",
+   "koszty sądowe w sprawach cywilnych",
+   "systemy teleinformatyczne"
+  ],
+  "topics": [],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 2,
+  "code_slug": null,
+  "saos_code": "2026/1003",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1003",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001003",
+  "change_date": "2026-10-26T10:02:14",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/986",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 986,
+  "title": "Ustawa z dnia 11 czerwca 2026 r. o osobach starszych i koordynacji opieki długoterminowej",
+  "subject": "o osobach starszych i koordynacji opieki długoterminowej",
+  "type": "Ustawa",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "base",
+  "announcement_date": "2026-06-11",
+  "promulgation_date": "2026-07-23",
+  "entry_into_force": "2026-08-07",
+  "display_address": "Dz.U. 2026 poz. 986",
+  "keywords": [
+   "socjalna działalność",
+   "położne",
+   "pomoc społeczna",
+   "finansowanie",
+   "opieka zdrowotna",
+   "pielęgniarstwo",
+   "niepełnosprawni"
+  ],
+  "topics": [],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 1,
+  "code_slug": null,
+  "saos_code": "2026/986",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/986",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000986",
+  "change_date": "2026-10-26T10:02:14",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/985",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 985,
+  "title": "Ustawa z dnia 29 maja 2026 r. o szczególnych rozwiązaniach w zakresie rozpoznawania spraw dotyczących zawartych z konsumentami umów kredytu denominowanego lub indeksowanego do franka szwajcarskiego",
+  "subject": "o szczególnych rozwiązaniach w zakresie rozpoznawania spraw dotyczących zawartych z konsumentami umów kredytu denominowanego lub indeksowanego do franka szwajcarskiego",
+  "type": "Ustawa",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "base",
+  "announcement_date": "2026-05-29",
+  "promulgation_date": "2026-07-23",
+  "entry_into_force": "2026-08-07",
+  "display_address": "Dz.U. 2026 poz. 985",
+  "keywords": [
+   "konsumenci",
+   "cywilne postępowanie",
+   "kredyty i pożyczki"
+  ],
+  "topics": [],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 0,
+  "code_slug": null,
+  "saos_code": "2026/985",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/985",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000985",
+  "change_date": "2026-10-26T10:02:14",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/971",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 971,
+  "title": "Ustawa z dnia 29 maja 2026 r. o szczególnych rozwiązaniach związanych z wynikami ewaluacji jakości działalności naukowej za lata 2022-2025",
+  "subject": "o szczególnych rozwiązaniach związanych z wynikami ewaluacji jakości działalności naukowej za lata 2022-2025",
+  "type": "Ustawa",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "base",
+  "announcement_date": "2026-05-29",
+  "promulgation_date": "2026-07-21",
+  "entry_into_force": "2026-08-05",
+  "display_address": "Dz.U. 2026 poz. 971",
+  "keywords": [
+   "stopnie i tytuły naukowe",
+   "nauka",
+   "szkolnictwo wyższe"
+  ],
+  "topics": [],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 0,
+  "code_slug": null,
+  "saos_code": "2026/971",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/971",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000971",
+  "change_date": "2026-10-26T10:02:14",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/912",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 912,
+  "title": "Ustawa z dnia 11 czerwca 2026 r. o związku metropolitalnym w województwie pomorskim",
+  "subject": "o związku metropolitalnym w województwie pomorskim",
+  "type": "Ustawa",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "base",
+  "announcement_date": "2026-06-11",
+  "promulgation_date": "2026-07-07",
+  "entry_into_force": "2026-07-31",
+  "display_address": "Dz.U. 2026 poz. 912",
+  "keywords": [
+   "związek metropolitalny",
+   "woj. pomorskie"
+  ],
+  "topics": [],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 0,
+  "code_slug": null,
+  "saos_code": "2026/912",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/912",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000912",
+  "change_date": "2026-10-26T10:02:14",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/830",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 830,
+  "title": "Ustawa z dnia 29 maja 2026 r. o szczególnych środkach ochrony w postępowaniu cywilnym osób uczestniczących w debacie publicznej",
+  "subject": "o szczególnych środkach ochrony w postępowaniu cywilnym osób uczestniczących w debacie publicznej",
+  "type": "Ustawa",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "base",
+  "announcement_date": "2026-05-29",
+  "promulgation_date": "2026-06-23",
+  "entry_into_force": "2026-07-08",
+  "display_address": "Dz.U. 2026 poz. 830",
+  "keywords": [
+   "ochrona",
+   "debata publiczna",
+   "cywilne postępowanie"
+  ],
+  "topics": [],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 0,
+  "code_slug": null,
+  "saos_code": "2026/830",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/830",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000830",
+  "change_date": "2026-10-26T10:02:14",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/821",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 821,
+  "title": "Ustawa z dnia 29 maja 2026 r. o utworzeniu Wojskowej Akademii Medycznej",
+  "subject": "o utworzeniu Wojskowej Akademii Medycznej",
+  "type": "Ustawa",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "base",
+  "announcement_date": "2026-05-29",
+  "promulgation_date": "2026-06-22",
+  "entry_into_force": "2026-06-23",
+  "display_address": "Dz.U. 2026 poz. 821",
+  "keywords": [
+   "lekarze",
+   "szkolnictwo wyższe",
+   "szkolnictwo medyczne"
+  ],
+  "topics": [],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 0,
+  "code_slug": null,
+  "saos_code": "2026/821",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/821",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000821",
+  "change_date": "2026-10-26T10:02:14",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/760",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 760,
+  "title": "Ustawa z dnia 15 maja 2026 r. o udziale Rzeczypospolitej Polskiej w systemie Eurodac",
+  "subject": "o udziale Rzeczypospolitej Polskiej w systemie Eurodac",
+  "type": "Ustawa",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "base",
+  "announcement_date": "2026-05-15",
+  "promulgation_date": "2026-06-11",
+  "entry_into_force": "2026-06-12",
+  "display_address": "Dz.U. 2026 poz. 760",
+  "keywords": [
+   "biometria",
+   "cudzoziemcy",
+   "daktyloskopia",
+   "systemy teleinformatyczne"
+  ],
+  "topics": [],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 4,
+  "code_slug": null,
+  "saos_code": "2026/760",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/760",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000760",
+  "change_date": "2026-10-26T10:02:14",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/755",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 755,
+  "title": "Ustawa z dnia 15 maja 2026 r. o Krajowym Rejestrze Oznakowanych Psów i Kotów",
+  "subject": "o Krajowym Rejestrze Oznakowanych Psów i Kotów",
+  "type": "Ustawa",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "base",
+  "announcement_date": "2026-05-15",
+  "promulgation_date": "2026-06-10",
+  "entry_into_force": "2028-06-11",
+  "display_address": "Dz.U. 2026 poz. 755",
+  "keywords": [
+   "rejestry",
+   "psy",
+   "zwierzęta",
+   "oznakowanie"
+  ],
+  "topics": [],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 0,
+  "code_slug": null,
+  "saos_code": "2026/755",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/755",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000755",
+  "change_date": "2026-12-10T09:09:53",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/548",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 548,
+  "title": "Ustawa z dnia 27 marca 2026 r. o zarządzaniu danymi",
+  "subject": "o zarządzaniu danymi",
+  "type": "Ustawa",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "base",
+  "announcement_date": "2026-03-27",
+  "promulgation_date": "2026-04-22",
+  "entry_into_force": "2026-07-23",
+  "display_address": "Dz.U. 2026 poz. 548",
+  "keywords": [
+   "cyfryzacja",
+   "zarządzanie danymi"
+  ],
+  "topics": [],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 0,
+  "code_slug": null,
+  "saos_code": "2026/548",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/548",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000548",
+  "change_date": "2026-10-26T10:02:14",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/465",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 465,
+  "title": "Ustawa z dnia 13 lutego 2026 r. o działalności kosmicznej",
+  "subject": "o działalności kosmicznej",
+  "type": "Ustawa",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "base",
+  "announcement_date": "2026-02-13",
+  "promulgation_date": "2026-04-03",
+  "entry_into_force": "2026-04-18",
+  "display_address": "Dz.U. 2026 poz. 465",
+  "keywords": [
+   "działalność kosmiczna",
+   "kosmos"
+  ],
+  "topics": [],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 0,
+  "code_slug": null,
+  "saos_code": "2026/465",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/465",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000465",
+  "change_date": "2026-10-26T10:02:14",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/451",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 451,
+  "title": "Ustawa z dnia 27 lutego 2026 r. o wojewódzkich zespołach koordynacji do spraw polityki umiejętności",
+  "subject": "o wojewódzkich zespołach koordynacji do spraw polityki umiejętności",
+  "type": "Ustawa",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "base",
+  "announcement_date": "2026-02-27",
+  "promulgation_date": "2026-04-02",
+  "entry_into_force": "2026-07-01",
+  "display_address": "Dz.U. 2026 poz. 451",
+  "keywords": [
+   "praca",
+   "województwa",
+   "kwalifikacje",
+   "szkolnictwo zawodowe",
+   "oświata i wychowanie",
+   "urzędy pracy",
+   "planowanie społeczno-gospodarcze"
+  ],
+  "topics": [],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 0,
+  "code_slug": null,
+  "saos_code": "2026/451",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/451",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000451",
+  "change_date": "2026-10-26T10:02:14",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/435",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 435,
+  "title": "Ustawa z dnia 13 marca 2026 r. o niekaraniu obywateli Rzeczypospolitej Polskiej biorących udział po stronie Ukrainy w konflikcie zbrojnym wywołanym agresją Federacji Rosyjskiej na Ukrainę",
+  "subject": "o niekaraniu obywateli Rzeczypospolitej Polskiej biorących udział po stronie Ukrainy w konflikcie zbrojnym wywołanym agresją Federacji Rosyjskiej na Ukrainę",
+  "type": "Ustawa",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "base",
+  "announcement_date": "2026-03-13",
+  "promulgation_date": "2026-03-31",
+  "entry_into_force": "2026-07-01",
+  "display_address": "Dz.U. 2026 poz. 435",
+  "keywords": [
+   "karne prawo"
+  ],
+  "topics": [],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 0,
+  "code_slug": null,
+  "saos_code": "2026/435",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/435",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000435",
+  "change_date": "2026-10-26T10:02:14",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/203",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 203,
+  "title": "Ustawa z dnia 23 stycznia 2026 r. o wygaszeniu rozwiązań wynikających z ustawy o pomocy obywatelom Ukrainy w związku z konfliktem zbrojnym na terytorium tego państwa oraz o zmianie niektórych innych ustaw",
+  "subject": "o wygaszeniu rozwiązań wynikających z ustawy o pomocy obywatelom Ukrainy w związku z konfliktem zbrojnym na terytorium tego państwa oraz o zmianie niektórych innych ustaw",
+  "type": "Ustawa",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "base",
+  "announcement_date": "2026-01-23",
+  "promulgation_date": "2026-02-24",
+  "entry_into_force": "2026-03-05",
+  "display_address": "Dz.U. 2026 poz. 203",
+  "keywords": [
+   "pomoc publiczna",
+   "cudzoziemcy",
+   "pomoc społeczna",
+   "oświata i wychowanie"
+  ],
+  "topics": [],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 0,
+  "code_slug": null,
+  "saos_code": "2026/203",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/203",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000203",
+  "change_date": "2026-10-26T10:02:14",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/187",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 187,
+  "title": "Ustawa z dnia 23 stycznia 2026 r. o zawodzie psychologa oraz samorządzie zawodowym psychologów",
+  "subject": "o zawodzie psychologa oraz samorządzie zawodowym psychologów",
+  "type": "Ustawa",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "base",
+  "announcement_date": "2026-01-23",
+  "promulgation_date": "2026-02-18",
+  "entry_into_force": "2028-05-19",
+  "display_address": "Dz.U. 2026 poz. 187",
+  "keywords": [
+   "samorząd zawodowy",
+   "ochrona zdrowia psychicznego"
+  ],
+  "topics": [],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 0,
+  "code_slug": null,
+  "saos_code": "2026/187",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/187",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000187",
+  "change_date": "2026-10-26T10:02:14",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/179",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 179,
+  "title": "Ustawa z dnia 23 stycznia 2026 r. o ustanowieniu Dnia Inwalidy Wojennego",
+  "subject": "o ustanowieniu Dnia Inwalidy Wojennego",
+  "type": "Ustawa",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "base",
+  "announcement_date": "2026-01-23",
+  "promulgation_date": "2026-02-17",
+  "entry_into_force": "2026-03-04",
+  "display_address": "Dz.U. 2026 poz. 179",
+  "keywords": [
+   "inwalidzi wojenni i wojskowi",
+   "święta",
+   "uczczenie pamięci"
+  ],
+  "topics": [],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 0,
+  "code_slug": null,
+  "saos_code": "2026/179",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/179",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000179",
+  "change_date": "2026-10-26T10:02:14",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/1728",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 1728,
+  "title": "Ustawa z dnia 6 listopada 2026 r. zmieniająca ustawę o zmianie ustawy - Prawo oświatowe oraz niektórych innych ustaw, ustawę o zmianie ustawy o systemie oświaty oraz niektórych innych ustaw oraz ustawę o rynku pracy i służbach zatrudnienia",
+  "subject": "zmieniająca ustawę o zmianie ustawy - Prawo oświatowe oraz niektórych innych ustaw, ustawę o zmianie ustawy o systemie oświaty oraz niektórych innych ustaw oraz ustawę o rynku pracy i służbach zatrudnienia",
+  "type": "Ustawa",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "amending",
+  "announcement_date": "2026-11-06",
+  "promulgation_date": "2026-12-17",
+  "entry_into_force": "2026-12-18",
+  "display_address": "Dz.U. 2026 poz. 1728",
+  "keywords": [
+   "oświata i wychowanie",
+   "zatrudnianie"
+  ],
+  "topics": [],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 0,
+  "code_slug": null,
+  "saos_code": "2026/1728",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1728",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001728",
+  "change_date": "2026-12-18T12:17:58",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/1713",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 1713,
+  "title": "Ustawa z dnia 19 listopada 2026 r. o zmianie ustawy o świadczeniach opieki zdrowotnej finansowanych ze środków publicznych oraz niektórych innych ustaw",
+  "subject": "o zmianie ustawy o świadczeniach opieki zdrowotnej finansowanych ze środków publicznych oraz niektórych innych ustaw",
+  "type": "Ustawa",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "amending",
+  "announcement_date": "2026-11-19",
+  "promulgation_date": "2026-12-16",
+  "entry_into_force": "2026-12-31",
+  "display_address": "Dz.U. 2026 poz. 1713",
+  "keywords": [
+   "świadczenia lecznicze",
+   "ubezpieczenia społeczne",
+   "opieka zdrowotna",
+   "emerytury i renty",
+   "ochrona zdrowia psychicznego"
+  ],
+  "topics": [],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 0,
+  "code_slug": null,
+  "saos_code": "2026/1713",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1713",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001713",
+  "change_date": "2026-12-18T12:12:27",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/1703",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 1703,
+  "title": "Ustawa z dnia 19 listopada 2026 r. o zmianie ustawy o wychowaniu w trzeźwości i przeciwdziałaniu alkoholizmowi oraz ustawy o świadczeniach opieki zdrowotnej finansowanych ze środków publicznych",
+  "subject": "o zmianie ustawy o wychowaniu w trzeźwości i przeciwdziałaniu alkoholizmowi oraz ustawy o świadczeniach opieki zdrowotnej finansowanych ze środków publicznych",
+  "type": "Ustawa",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "amending",
+  "announcement_date": "2026-11-19",
+  "promulgation_date": "2026-12-15",
+  "entry_into_force": "2027-06-01",
+  "display_address": "Dz.U. 2026 poz. 1703",
+  "keywords": [
+   "przeciwdziałanie alkoholizmowi",
+   "świadczenia lecznicze",
+   "alkohol"
+  ],
+  "topics": [],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 0,
+  "code_slug": null,
+  "saos_code": "2026/1703",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1703",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001703",
+  "change_date": "2026-12-18T11:58:15",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/1686",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 1686,
+  "title": "Ustawa z dnia 19 listopada 2026 r. o zmianie ustawy o ochronie przyrody oraz niektórych innych ustaw",
+  "subject": "o zmianie ustawy o ochronie przyrody oraz niektórych innych ustaw",
+  "type": "Ustawa",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "amending",
+  "announcement_date": "2026-11-19",
+  "promulgation_date": "2026-12-15",
+  "entry_into_force": "2028-01-01",
+  "display_address": "Dz.U. 2026 poz. 1686",
+  "keywords": [
+   "izby rolnicze",
+   "ochrona przyrody"
+  ],
+  "topics": [],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 0,
+  "code_slug": null,
+  "saos_code": "2026/1686",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1686",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001686",
+  "change_date": "2026-12-17T13:01:36",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/1680",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 1680,
+  "title": "Ustawa z dnia 19 listopada 2026 r. o zmianie ustawy o finansowym wsparciu niektórych przedsięwzięć mieszkaniowych oraz niektórych innych ustaw",
+  "subject": "o zmianie ustawy o finansowym wsparciu niektórych przedsięwzięć mieszkaniowych oraz niektórych innych ustaw",
+  "type": "Ustawa",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "amending",
+  "announcement_date": "2026-11-19",
+  "promulgation_date": "2026-12-14",
+  "entry_into_force": "2026-12-15",
+  "display_address": "Dz.U. 2026 poz. 1680",
+  "keywords": [
+   "termomodernizacja",
+   "finansowanie",
+   "budownictwo mieszkaniowe",
+   "remonty",
+   "kredyty i pożyczki"
+  ],
+  "topics": [],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 0,
+  "code_slug": null,
+  "saos_code": "2026/1680",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1680",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001680",
+  "change_date": "2026-12-16T09:27:49",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/1669",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 1669,
+  "title": "Ustawa z dnia 19 listopada 2026 r. o zmianie ustawy o Krajowej Administracji Skarbowej oraz ustawy - Prawo bankowe",
+  "subject": "o zmianie ustawy o Krajowej Administracji Skarbowej oraz ustawy - Prawo bankowe",
+  "type": "Ustawa",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "amending",
+  "announcement_date": "2026-11-19",
+  "promulgation_date": "2026-12-11",
+  "entry_into_force": "2026-12-26",
+  "display_address": "Dz.U. 2026 poz. 1669",
+  "keywords": [
+   "administracja skarbowa",
+   "bankowe prawo"
+  ],
+  "topics": [],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 0,
+  "code_slug": null,
+  "saos_code": "2026/1669",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1669",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001669",
+  "change_date": "2026-12-14T12:55:01",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/1439",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 1439,
+  "title": "Ustawa z dnia 18 września 2026 r. o ratyfikacji Międzynarodowej konwencji z Hongkongu o bezpiecznym i ekologicznie racjonalnym recyklingu statków, sporządzonej w Hongkongu dnia 15 maja 2009 r.",
+  "subject": "o ratyfikacji Międzynarodowej konwencji z Hongkongu o bezpiecznym i ekologicznie racjonalnym recyklingu statków, sporządzonej w Hongkongu dnia 15 maja 2009 r",
+  "type": "Ustawa",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "ratification",
+  "announcement_date": "2026-09-18",
+  "promulgation_date": "2026-11-02",
+  "entry_into_force": "2026-11-17",
+  "display_address": "Dz.U. 2026 poz. 1439",
+  "keywords": [
+   "recykling",
+   "umowy międzynarodowe",
+   "ratyfikacja",
+   "statki morskie"
+  ],
+  "topics": [],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 0,
+  "code_slug": null,
+  "saos_code": "2026/1439",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1439",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001439",
+  "change_date": "2026-11-03T13:43:33",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/1100",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 1100,
+  "title": "Ustawa z dnia 17 lipca 2026 r. o ratyfikacji Umowy między Rzecząpospolitą Polską a Republiką Albanii o zabezpieczeniu społecznym, podpisanej w Warszawie dnia 23 lutego 2026 r.",
+  "subject": "o ratyfikacji Umowy między Rzecząpospolitą Polską a Republiką Albanii o zabezpieczeniu społecznym, podpisanej w Warszawie dnia 23 lutego 2026 r",
+  "type": "Ustawa",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "ratification",
+  "announcement_date": "2026-07-17",
+  "promulgation_date": "2026-08-18",
+  "entry_into_force": "2026-09-02",
+  "display_address": "Dz.U. 2026 poz. 1100",
+  "keywords": [
+   "umowy międzynarodowe",
+   "ratyfikacja",
+   "zabezpieczenia"
+  ],
+  "topics": [],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 0,
+  "code_slug": null,
+  "saos_code": "2026/1100",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1100",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001100",
+  "change_date": "2026-10-26T10:02:14",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/180",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 180,
+  "title": "Ustawa z dnia 23 stycznia 2026 r. o zmianie ustawy - Prawo o ruchu drogowym oraz niektórych innych ustaw",
+  "subject": "o zmianie ustawy - Prawo o ruchu drogowym oraz niektórych innych ustaw",
+  "type": "Ustawa",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "amending",
+  "announcement_date": "2026-01-23",
+  "promulgation_date": "2026-02-17",
+  "entry_into_force": "2026-05-18",
+  "display_address": "Dz.U. 2026 poz. 180",
+  "keywords": [
+   "ochotnicza straż pożarna",
+   "kierowcy",
+   "prawo o ruchu drogowym"
+  ],
+  "topics": [],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 0,
+  "code_slug": null,
+  "saos_code": "2026/180",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/180",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000180",
+  "change_date": "2026-10-26T10:02:14",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/1466",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 1466,
+  "title": "Ustawa z dnia 8 października 2026 r. o zmianie ustawy - Prawo o ruchu drogowym oraz niektórych innych ustaw",
+  "subject": "o zmianie ustawy - Prawo o ruchu drogowym oraz niektórych innych ustaw",
+  "type": "Ustawa",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "amending",
+  "announcement_date": "2026-10-08",
+  "promulgation_date": "2026-11-06",
+  "entry_into_force": "2026-11-21",
+  "display_address": "Dz.U. 2026 poz. 1466",
+  "keywords": [
+   "kodeks karny",
+   "kierowcy",
+   "prawo o ruchu drogowym"
+  ],
+  "topics": [],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 0,
+  "code_slug": null,
+  "saos_code": "2026/1466",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1466",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001466",
+  "change_date": "2026-11-13T11:29:25",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2025/820",
+  "publisher": "DU",
+  "year": 2025,
+  "position": 820,
+  "title": "Ustawa z dnia 9 maja 2025 r. o zmianie ustawy o Służbie Więziennej oraz niektórych innych ustaw",
+  "subject": "o zmianie ustawy o Służbie Więziennej oraz niektórych innych ustaw",
+  "type": "Ustawa",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "amending",
+  "announcement_date": "2025-05-09",
+  "promulgation_date": "2025-06-24",
+  "entry_into_force": "2025-07-25",
+  "display_address": "Dz.U. 2025 poz. 820",
+  "keywords": [],
+  "topics": [],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 0,
+  "code_slug": null,
+  "saos_code": "2025/820",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2025/820",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20250000820",
+  "change_date": "2025-07-07T09:42:12",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/1710",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 1710,
+  "title": "Rozporządzenie Ministra Finansów i Gospodarki z dnia 4 grudnia 2026 r. w sprawie powierzenia zarządzającym obszarami wydawania decyzji o wsparciu oraz wykonywania kontroli realizacji decyzji o wsparciu",
+  "subject": "w sprawie powierzenia zarządzającym obszarami wydawania decyzji o wsparciu oraz wykonywania kontroli realizacji decyzji o wsparciu",
+  "type": "Rozporządzenie",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "base",
+  "announcement_date": "2026-12-04",
+  "promulgation_date": "2026-12-16",
+  "entry_into_force": "2027-01-01",
+  "display_address": "Dz.U. 2026 poz. 1710",
+  "keywords": [
+   "inwestycje"
+  ],
+  "topics": [],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 0,
+  "code_slug": null,
+  "saos_code": "2026/1710",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1710",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001710",
+  "change_date": "2026-12-17T09:39:21.000Z",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/1684",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 1684,
+  "title": "Rozporządzenie Ministra Finansów i Gospodarki z dnia 1 grudnia 2026 r. zmieniające rozporządzenie w sprawie wzorów deklaracji podatkowych w sprawie podatku akcyzowego oraz deklaracji w sprawie przedpłaty podatku akcyzowego",
+  "subject": "zmieniające rozporządzenie w sprawie wzorów deklaracji podatkowych w sprawie podatku akcyzowego oraz deklaracji w sprawie przedpłaty podatku akcyzowego",
+  "type": "Rozporządzenie",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "amending",
+  "announcement_date": "2026-12-01",
+  "promulgation_date": "2026-12-15",
+  "entry_into_force": "2027-01-01",
+  "display_address": "Dz.U. 2026 poz. 1684",
+  "keywords": [
+   "podatki",
+   "deklaracja podatkowa",
+   "podatek akcyzowy",
+   "akcyza"
+  ],
+  "topics": [
+   "podatki"
+  ],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 0,
+  "code_slug": null,
+  "saos_code": "2026/1684",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1684",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001684",
+  "change_date": "2026-12-16T10:28:39.000Z",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/1671",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 1671,
+  "title": "Rozporządzenie Ministra Finansów i Gospodarki z dnia 2 grudnia 2026 r. zmieniające rozporządzenie w sprawie Rejestru Zastawów Skarbowych",
+  "subject": "zmieniające rozporządzenie w sprawie Rejestru Zastawów Skarbowych",
+  "type": "Rozporządzenie",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "amending",
+  "announcement_date": "2026-12-02",
+  "promulgation_date": "2026-12-11",
+  "entry_into_force": "2026-12-26",
+  "display_address": "Dz.U. 2026 poz. 1671",
+  "keywords": [
+   "zastaw skarbowy",
+   "ordynacja podatkowa",
+   "podatki",
+   "rejestry",
+   "rejestr zastawów"
+  ],
+  "topics": [
+   "podatki"
+  ],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 0,
+  "code_slug": null,
+  "saos_code": "2026/1671",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1671",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001671",
+  "change_date": "2026-12-14T10:25:53.000Z",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/1667",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 1667,
+  "title": "Rozporządzenie Ministra Finansów i Gospodarki z dnia 4 grudnia 2026 r. zmieniające rozporządzenie w sprawie cen transferowych w zakresie podatku dochodowego od osób prawnych",
+  "subject": "zmieniające rozporządzenie w sprawie cen transferowych w zakresie podatku dochodowego od osób prawnych",
+  "type": "Rozporządzenie",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "amending",
+  "announcement_date": "2026-12-04",
+  "promulgation_date": "2026-12-11",
+  "entry_into_force": "2027-01-01",
+  "display_address": "Dz.U. 2026 poz. 1667",
+  "keywords": [
+   "ceny",
+   "podatki",
+   "podatek dochodowy od osób prawnych"
+  ],
+  "topics": [
+   "podatki"
+  ],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 0,
+  "code_slug": null,
+  "saos_code": "2026/1667",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1667",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001667",
+  "change_date": "2026-12-14T10:25:53.000Z",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/1666",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 1666,
+  "title": "Rozporządzenie Ministra Finansów i Gospodarki z dnia 4 grudnia 2026 r. zmieniające rozporządzenie w sprawie cen transferowych w zakresie podatku dochodowego od osób fizycznych",
+  "subject": "zmieniające rozporządzenie w sprawie cen transferowych w zakresie podatku dochodowego od osób fizycznych",
+  "type": "Rozporządzenie",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "amending",
+  "announcement_date": "2026-12-04",
+  "promulgation_date": "2026-12-11",
+  "entry_into_force": "2027-01-01",
+  "display_address": "Dz.U. 2026 poz. 1666",
+  "keywords": [
+   "ceny",
+   "podatki",
+   "podatek dochodowy od osób fizycznych"
+  ],
+  "topics": [
+   "podatki"
+  ],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 0,
+  "code_slug": null,
+  "saos_code": "2026/1666",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1666",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001666",
+  "change_date": "2026-12-14T10:25:53.000Z",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/1658",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 1658,
+  "title": "Rozporządzenie Ministra Finansów i Gospodarki z dnia 3 grudnia 2026 r. w sprawie wzoru deklaracji uproszczonej w sprawie podatku akcyzowego od nabycia wewnątrzwspólnotowego wyrobów akcyzowych objętych stawką podatku akcyzowego inną niż stawka zerowa",
+  "subject": "w sprawie wzoru deklaracji uproszczonej w sprawie podatku akcyzowego od nabycia wewnątrzwspólnotowego wyrobów akcyzowych objętych stawką podatku akcyzowego inną niż stawka zerowa",
+  "type": "Rozporządzenie",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "base",
+  "announcement_date": "2026-12-03",
+  "promulgation_date": "2026-12-10",
+  "entry_into_force": "2027-02-08",
+  "display_address": "Dz.U. 2026 poz. 1658",
+  "keywords": [
+   "podatki",
+   "deklaracja podatkowa",
+   "podatek akcyzowy",
+   "akcyza"
+  ],
+  "topics": [
+   "podatki"
+  ],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 0,
+  "code_slug": null,
+  "saos_code": "2026/1658",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1658",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001658",
+  "change_date": "2026-12-11T09:35:22.000Z",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/1599",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 1599,
+  "title": "Rozporządzenie Rady Ministrów z dnia 29 października 2026 r. w sprawie przyjęcia planu zagospodarowania przestrzennego morskich wód wewnętrznych i morza terytorialnego - wody przyległe do brzegu morskiego na odcinku od Władysławowa do Łeby",
+  "subject": "w sprawie przyjęcia planu zagospodarowania przestrzennego morskich wód wewnętrznych i morza terytorialnego - wody przyległe do brzegu morskiego na odcinku od Władysławowa do Łeby",
+  "type": "Rozporządzenie",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "base",
+  "announcement_date": "2026-10-29",
+  "promulgation_date": "2026-12-02",
+  "entry_into_force": "2026-12-17",
+  "display_address": "Dz.U. 2026 poz. 1599",
+  "keywords": [
+   "wody morskie",
+   "planowanie przestrzenne"
+  ],
+  "topics": [],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 0,
+  "code_slug": null,
+  "saos_code": "2026/1599",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1599",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001599",
+  "change_date": "2026-12-03T09:00:20.000Z",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/1598",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 1598,
+  "title": "Rozporządzenie Rady Ministrów z dnia 29 października 2026 r. w sprawie przyjęcia planu zagospodarowania przestrzennego morskich wód wewnętrznych - port morski w Gdyni",
+  "subject": "w sprawie przyjęcia planu zagospodarowania przestrzennego morskich wód wewnętrznych - port morski w Gdyni",
+  "type": "Rozporządzenie",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "base",
+  "announcement_date": "2026-10-29",
+  "promulgation_date": "2026-12-02",
+  "entry_into_force": "2026-12-17",
+  "display_address": "Dz.U. 2026 poz. 1598",
+  "keywords": [
+   "wody morskie",
+   "porty morskie",
+   "planowanie przestrzenne"
+  ],
+  "topics": [],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 0,
+  "code_slug": null,
+  "saos_code": "2026/1598",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1598",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001598",
+  "change_date": "2026-12-03T09:00:19.000Z",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/1597",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 1597,
+  "title": "Rozporządzenie Rady Ministrów z dnia 29 października 2026 r. w sprawie przyjęcia planu zagospodarowania przestrzennego morskich wód wewnętrznych - port morski w Helu",
+  "subject": "w sprawie przyjęcia planu zagospodarowania przestrzennego morskich wód wewnętrznych - port morski w Helu",
+  "type": "Rozporządzenie",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "base",
+  "announcement_date": "2026-10-29",
+  "promulgation_date": "2026-12-02",
+  "entry_into_force": "2026-12-17",
+  "display_address": "Dz.U. 2026 poz. 1597",
+  "keywords": [
+   "wody morskie",
+   "porty morskie",
+   "planowanie przestrzenne"
+  ],
+  "topics": [],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 0,
+  "code_slug": null,
+  "saos_code": "2026/1597",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1597",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001597",
+  "change_date": "2026-12-03T09:00:18.000Z",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/1596",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 1596,
+  "title": "Rozporządzenie Rady Ministrów z dnia 29 października 2026 r. w sprawie przyjęcia planu zagospodarowania przestrzennego morskich wód wewnętrznych części Zatoki Gdańskiej",
+  "subject": "w sprawie przyjęcia planu zagospodarowania przestrzennego morskich wód wewnętrznych części Zatoki Gdańskiej",
+  "type": "Rozporządzenie",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "base",
+  "announcement_date": "2026-10-29",
+  "promulgation_date": "2026-12-02",
+  "entry_into_force": "2026-12-17",
+  "display_address": "Dz.U. 2026 poz. 1596",
+  "keywords": [
+   "morza",
+   "porty morskie",
+   "wody morskie",
+   "planowanie przestrzenne"
+  ],
+  "topics": [],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 0,
+  "code_slug": null,
+  "saos_code": "2026/1596",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1596",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001596",
+  "change_date": "2026-12-03T09:00:17.000Z",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/1595",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 1595,
+  "title": "Rozporządzenie Rady Ministrów z dnia 29 października 2026 r. w sprawie przyjęcia planu zagospodarowania przestrzennego morskich wód wewnętrznych i morza terytorialnego - port morski we Władysławowie",
+  "subject": "w sprawie przyjęcia planu zagospodarowania przestrzennego morskich wód wewnętrznych i morza terytorialnego - port morski we Władysławowie",
+  "type": "Rozporządzenie",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "base",
+  "announcement_date": "2026-10-29",
+  "promulgation_date": "2026-12-02",
+  "entry_into_force": "2026-12-17",
+  "display_address": "Dz.U. 2026 poz. 1595",
+  "keywords": [
+   "morza",
+   "porty morskie",
+   "wody morskie",
+   "planowanie przestrzenne"
+  ],
+  "topics": [],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 0,
+  "code_slug": null,
+  "saos_code": "2026/1595",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1595",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001595",
+  "change_date": "2026-12-03T09:00:16.000Z",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ },
+ {
+  "eli": "DU/2026/1594",
+  "publisher": "DU",
+  "year": 2026,
+  "position": 1594,
+  "title": "Rozporządzenie Rady Ministrów z dnia 29 października 2026 r. w sprawie przyjęcia planu zagospodarowania przestrzennego morskich wód wewnętrznych - port morski w Gdańsku",
+  "subject": "w sprawie przyjęcia planu zagospodarowania przestrzennego morskich wód wewnętrznych - port morski w Gdańsku",
+  "type": "Rozporządzenie",
+  "status": "obowiązujący",
+  "in_force": "IN_FORCE",
+  "kind": "base",
+  "announcement_date": "2026-10-29",
+  "promulgation_date": "2026-12-02",
+  "entry_into_force": "2026-12-17",
+  "display_address": "Dz.U. 2026 poz. 1594",
+  "keywords": [
+   "morza",
+   "porty morskie",
+   "wody morskie",
+   "planowanie przestrzenne"
+  ],
+  "topics": [],
+  "has_html": false,
+  "tj_eli": null,
+  "tj_display": null,
+  "tj_announcement_date": null,
+  "tj_has_html": null,
+  "amendments_after_tj": [],
+  "amending_count": 0,
+  "tk_rulings": [],
+  "executive_count": 0,
+  "code_slug": null,
+  "saos_code": "2026/1594",
+  "source_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1594",
+  "isap_url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001594",
+  "change_date": "2026-12-03T09:00:15.000Z",
+  "fetched_at": "2026-12-19T05:50:00Z"
+ }
+]
