@@ -8,6 +8,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { useDataSource, useRepository, useSession } from '@/src/data/DataProvider';
 import { ABOUT_CASE_LAW, ABOUT_DISCLAIMER, ABOUT_DISCLAIMER_TITLE, ABOUT_NEUTRALITY } from '@/src/lib/aboutTexts';
+import { EU_TEXT_NOTE } from '@/src/lib/euLaw';
 import { resolveAppInfo } from '@/src/lib/appInfo';
 import { usePush } from '@/src/push/PushProvider';
 import { Button } from '@/src/ui/Button';
@@ -39,7 +40,8 @@ export default function AboutScreen() {
         <AppText variant="title">Radar Przepisów</AppText>
         <AppText variant="body">
           <AppText variant="bodyStrong">Radar Przepisów</AppText> pokazuje, co zmienia się w polskim prawie: projekty
-          ustaw w Sejmie, nowe akty w Dzienniku Ustaw oraz teksty obowiązujących aktów i kodeksów.
+          ustaw w Sejmie, nowe akty w Dzienniku Ustaw oraz teksty obowiązujących aktów i kodeksów. Obejmuje też
+          rozporządzenia i dyrektywy Unii Europejskiej.
         </AppText>
       </View>
 
@@ -54,6 +56,9 @@ export default function AboutScreen() {
         <Bullet>Projekty ustaw i Dziennik Ustaw – API Sejmu RP (api.sejm.gov.pl), dane publiczne.</Bullet>
         <Bullet>Teksty aktów – Internetowy System Aktów Prawnych (isap.sejm.gov.pl).</Bullet>
         <Bullet>Orzeczenia – System Analizy Orzeczeń Sądowych (saos.org.pl).</Bullet>
+        <Bullet>
+          Prawo UE i orzeczenia Trybunału Sprawiedliwości UE – EUR-Lex, Urząd Publikacji Unii Europejskiej (© Unia Europejska).
+        </Bullet>
         <AppText variant="body">
           Przy każdej informacji podajemy źródło i datę pobrania. Dane odświeżamy codziennie rano.
         </AppText>
@@ -61,7 +66,12 @@ export default function AboutScreen() {
           <ExternalLink url="https://api.sejm.gov.pl" label="API Sejmu RP" />
           <ExternalLink url="https://isap.sejm.gov.pl" label="ISAP" />
           <ExternalLink url="https://www.saos.org.pl" label="SAOS" />
+          <ExternalLink url="https://eur-lex.europa.eu/homepage.html?locale=pl" label="EUR-Lex" />
         </View>
+      </Section>
+
+      <Section title="Teksty prawa UE">
+        <AppText variant="body">{EU_TEXT_NOTE}</AppText>
       </Section>
 
       <Section title="Neutralność">

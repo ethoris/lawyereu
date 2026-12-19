@@ -2,6 +2,8 @@
 
 export const MY_TOPICS_DAYS = 30;
 export const MY_TOPICS_LIMIT = 10;
+/** Ile nowych aktów UE z wybranych tematów pokazać w „Moim radarze”. */
+export const MY_EU_LIMIT = 5;
 
 /** Klucz projektu ustawy (jak w tabelach: term + number). */
 export function processKey(term: number, number: string): string {

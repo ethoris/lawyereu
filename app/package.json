@@ -43,7 +43,8 @@
     "export:android": "expo export --platform android",
     "export:web": "expo export --platform web",
     "fixtures:codes": "node scripts/build-code-fixtures.mts",
-    "fixtures:law": "node scripts/build-law-fixtures.mts"
+    "fixtures:law": "node scripts/build-law-fixtures.mts",
+    "fixtures:eu": "node scripts/build-eu-fixtures.mts"
   },
   "private": true
 }

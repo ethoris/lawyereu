@@ -8,7 +8,7 @@ import { useRepository, useSession } from '@/src/data/DataProvider';
 import { useAsync, usePagedList } from '@/src/data/hooks';
 import type { NotificationLogEntry } from '@/src/data/types';
 import { formatDateTimePl } from '@/src/lib/dates';
-import { eliDisplay } from '@/src/lib/eli';
+import { eliDisplay, isEuEli } from '@/src/lib/eli';
 import {
   collectTargets,
   describeEvent,
@@ -44,13 +44,15 @@ export default function NotificationHistoryScreen() {
   const targetsKey = rows.map((r) => r.entry.event_key).join('|');
   const titles = useAsync(async () => {
     const { elis, processes } = collectTargets(rows.map((r) => r.parsed));
-    const [acts, procs, topics] = await Promise.all([
-      repo.getActsByElis(elis),
+    const [acts, law, procs, topics] = await Promise.all([
+      repo.getActsByElis(elis.filter((e) => !isEuEli(e))),
+      // akty UE są tylko w katalogu „Prawo”
+      repo.getLawTitles(elis.filter(isEuEli)),
       repo.getProcessesByKeys(processes),
       repo.listTopics(),
     ]);
     return {
-      acts: new Map(acts.map((a) => [a.eli, a.title])),
+      acts: new Map([...acts, ...law].map((a) => [a.eli, a.title])),
       processes: new Map(procs.map((p) => [`${p.term}/${p.number}`, p.title])),
       topics: new Map(topics.map((t) => [t.slug, t.name])),
     };

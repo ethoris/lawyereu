@@ -9,10 +9,12 @@ import { baseArticlePath } from '../../lib/provisions';
 import {
   BILL_DOCUMENT_TYPE,
   DEFAULT_PAGE_SIZE,
+  EU_CASES_PAGE_SIZE,
   WESZLO_EXCLUDED_TYPES,
   WESZLO_PUBLISHER,
   type ActListQuery,
   type BillListQuery,
+  type NewEuActsQuery,
   type Page,
   type ProcessKey,
   type Repository,
@@ -35,6 +37,8 @@ import {
   type CodeSearchHit,
   type CodeListItem,
   type CodeToc,
+  type EuCasePage,
+  type EuCaseQuery,
   type LawAct,
   type LawActListItem,
   type LawCaseLawPage,
@@ -345,6 +349,44 @@ export class SupabaseRepository implements Repository {
     return page;
   }
 
+  async listEuCases(eli: string, query: EuCaseQuery = {}): Promise<EuCasePage> {
+    const result = await this.db.rpc('eu_case_law', {
+      p_eli: eli,
+      p_query: query.q?.trim() || null,
+      p_limit: query.limit ?? EU_CASES_PAGE_SIZE,
+      p_offset: query.offset ?? 0,
+    });
+    return (unwrapMaybe(result) as unknown as EuCasePage | null) ?? { total: 0, items: [] };
+  }
+
+  async listNewEuActs({ topics, since, limit }: NewEuActsQuery): Promise<LawActListItem[]> {
+    if (topics.length === 0) return [];
+    const rows = unwrap(
+      await this.db
+        .from('law_acts')
+        .select(
+          'eli,title,subject,type,status,kind,display_address,promulgation_date,announcement_date,entry_into_force,tj_eli,code_slug',
+        )
+        .eq('publisher', 'EU')
+        .overlaps('topics', [...topics])
+        .gte('announcement_date', since)
+        .order('announcement_date', { ascending: false })
+        .order('eli', { ascending: false })
+        .limit(limit),
+    );
+    // Stan tekstu nie jest potrzebny na liście – ekran aktu sam go sprawdza.
+    return (rows as unknown as Omit<LawActListItem, 'has_text'>[]).map((r) => ({ ...r, has_text: false }));
+  }
+
+  async getLawTitles(elis: readonly string[]): Promise<(WatchedLawInfo & { eli: string })[]> {
+    const results = await Promise.all(
+      chunks([...new Set(elis)], BATCH).map(async (batch) =>
+        unwrap(await this.db.from('law_acts').select('eli,title,subject,type,display_address').in('eli', batch)),
+      ),
+    );
+    return results.flat() as unknown as (WatchedLawInfo & { eli: string })[];
+  }
+
   // --- Dane użytkownika. Tabele nie mają domyślnego user_id = auth.uid(), więc podajemy go jawnie
   //     (RLS „own rows” i tak odrzuci cudzy identyfikator). ---
 
@@ -392,12 +434,7 @@ export class SupabaseRepository implements Repository {
     // Akty spoza „Weszło” (np. obserwowana ustawa z zakładki „Prawo”) – tytuł z katalogu law_acts.
     const missing = actRows.map((r) => r.eli).filter((eli) => !found.has(eli));
     const law = new Map<string, WatchedLawInfo>();
-    if (missing.length > 0) {
-      const rows = unwrap(
-        await this.db.from('law_acts').select('eli,title,subject,type,display_address').in('eli', missing),
-      ) as (WatchedLawInfo & { eli: string })[];
-      for (const { eli, ...info } of rows) law.set(eli, info);
-    }
+    for (const { eli, ...info } of await this.getLawTitles(missing)) law.set(eli, info);
     return {
       acts: actRows.map((r) => ({ ...r, act: found.get(r.eli) ?? null, law: law.get(r.eli) ?? null })),
       processes: processRows.map((r) => ({ ...r, process: r.process ?? null })),

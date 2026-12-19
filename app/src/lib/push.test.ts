@@ -8,6 +8,7 @@ describe('notificationTargetPath – cel kliknięcia powiadomienia', () => {
     expect(notificationTargetPath({ url: '/process/10/2557' })).toBe('/process/10/2557');
     expect(notificationTargetPath({ url: '/', kind: 'digest', count: 8 })).toBe('/');
     expect(notificationTargetPath({ url: '/process/9/8270-z' })).toBe('/process/9/8270-z');
+    expect(notificationTargetPath({ url: '/prawo/EU/32006R0561', kind: 'eu_case' })).toBe('/prawo/EU/32006R0561');
   });
 
   it('odrzuca adresy spoza aplikacji i nieznane ścieżki', () => {
@@ -17,6 +18,8 @@ describe('notificationTargetPath – cel kliknięcia powiadomienia', () => {
       'radarprzepisow://act/DU/2026/1',
       '/act/DU/2026/abc',
       '/act/../../etc',
+      '/prawo/EU/../x',
+      '/act/EU/32006R0561',
       '/process/10/2557/extra',
       '/admin',
       '',

@@ -4,6 +4,7 @@
 //           „Przejdź do art. N”; wiersze w wirtualizowanej liście (FlatList),
 //   Orzecznictwo – SAOS (funkcja law-case-law), pobierane dopiero po otwarciu zakładki,
 //   Informacje – dane aktu, orzeczenia TK w Dz.U., akty wykonawcze, źródła.
+// Akty UE (/prawo/EU/32006R0561) mają ten sam ekran: tekst z EUR-Lex, orzeczenia TSUE i sądów polskich.
 // Pasek zakładek (i narzędzia tekstu) przykleja się u góry przy przewijaniu.
 
 import { Link, Stack, router, useLocalSearchParams } from 'expo-router';
@@ -23,7 +24,18 @@ import { useAsync, useDebouncedValue } from '@/src/data/hooks';
 import type { LawAct, LawText, LawTextResult } from '@/src/data/types';
 import { actTextLines, footnoteMark, type ActLine } from '@/src/lib/actText';
 import { formatDatePl, formatDateTimePl, warsawToday } from '@/src/lib/dates';
-import { actPath, eliDisplay, eliFromRouteParam, eliPdfUrl, isapUrlFromEli } from '@/src/lib/eli';
+import {
+  actPath,
+  eliDisplay,
+  eliFromRouteParam,
+  eliPdfUrl,
+  eurLexUrl,
+  isapUrlFromEli,
+  isEuEli,
+  parseEuEli,
+} from '@/src/lib/eli';
+import { EU_TEXT_NOTE, euCitation, euTitleHead } from '@/src/lib/euLaw';
+import { euTextLines } from '@/src/lib/euText';
 import {
   CONSTITUTION_ELI,
   actsCountLabel,
@@ -41,6 +53,7 @@ import {
 } from '@/src/lib/law';
 import { codeScreenPath } from '@/src/lib/provisions';
 import { Button } from '@/src/ui/Button';
+import { EuCasesPanel, useEuCases } from '@/src/ui/EuCaseLaw';
 import { ExternalLink } from '@/src/ui/ExternalLink';
 import { SearchField, Segments } from '@/src/ui/FilterChips';
 import { CaseLawPanel, useLawCaseLaw } from '@/src/ui/LawCaseLaw';
@@ -56,6 +69,13 @@ const TABS: { key: Tab; label: string }[] = [
   { key: 'text', label: 'Tekst' },
   { key: 'caselaw', label: 'Orzecznictwo' },
   { key: 'info', label: 'Informacje' },
+];
+
+/** Orzecznictwo aktu UE: TSUE albo sądy polskie (SAOS). */
+type CourtTab = 'eu' | 'pl';
+const COURT_TABS: { key: CourtTab; label: string }[] = [
+  { key: 'eu', label: 'TSUE' },
+  { key: 'pl', label: 'Sądy polskie' },
 ];
 
 type Row =
@@ -88,10 +108,16 @@ export default function LawActScreen() {
     () => (eli && act.data ? repo.getLawText(eli) : Promise.resolve(null)),
     [repo, eli, act.data?.eli],
   );
-  const caseLaw = useLawCaseLaw(repo, act.data ? eli : null, tab === 'caselaw');
+  const eu = parseEuEli(eli);
+  const [courtTab, setCourtTab] = useState<CourtTab>('eu');
+  const caseLaw = useLawCaseLaw(repo, act.data ? eli : null, tab === 'caselaw' && (!eu || courtTab === 'pl'));
+  const euCases = useEuCases(repo, eu && act.data ? eli : null, tab === 'caselaw');
 
   const ready = text.data?.status === 'ready' ? text.data.text : null;
-  const lines = useMemo(() => (ready ? actTextLines(ready.clean_text) : []), [ready]);
+  const lines = useMemo(
+    () => (ready ? (isEuEli(ready.eli) ? euTextLines : actTextLines)(ready.clean_text) : []),
+    [ready],
+  );
   const folded = useMemo(() => foldLines(lines), [lines]);
 
   // --- Szukaj w tekście / przejdź do artykułu ---
@@ -168,12 +194,20 @@ export default function LawActScreen() {
     return (
       <EmptyView
         title="Tego aktu nie ma w katalogu"
-        text="Katalog obejmuje obowiązujące akty z Dziennika Ustaw (bez obwieszczeń, aktów uchylonych i zmian już ujętych w tekstach jednolitych)."
+        text={
+          eu
+            ? 'Katalog obejmuje obowiązujące rozporządzenia i dyrektywy UE, które mają polski tytuł w EUR-Lex (bez aktów uchylonych i decyzji).'
+            : 'Katalog obejmuje obowiązujące akty z Dziennika Ustaw (bez obwieszczeń, aktów uchylonych i zmian już ujętych w tekstach jednolitych).'
+        }
       >
         <Stack.Screen options={{ title: eliDisplay(eli) }} />
-        <Link href={actPath(eli)} style={{ color: colors.primary, fontWeight: '600' }}>
-          Dane aktu w „Weszło” / ISAP →
-        </Link>
+        {eu ? (
+          <ExternalLink url={eurLexUrl(eu.celex)} label="Strona aktu w EUR-Lex" />
+        ) : (
+          <Link href={actPath(eli)} style={{ color: colors.primary, fontWeight: '600' }}>
+            Dane aktu w „Weszło” / ISAP →
+          </Link>
+        )}
         {isap ? <ExternalLink url={isap} label="Karta aktu w ISAP" /> : null}
       </EmptyView>
     );
@@ -270,11 +304,16 @@ export default function LawActScreen() {
       case 'caselaw':
         return (
           <View style={[styles.padded, styles.tabBody]}>
-            <CaseLawPanel state={{ ...caseLaw, actName: act.data?.subject ?? null }} />
+            {eu ? <Segments options={COURT_TABS} value={courtTab} onChange={setCourtTab} /> : null}
+            {eu && courtTab === 'eu' ? (
+              <EuCasesPanel state={euCases} />
+            ) : (
+              <CaseLawPanel state={{ ...caseLaw, actName: act.data?.subject ?? null, euNumber: euCitation(law) }} />
+            )}
           </View>
         );
       case 'info':
-        return <InfoTab act={law} />;
+        return eu ? <EuInfoTab act={law} /> : <InfoTab act={law} />;
     }
   };
 
@@ -342,11 +381,11 @@ function ActHeader({ act, today }: { act: LawAct; today: string }) {
       <AppText variant="title">{act.subject}</AppText>
       {act.title !== act.subject ? (
         <AppText variant="caption" muted selectable>
-          {act.title}
+          {isEuEli(act.eli) ? euTitleHead(act.title, act.subject) : act.title}
         </AppText>
       ) : null}
       <View style={styles.chips}>
-        {status ? <Chip text={`Status w ISAP: ${status}`} /> : null}
+        {status ? <Chip text={`Status w ${isEuEli(act.eli) ? 'EUR-Lex' : 'ISAP'}: ${status}`} /> : null}
         {kind ? <Chip text={kind} /> : null}
       </View>
       {entry ? <AppText variant="bodyStrong">{entry}</AppText> : null}
@@ -459,11 +498,14 @@ function TextState({
   onRetry: () => void;
 }) {
   const { colors } = useTheme();
+  const eu = parseEuEli(act.eli);
+  const place = eu ? 'EUR-Lex' : 'ISAP';
   const isap = act.isap_url ?? isapUrlFromEli(act.eli);
   const fallbackPdf = eliPdfUrl(act.tj_eli ?? act.eli);
   const links = (pdf: string | null) => (
     <View>
-      {pdf ? <ExternalLink url={pdf} label="Plik PDF (API Sejmu, ELI)" /> : null}
+      {pdf ? <ExternalLink url={pdf} label={eu ? 'Plik PDF (EUR-Lex)' : 'Plik PDF (API Sejmu, ELI)'} /> : null}
+      {eu ? <ExternalLink url={eurLexUrl(eu.celex)} label="Strona aktu w EUR-Lex" /> : null}
       {isap ? <ExternalLink url={isap} label="Tekst aktu w ISAP" /> : null}
     </View>
   );
@@ -496,8 +538,8 @@ function TextState({
       <View style={[styles.padded, box]}>
         <AppText variant="bodyStrong">Tekst w przygotowaniu</AppText>
         <AppText variant="caption" muted>
-          Plik tego aktu jest obszerny – odczytamy go z Dziennika Ustaw zwykle w ciągu doby. Do tego czasu przeczytasz
-          go w pliku PDF albo w ISAP.
+          Plik tego aktu jest obszerny – odczytamy go {eu ? 'z EUR-Lex' : 'z Dziennika Ustaw'} zwykle w ciągu doby. Do tego
+          czasu przeczytasz go w pliku PDF albo w {place}.
         </AppText>
         {links(result.pdf_url ?? fallbackPdf)}
       </View>
@@ -509,7 +551,7 @@ function TextState({
         <AppText variant="bodyStrong">Tekst niedostępny w aplikacji</AppText>
         <AppText variant="caption" muted>
           Nie udało się pobrać tekstu tego aktu{result.reason ? ` (${result.reason.replace(/\.$/, '')})` : ''}. Przeczytasz go w pliku PDF
-          albo w ISAP.
+          albo w {place}.
         </AppText>
         {links(result.pdf_url ?? fallbackPdf)}
       </View>
@@ -554,6 +596,14 @@ function TextLine({ line, query, current, focused }: { line: ActLine; query: str
           </AppText>
         </View>
       );
+    case 'articleTitle':
+      return (
+        <View style={[styles.lineRow, bg]}>
+          <AppText variant="bodyStrong" selectable style={styles.line}>
+            {body}
+          </AppText>
+        </View>
+      );
     case 'title':
       return (
         <View style={[styles.lineRow, bg]}>
@@ -585,6 +635,7 @@ function TextLine({ line, query, current, focused }: { line: ActLine; query: str
 
 function TextEnd({ text }: { text: LawText }) {
   const { colors } = useTheme();
+  const eu = parseEuEli(text.source_eli);
   return (
     <View style={[styles.padded, styles.end]}>
       {text.footnotes.length > 0 ? (
@@ -606,8 +657,8 @@ function TextEnd({ text }: { text: LawText }) {
       ) : null}
       <View style={styles.source}>
         <ExternalLink
-          url={text.source_url}
-          label={`${text.source_kind === 'tj' ? 'Tekst jednolity' : 'Tekst aktu'} ${eliDisplay(text.source_eli)} (${
+          url={eu ? eurLexUrl(eu.celex) : text.source_url}
+          label={eu ? `${lawTextSourceLabel(text).replace(/^./, (c) => c.toUpperCase())} – ${eu.celex}` : `${text.source_kind === 'tj' ? 'Tekst jednolity' : 'Tekst aktu'} ${eliDisplay(text.source_eli)} (${
             text.format === 'html' ? 'HTML' : 'PDF'
           }, API Sejmu, ELI)`}
         />
@@ -617,7 +668,9 @@ function TextEnd({ text }: { text: LawText }) {
           </AppText>
         ) : null}
         <AppText variant="caption" muted>
-          {text.format === 'pdf'
+          {eu
+            ? EU_TEXT_NOTE
+            : text.format === 'pdf'
             ? 'Tekst odczytany automatycznie z pliku PDF. Tabele, wzory i grafiki mogą wyglądać inaczej niż w oryginale – wiążący jest tekst ogłoszony w Dzienniku Ustaw.'
             : 'Tekst z wersji HTML udostępnianej w API Sejmu (ELI). Tabele i grafiki mogą wyglądać inaczej niż w oryginale – wiążący jest tekst ogłoszony w Dzienniku Ustaw.'}
         </AppText>
@@ -708,6 +761,36 @@ function InfoTab({ act }: { act: LawAct }) {
   );
 }
 
+/** Akt UE: dane z EUR-Lex (CELLAR); nie ma tu pól ISAP (hasła, akty wykonawcze, orzeczenia TK). */
+function EuInfoTab({ act }: { act: LawAct }) {
+  const eu = parseEuEli(act.eli)!;
+  const tj = parseEuEli(act.tj_eli);
+  const cases = act.eu_case_count ?? 0;
+  return (
+    <View style={[styles.padded, styles.info]}>
+      <Section title="Dane aktu">
+        <Field label="Rodzaj" value={act.type} />
+        <Field label="Numer" value={act.display_address} />
+        <Field label="Status w EUR-Lex" value={act.status} />
+        <Field label="Data aktu" value={formatDatePl(act.announcement_date)} />
+        <Field label="Wejście w życie" value={formatDatePl(act.entry_into_force)} />
+        <Field label="Najnowsza wersja skonsolidowana" value={tj?.consolidated ? `z ${formatDatePl(tj.consolidated)} r.` : null} />
+        <Field label="Orzeczenia TSUE (po polsku)" value={cases > 0 ? formatCount(cases) : null} />
+        <Field label="Numer CELEX" value={eu.celex} />
+      </Section>
+      <Sources
+        links={[
+          { label: 'Strona aktu w EUR-Lex', url: eurLexUrl(eu.celex) },
+          { label: 'Wersja skonsolidowana w EUR-Lex', url: tj ? eurLexUrl(tj.celex) : null },
+          { label: 'Plik PDF z Dziennika Urzędowego UE', url: eliPdfUrl(act.eli) },
+        ]}
+        fetchedAt={act.fetched_at}
+        note={EU_TEXT_NOTE}
+      />
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   content: { paddingBottom: spacing.xl * 2 },
@@ -745,7 +828,7 @@ const styles = StyleSheet.create({
   footnoteMark: { minWidth: 28 },
   source: { gap: 2 },
   info: { gap: spacing.xl, paddingTop: spacing.lg },
-  tabBody: { paddingTop: spacing.lg },
+  tabBody: { paddingTop: spacing.lg, gap: spacing.lg },
   linkRow: { minHeight: MIN_TOUCH, justifyContent: 'center' },
   linkText: { textDecorationLine: 'underline' },
 });

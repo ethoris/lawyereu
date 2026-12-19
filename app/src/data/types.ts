@@ -327,6 +327,8 @@ export interface LawActListItem {
   kind: LawKind;
   display_address: string | null;
   promulgation_date: IsoDate | null;
+  /** Data aktu („z dnia …”); tylko na liście nowych aktów UE – tam nie ma daty ogłoszenia. */
+  announcement_date?: IsoDate | null;
   entry_into_force: IsoDate | null;
   /** Najnowszy tekst jednolity (obwieszczenie) albo null. */
   tj_eli: string | null;
@@ -388,6 +390,8 @@ export interface LawAct {
   /** Liczba aktów wykonawczych (ISAP „Akty wykonawcze”). */
   executive_count: number;
   code_slug: string | null;
+  /** Liczba orzeczeń TSUE dotyczących aktu (tylko akty UE, tabela eu_cases). */
+  eu_case_count?: number;
   /** Kod Dziennika dla SAOS (lawJournalEntryCode), np. '1997/602'. */
   saos_code: string | null;
   source_url: string;
@@ -461,6 +465,39 @@ export interface LawCaseLawQuery {
   q?: string | null;
   /** Numer strony od 0. */
   page?: number;
+}
+
+/** Orzeczenie Trybunału Sprawiedliwości UE / Sądu UE (tabela eu_cases, RPC eu_case_law). */
+export interface EuCase {
+  celex: string;
+  ecli: string | null;
+  /** Np. „C-164/23”. */
+  case_number: string | null;
+  judgment_date: IsoDate | null;
+  /** SENTENCE, DECISION. */
+  judgment_type: string;
+  court: string;
+  /** Nagłówek urzędowy („Wyrok Trybunału (trzecia izba) z dnia …”). */
+  heading: string | null;
+  parties: string | null;
+  request: string | null;
+  /** Urzędowe hasła orzeczenia. */
+  keywords: string | null;
+  /** Strona orzeczenia w EUR-Lex. */
+  source_url: string;
+  fetched_at: string;
+}
+
+export interface EuCasePage {
+  total: number;
+  items: EuCase[];
+}
+
+export interface EuCaseQuery {
+  /** Słowa w sygnaturze, stronach i hasłach. */
+  q?: string | null;
+  limit?: number;
+  offset?: number;
 }
 
 export interface LawSearchQuery {

@@ -5,7 +5,8 @@ import type { LawAmendmentAfterTj, LawCaseLawQuery, LawKind, LawText, LawTextRes
 import type { ActLine } from './actText';
 import { entryCountdown } from './countdown';
 import { formatDatePl, type IsoDate } from './dates';
-import { eliDisplay } from './eli';
+import { eliDisplay, isEuEli } from './eli';
+import { EU_LAW_TYPES, euTextSourceLabel } from './euLaw';
 import { fromSuperscript, toSuperscript, SUP_CHARS } from './provisions';
 
 /** Konstytucja RP – osobna pozycja na górze zakładki „Prawo”. */
@@ -21,7 +22,7 @@ export function lawActPath(eli: string): `/prawo/${string}` {
 // ---------------------------------------------------------------------------
 
 export interface LawTypeFilter {
-  key: 'all' | 'ustawy' | 'rozporzadzenia' | 'umowy' | 'orzeczenia';
+  key: 'all' | 'ustawy' | 'rozporzadzenia' | 'ue' | 'umowy' | 'orzeczenia';
   label: string;
   /** law_acts.type; null – wszystkie typy katalogu. */
   types: readonly string[] | null;
@@ -31,6 +32,7 @@ export const LAW_TYPE_FILTERS: readonly LawTypeFilter[] = [
   { key: 'all', label: 'Wszystko', types: null },
   { key: 'ustawy', label: 'Ustawy', types: ['Ustawa'] },
   { key: 'rozporzadzenia', label: 'Rozporządzenia', types: ['Rozporządzenie'] },
+  { key: 'ue', label: 'Prawo UE', types: EU_LAW_TYPES },
   { key: 'umowy', label: 'Umowy międzynarodowe', types: ['Umowa międzynarodowa', 'Konwencja', 'Traktat'] },
   { key: 'orzeczenia', label: 'Orzeczenia', types: ['Orzeczenie'] },
 ];
@@ -81,6 +83,7 @@ export function lawTextSourceLabel(
   source: { source_kind: 'tj' | 'act'; source_eli: string; source_url?: string | null },
   tjDate?: string | null,
 ): string {
+  if (isEuEli(source.source_eli)) return euTextSourceLabel(source);
   // Plik typu U (…Lj.pdf) – tekst ujednolicony przygotowany przez Kancelarię Sejmu (ISAP), ze zmianami.
   if (source.source_url && /\/text\/U\/[^/]*Lj\.pdf$/i.test(source.source_url)) {
     return `tekst ujednolicony ISAP (Kancelaria Sejmu) – ${eliDisplay(source.source_eli)} ze zmianami; nie jest to tekst urzędowy`;
@@ -238,7 +241,7 @@ export function foldPl(s: string): string {
 
 /** Tekst wiersza tak, jak jest wyświetlany (oznaczenie + treść). */
 export function lineText(line: Pick<ActLine, 'lead' | 'text'>): string {
-  return line.lead ? `${line.lead} ${line.text}` : line.text;
+  return line.lead && line.text ? `${line.lead} ${line.text}` : line.lead || line.text;
 }
 
 /** Fraza do wyszukania; < 2 znaków – brak wyszukiwania. */
@@ -329,11 +332,15 @@ export function parseArticleInput(input: string): string | null {
   return `${m[1]}${m[2]!.toLowerCase()}${sup ? toSuperscript(sup.toLowerCase()) : ''}`;
 }
 
-const ART_LEAD_RE = new RegExp(`^Art\\.\\s*(\\d+[a-z]*[${SUP_CHARS}]*)\\.`);
+const ART_LEAD_RE = new RegExp(`^(?:Art\\.\\s*(\\d+[a-z]*[${SUP_CHARS}]*)\\.|Artykuł\\s+(\\d+[a-z]*)$)`);
 
-/** Indeks wiersza „Art. N.” (poza cytowanymi przepisami nowelizacji); brak → -1. */
+/** Indeks wiersza „Art. N.” albo „Artykuł N” (akty UE) (poza cytowanymi przepisami nowelizacji); brak → -1. */
 export function findArticleLine(lines: readonly ActLine[], input: string): number {
   const wanted = parseArticleInput(input);
   if (!wanted) return -1;
-  return lines.findIndex((l) => l.kind === 'article' && !l.quoted && ART_LEAD_RE.exec(l.lead)?.[1] === wanted);
+  return lines.findIndex((l) => {
+    if (l.kind !== 'article' || l.quoted) return false;
+    const m = ART_LEAD_RE.exec(l.lead);
+    return (m?.[1] ?? m?.[2]) === wanted;
+  });
 }

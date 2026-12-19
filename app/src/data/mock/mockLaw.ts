@@ -3,8 +3,10 @@
 
 import { eliPdfUrl } from '../../lib/eli';
 import { CONSTITUTION_ELI, foldPl, fragmentAround } from '../../lib/law';
-import { CASE_LAW_PAGE_SIZE, DEFAULT_PAGE_SIZE } from '../repository';
+import { CASE_LAW_PAGE_SIZE, DEFAULT_PAGE_SIZE, EU_CASES_PAGE_SIZE, type NewEuActsQuery } from '../repository';
 import type {
+  EuCasePage,
+  EuCaseQuery,
   LawAct,
   LawActListItem,
   LawCaseLawPage,
@@ -20,8 +22,11 @@ type LawRow = Fixtures['lawActs'][number];
 /** Kolejność bez zapytania: Konstytucja, kodeksy, ustawy, reszta; potem nowsze. */
 const rank = (a: LawRow): number => (a.eli === CONSTITUTION_ELI ? 0 : a.code_slug ? 1 : a.type === 'Ustawa' ? 2 : 3);
 
+/** Akty UE nie mają daty ogłoszenia – liczy się data aktu (jak w RPC search_law). */
+const dateOf = (a: LawRow): string => a.promulgation_date ?? a.announcement_date ?? '';
+
 const newerFirst = (a: LawRow, b: LawRow): number =>
-  (b.promulgation_date ?? '').localeCompare(a.promulgation_date ?? '') || b.year - a.year || b.position - a.position;
+  dateOf(b).localeCompare(dateOf(a)) || b.year - a.year || b.position - a.position;
 
 export function mockSearchLaw(data: Fixtures, q: LawSearchQuery): LawActListItem[] {
   const words = (q.query ?? '').toLowerCase().split(/\s+/).filter(Boolean);
@@ -31,16 +36,22 @@ export function mockSearchLaw(data: Fixtures, q: LawSearchQuery): LawActListItem
     .filter((a) => !q.types || q.types.includes(a.type))
     .filter((a) => kinds.includes(a.kind))
     .filter((a) => !q.topic || a.topics.includes(q.topic))
-    .filter((a) => words.every((w) => a.title.toLowerCase().includes(w)))
+    .filter((a) => words.every((w) => `${a.title} ${a.display_address ?? ''}`.toLowerCase().includes(w)))
     .sort((a, b) =>
       words.length > 0
-        ? Number(b.subject.toLowerCase().startsWith(query)) - Number(a.subject.toLowerCase().startsWith(query)) ||
+        ? Number((b.display_address ?? '').toLowerCase().includes(query)) -
+            Number((a.display_address ?? '').toLowerCase().includes(query)) ||
+          Number(b.subject.toLowerCase().startsWith(query)) - Number(a.subject.toLowerCase().startsWith(query)) ||
           Number(b.type === 'Ustawa') - Number(a.type === 'Ustawa') ||
           newerFirst(a, b)
         : rank(a) - rank(b) || newerFirst(a, b),
     );
   const offset = q.offset ?? 0;
-  return rows.slice(offset, offset + (q.limit ?? DEFAULT_PAGE_SIZE)).map((a) => ({
+  return rows.slice(offset, offset + (q.limit ?? DEFAULT_PAGE_SIZE)).map((a) => listItem(data, a));
+}
+
+function listItem(data: Fixtures, a: LawRow): LawActListItem {
+  return {
     eli: a.eli,
     title: a.title,
     subject: a.subject,
@@ -53,7 +64,28 @@ export function mockSearchLaw(data: Fixtures, q: LawSearchQuery): LawActListItem
     tj_eli: a.tj_eli,
     code_slug: a.code_slug,
     has_text: Boolean(data.lawTexts[a.eli]),
-  }));
+  };
+}
+
+/** Jak select z law_acts w repozytorium Supabase (nowe akty UE z tematów, „Mój radar”). */
+export function mockNewEuActs(data: Fixtures, q: NewEuActsQuery): LawActListItem[] {
+  return data.lawActs
+    .filter((a) => a.publisher === 'EU' && (a.announcement_date ?? '') >= q.since)
+    .filter((a) => a.topics.some((t) => q.topics.includes(t)))
+    .sort(newerFirst)
+    .slice(0, q.limit)
+    .map((a) => ({ ...listItem(data, a), announcement_date: a.announcement_date }));
+}
+
+/** Jak RPC eu_case_law: każde słowo w sygnaturze, nagłówku, stronach, wniosku albo hasłach. */
+export function mockEuCases(data: Fixtures, eli: string, q: EuCaseQuery = {}): EuCasePage {
+  const words = foldPl(q.q ?? '').split(/\s+/).filter((w) => w.length >= 2);
+  const hits = (data.euCases[eli] ?? []).filter((c) => {
+    const hay = foldPl([c.case_number, c.heading, c.parties, c.request, c.keywords].filter(Boolean).join(' '));
+    return words.every((w) => hay.includes(w));
+  });
+  const offset = q.offset ?? 0;
+  return { total: hits.length, items: hits.slice(offset, offset + (q.limit ?? EU_CASES_PAGE_SIZE)) };
 }
 
 export function mockLawAct(data: Fixtures, eli: string): LawAct | null {
@@ -92,7 +124,10 @@ export function mockLawText(data: Fixtures, eli: string): LawTextResult {
   if (row && (row.code_slug || row.eli === CONSTITUTION_ELI)) return { status: 'deferred', pdf_url: pdf };
   return {
     status: 'unavailable',
-    reason: 'W danych przykładowych jest tylko tekst ustawy o pracowniczych ogrodach działkowych.',
+    reason:
+      row?.publisher === 'EU'
+        ? 'W danych przykładowych jest tylko tekst rozporządzenia (WE) nr 561/2006.'
+        : 'W danych przykładowych jest tylko tekst ustawy o pracowniczych ogrodach działkowych.',
     pdf_url: pdf,
   };
 }

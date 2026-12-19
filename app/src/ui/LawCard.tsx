@@ -4,6 +4,7 @@ import { Link } from 'expo-router';
 import { Pressable, StyleSheet } from 'react-native';
 
 import type { LawActListItem } from '../data/types';
+import { formatDatePl } from '../lib/dates';
 import { lawActPath, lawKindLabel, lawListMeta } from '../lib/law';
 import { codeScreenPath } from '../lib/provisions';
 import { Card } from './Card';
@@ -12,7 +13,9 @@ import { MIN_TOUCH, useTheme } from './theme';
 
 export function LawCard({ item }: { item: LawActListItem }) {
   const { colors } = useTheme();
-  const meta = lawListMeta(item);
+  const meta = [lawListMeta(item), item.announcement_date ? `z ${formatDatePl(item.announcement_date)} r.` : null]
+    .filter(Boolean)
+    .join(' · ');
   const kind = lawKindLabel(item.kind);
   return (
     <Card

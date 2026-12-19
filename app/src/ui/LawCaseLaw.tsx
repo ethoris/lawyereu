@@ -35,6 +35,8 @@ export interface CaseLawState {
   retry: () => void;
   /** Nazwa aktu do podpowiedzi przy linku do CBOSA (opcjonalna). */
   actName?: string | null;
+  /** Akt UE: numer, po którym SAOS szuka w treści orzeczeń (np. „561/2006”). */
+  euNumber?: string | null;
 }
 
 /** Orzeczenia pobieramy dopiero po otwarciu zakładki (`enabled`) – każde zapytanie to wywołanie SAOS. */
@@ -111,14 +113,23 @@ export function CaseLawPanel({ state }: { state: CaseLawState }) {
 
   return (
     <View style={styles.panel}>
-      <AppText variant="heading">Orzecznictwo</AppText>
+      <AppText variant="heading">{state.euNumber ? 'Sądy polskie' : 'Orzecznictwo'}</AppText>
       <AppText variant="caption" muted>
-        Orzeczenia sądów powołujące ten akt – z Systemu Analizy Orzeczeń Sądowych (SAOS), od najnowszych. SAOS nie
+        {state.euNumber
+          ? `Orzeczenia polskich sądów, w których treści jest „${state.euNumber}”`
+          : 'Orzeczenia sądów powołujące ten akt'}{' '}
+        – z Systemu Analizy Orzeczeń Sądowych (SAOS), od najnowszych. SAOS nie
         obejmuje orzeczeń sądów administracyjnych (NSA, WSA).
       </AppText>
       <ExternalLink
         url={CBOSA_SEARCH_URL}
-        label={`Orzeczenia NSA i WSA – wyszukiwarka CBOSA${state.actName ? ` (w polu „Powołane przepisy” wpisz: ${state.actName})` : ''}`}
+        label={`Orzeczenia NSA i WSA – wyszukiwarka CBOSA${
+          state.euNumber
+            ? ` (w polu „Szukane słowa” wpisz: ${state.euNumber})`
+            : state.actName
+              ? ` (w polu „Powołane przepisy” wpisz: ${state.actName})`
+              : ''
+        }`}
       />
       <FilterChips options={COURT_OPTIONS} value={state.court} onChange={state.setCourt} accessibilityLabel="Sąd" inset={0} />
       <SearchField

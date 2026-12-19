@@ -14,6 +14,8 @@ export type ActLineKind =
   | 'title'
   /** Wiersz zaczynający się od „Art. N.” (poza cudzysłowem). */
   | 'article'
+  /** Tytuł artykułu pod „Artykuł N” (akty UE – lib/euText.ts). */
+  | 'articleTitle'
   /** Zwykły akapit, § / ust. / pkt / lit. / tiret. */
   | 'text'
   /** „Prezydent Rzeczypospolitej Polskiej: K. Nawrocki”. */

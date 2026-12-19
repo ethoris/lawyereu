@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { EU_LAW_TYPES } from '../../lib/euLaw';
 import { CONSTITUTION_ELI } from '../../lib/law';
 import { fixtures } from './fixtures';
 import { MockRepository } from './mockRepository';
@@ -10,7 +11,7 @@ describe('katalog „Prawo” w danych przykładowych', () => {
   it('kształt wierszy wg kontraktu (law_acts)', () => {
     expect(fixtures.lawActs.length).toBeGreaterThan(40);
     for (const a of fixtures.lawActs) {
-      expect(a.eli).toMatch(/^DU\/\d{4}\/\d+$/);
+      expect(a.eli).toMatch(a.publisher === 'EU' ? /^EU\/3\d{4}[RL]\d{4}$/ : /^DU\/\d{4}\/\d+$/);
       expect(['base', 'amending', 'ratification']).toContain(a.kind);
       expect(a.subject.length).toBeGreaterThan(3);
       expect(a.subject).not.toMatch(/^Ustawa z dnia/);
@@ -24,6 +25,32 @@ describe('katalog „Prawo” w danych przykładowych', () => {
     expect(prd.amendments_after_tj).toHaveLength(8);
     expect(prd.tk_rulings).toHaveLength(12);
     expect(prd.saos_code).toBe('1997/602');
+  });
+});
+
+describe('prawo UE w danych przykładowych', () => {
+  it('wyszukiwanie po numerze i filtr typów', async () => {
+    expect((await repo.searchLaw({ query: '561/2006' }))[0]!.eli).toBe('EU/32006R0561');
+    const eu = await repo.searchLaw({ types: EU_LAW_TYPES, kinds: ['base', 'amending'] });
+    expect(eu.length).toBe(10);
+    expect(eu.every((a) => a.eli.startsWith('EU/'))).toBe(true);
+  });
+
+  it('orzeczenia TSUE: od najnowszych, stronicowane, z filtrem słów', async () => {
+    const first = await repo.listEuCases('EU/32006R0561');
+    expect(first.total).toBe(19);
+    expect(first.items).toHaveLength(10);
+    expect((await repo.listEuCases('EU/32006R0561', { offset: 10 })).items).toHaveLength(9);
+    const hits = await repo.listEuCases('EU/32006R0561', { q: 'C-164/23' });
+    expect(hits.items.map((c) => c.case_number)).toEqual(['C-164/23']);
+    expect((await repo.listEuCases('EU/32009R1072')).total).toBe(0);
+  });
+
+  it('nowe akty z tematów i tytuły do powiadomień', async () => {
+    const news = await repo.listNewEuActs({ topics: ['logistyka'], since: '2026-11-01', limit: 5 });
+    expect(news.map((a) => a.eli)).toEqual(['EU/32026L2610']);
+    expect(news[0]!.announcement_date).toBe('2026-11-25');
+    expect((await repo.getLawTitles(['EU/32006R0561', 'EU/39999R0001'])).map((t) => t.display_address)).toEqual(['(WE) nr 561/2006']);
   });
 });
 

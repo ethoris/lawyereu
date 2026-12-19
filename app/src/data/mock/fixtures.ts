@@ -11,6 +11,7 @@ import type {
   CodeAmendment,
   CodeExplanation,
   CodeListItem,
+  EuCase,
   LawAct,
   LawCaseLawItem,
   LawText,
@@ -28,6 +29,7 @@ import codeKp from './fixtures/code_kp.json';
 import codes from './fixtures/codes.json';
 import lawActs from './fixtures/law_acts.json';
 import lawCaseLaw from './fixtures/law_case_law.json';
+import lawEu from './fixtures/law_eu.json';
 import lawTexts from './fixtures/law_texts.json';
 import meta from './fixtures/meta.json';
 import processStages from './fixtures/process_stages.json';
@@ -53,10 +55,12 @@ export interface Fixtures {
   codeAmendments: Readonly<Record<string, CodeAmendment[]>>;
   /** „Prawo” (scripts/build-law-fixtures.mts): wiersze law_acts bez pola text (liczone z lawTexts). */
   lawActs: Omit<LawAct, 'text'>[];
-  /** Teksty (law_texts) wg ELI – tylko DU/1981/58 (tekst jednolity z HTML DU/1996/390). */
+  /** Teksty (law_texts) wg ELI – DU/1981/58 (tekst jednolity z HTML DU/1996/390) i EU/32006R0561. */
   lawTexts: Record<string, LawText>;
   /** Pierwsze wyniki SAOS wg ELI aktu; `text` – ucięty tekst orzeczenia do filtrowania po frazie. */
   lawCaseLaw: Record<string, MockCaseLaw>;
+  /** Orzeczenia TSUE wg ELI aktu UE (scripts/build-eu-fixtures.mts), od najnowszych. */
+  euCases: Record<string, EuCase[]>;
 }
 
 export interface MockCaseLaw {
@@ -88,7 +92,8 @@ export const fixtures: Fixtures = {
   codeTexts: { [codeKp.code_eli]: mockCode(codeKp, codeList) },
   codeExplanations: codeExplanations as unknown as (CodeExplanation & { code_eli: string })[],
   codeAmendments: mockCodeAmendments,
-  lawActs: lawActs as unknown as Omit<LawAct, 'text'>[],
-  lawTexts: lawTexts as unknown as Record<string, LawText>,
-  lawCaseLaw: lawCaseLaw as unknown as Record<string, MockCaseLaw>,
+  lawActs: [...lawActs, ...lawEu.acts] as unknown as Omit<LawAct, 'text'>[],
+  lawTexts: { ...lawTexts, ...lawEu.texts } as unknown as Record<string, LawText>,
+  lawCaseLaw: { ...lawCaseLaw, ...lawEu.caseLaw } as unknown as Record<string, MockCaseLaw>,
+  euCases: lawEu.cases as unknown as Record<string, EuCase[]>,
 };

@@ -1,10 +1,10 @@
 // Logika powiadomień push bez zależności od React Native (testowana w vitest).
 
-import { parseEli } from './eli';
+import { isEuEli, parseEli } from './eli';
 
 /**
  * Cel kliknięcia powiadomienia. Backend (supabase/functions/_shared/notify/messages.ts) wysyła w data.url ścieżkę
- * Expo Router: '/act/DU/2026/1245', '/process/10/2557' albo '/' (push zbiorczy). Przyjmujemy tylko znane ścieżki –
+ * Expo Router: '/act/DU/2026/1245', '/prawo/EU/32006R0561', '/process/10/2557' albo '/' (push zbiorczy). Przyjmujemy tylko znane ścieżki –
  * nie otwieramy dowolnych adresów z treści powiadomienia.
  */
 export function notificationTargetPath(data: unknown): string | null {
@@ -24,6 +24,10 @@ export function safeAppPath(url: string): string | null {
   if (path.startsWith('/act/')) {
     const eli = path.slice('/act/'.length);
     return parseEli(eli) ? path : null;
+  }
+  if (path.startsWith('/prawo/')) {
+    const eli = path.slice('/prawo/'.length);
+    return parseEli(eli) || isEuEli(eli) ? path : null;
   }
   return PROCESS_PATH_RE.test(path) ? path : null;
 }

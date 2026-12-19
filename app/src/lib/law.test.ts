@@ -37,6 +37,7 @@ describe('filtry wyszukiwarki', () => {
       'Wszystko',
       'Ustawy',
       'Rozporządzenia',
+      'Prawo UE',
       'Umowy międzynarodowe',
       'Orzeczenia',
     ]);

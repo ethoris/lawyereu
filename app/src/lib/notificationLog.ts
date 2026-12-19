@@ -1,16 +1,21 @@
 // Historia powiadomień: wiersze notification_log (aplikacja czyta tylko swoje – RLS „own rows read”).
 // Tabela nie ma tytułu ani celu powiadomienia, tylko klucz zdarzenia (event_key), np.
 //   'act_published:DU/2026/1245', 'act_entry:DU/2026/1245:2026-12-19',
+//   'eu_published:EU/32026R2108', 'eu_consolidated:EU/32006R0561:2026-12-31', 'eu_case:EU/32006R0561:62023CJ0164',
 //   'process_new:10/2557', 'process_step:10/2557:senate', 'process_closed:10/2557'
 // (format z supabase/migrations/20261218110000_notifications.sql). Tytuły dociągamy z acts / processes.
 
 import { formatDatePl } from './dates';
-import { actPath, parseEli, processPath } from './eli';
+import { actPath, isEuEli, parseEli, processPath } from './eli';
+import { cjeuCaseNumber } from './euLaw';
 import { isLegislativeStep, STEP_LABELS } from './legislative';
 
 export const NOTIFICATION_KINDS = [
   'act_published',
   'act_entry',
+  'eu_published',
+  'eu_consolidated',
+  'eu_case',
   'process_new',
   'process_step',
   'process_closed',
@@ -25,10 +30,12 @@ export type EventTarget = { type: 'act'; eli: string } | { type: 'process'; term
 export interface ParsedEventKey {
   kind: NotificationKind;
   target: EventTarget;
-  /** act_entry: dzień wejścia w życie (YYYY-MM-DD). */
+  /** act_entry: dzień wejścia w życie, eu_consolidated: data wersji skonsolidowanej (YYYY-MM-DD). */
   date: string | null;
   /** process_step: krok paska, na który przeszedł projekt. */
   step: string | null;
+  /** eu_case: sygnatura orzeczenia TSUE, np. 'C-164/23'. */
+  caseNumber?: string;
 }
 
 const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -56,6 +63,16 @@ export function parseEventKey(key: string | null | undefined): ParsedEventKey | 
     return { kind, target: { type: 'act', eli }, date: null, step: null };
   }
 
+  if (kind === 'eu_published' || kind === 'eu_consolidated' || kind === 'eu_case') {
+    const [eli, detail, ...extra] = rest.split(':');
+    if (!eli || !isEuEli(eli) || extra.length > 0) return null;
+    const base = { kind, target: { type: 'act' as const, eli }, date: null, step: null };
+    if (kind === 'eu_published') return detail === undefined ? base : null;
+    if (kind === 'eu_consolidated') return detail && ISO_DATE_RE.test(detail) ? { ...base, date: detail } : null;
+    const caseNumber = detail ? cjeuCaseNumber(detail) : null;
+    return detail ? { ...base, ...(caseNumber ? { caseNumber } : {}) } : null;
+  }
+
   const [proc, step, ...extra] = rest.split(':');
   const m = proc ? PROCESS_RE.exec(proc) : null;
   if (!m || extra.length > 0) return null;
@@ -76,6 +93,9 @@ export function eventPath(target: EventTarget): string {
 const KIND_TITLES: Record<NotificationKind, string> = {
   act_published: 'Nowy akt w Dzienniku Ustaw',
   act_entry: 'Wchodzi w życie',
+  eu_published: 'Nowy akt prawa UE',
+  eu_consolidated: 'Zmieniony tekst aktu UE',
+  eu_case: 'Nowe orzeczenie TSUE',
   process_new: 'Nowy projekt ustawy',
   process_step: 'Projekt ustawy na kolejnym etapie',
   process_closed: 'Prace nad projektem zakończone',
@@ -85,6 +105,10 @@ const KIND_TITLES: Record<NotificationKind, string> = {
 export function describeEvent(parsed: ParsedEventKey | null): string {
   if (!parsed) return 'Powiadomienie';
   if (parsed.kind === 'act_entry' && parsed.date) return `Wchodzi w życie ${formatDatePl(parsed.date)}`;
+  if (parsed.kind === 'eu_consolidated' && parsed.date) {
+    return `${KIND_TITLES.eu_consolidated} – wersja z ${formatDatePl(parsed.date)} r.`;
+  }
+  if (parsed.kind === 'eu_case' && parsed.caseNumber) return `${KIND_TITLES.eu_case} (${parsed.caseNumber})`;
   if (parsed.kind === 'process_step' && parsed.step) {
     return isLegislativeStep(parsed.step)
       ? `Projekt ustawy na etapie: ${STEP_LABELS[parsed.step]}`

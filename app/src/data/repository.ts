@@ -11,6 +11,8 @@ import type { ActCodeAmendment,
   CodeSearchHit,
   CodeListItem,
   CodeToc,
+  EuCasePage,
+  EuCaseQuery,
   IsoDate,
   LawAct,
   LawActListItem,
@@ -23,6 +25,7 @@ import type { ActCodeAmendment,
   ProcessStage,
   Topic,
   WatchedItems,
+  WatchedLawInfo,
 } from './types';
 
 export interface Page {
@@ -69,6 +72,16 @@ export const DEFAULT_PAGE_SIZE = 30;
 
 /** Rozmiar strony orzecznictwa (funkcja law-case-law: pageSize=10). */
 export const CASE_LAW_PAGE_SIZE = 10;
+/** Rozmiar strony orzeczeń TSUE (RPC eu_case_law). */
+export const EU_CASES_PAGE_SIZE = 10;
+
+export interface NewEuActsQuery {
+  /** Akty z którymkolwiek z tematów. */
+  topics: readonly string[];
+  /** Akty wydane od tej daty (announcement_date >= since). */
+  since: IsoDate;
+  limit: number;
+}
 
 export interface Repository {
   readonly kind: 'supabase' | 'mock';
@@ -130,6 +143,12 @@ export interface Repository {
   getLawText(eli: string): Promise<LawTextResult>;
   /** Orzeczenia z SAOS do aktu (funkcja law-case-law, 10 na stronę, od najnowszych). */
   listLawCaseLaw(eli: string, query?: LawCaseLawQuery): Promise<LawCaseLawPage>;
+  /** Orzeczenia TSUE do aktu UE (RPC eu_case_law), od najnowszych. */
+  listEuCases(eli: string, query?: EuCaseQuery): Promise<EuCasePage>;
+  /** Nowe akty UE (także zmieniające) z podanych tematów, od najnowszych – „Mój radar”. */
+  listNewEuActs(query: NewEuActsQuery): Promise<LawActListItem[]>;
+  /** Tytuły aktów z katalogu „Prawo” (law_acts) – obserwowane i historia powiadomień. Brakujących nie ma w wyniku. */
+  getLawTitles(elis: readonly string[]): Promise<(WatchedLawInfo & { eli: string })[]>;
 
   // --- Dane użytkownika (sesja anonimowa; w trybie mock – w pamięci) ---
 

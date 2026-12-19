@@ -37,8 +37,24 @@ describe('parseEventKey', () => {
     });
   });
 
+  it('prawo UE: nowy akt, wersja skonsolidowana, orzeczenie TSUE', () => {
+    const target = { type: 'act', eli: 'EU/32006R0561' };
+    expect(parseEventKey('eu_published:EU/32006R0561')).toEqual({ kind: 'eu_published', target, date: null, step: null });
+    const tj = parseEventKey('eu_consolidated:EU/32006R0561:2026-12-31');
+    expect(tj).toEqual({ kind: 'eu_consolidated', target, date: '2026-12-31', step: null });
+    expect(describeEvent(tj)).toBe('Zmieniony tekst aktu UE – wersja z 31 grudnia 2026 r.');
+    const ruling = parseEventKey('eu_case:EU/32006R0561:62023CJ0164');
+    expect(describeEvent(ruling)).toBe('Nowe orzeczenie TSUE (C-164/23)');
+    expect(eventPath(ruling!.target)).toBe('/prawo/EU/32006R0561');
+    expect(collectTargets([tj, ruling]).elis).toEqual(['EU/32006R0561']);
+  });
+
   it('nieznane lub uszkodzone klucze → null', () => {
     for (const key of [
+      'eu_published:DU/2026/1',
+      'eu_consolidated:EU/32006R0561',
+      'eu_case:EU/32006R0561',
+      'act_published:EU/32006R0561',
       '',
       'digest',
       'unknown:DU/2026/1',

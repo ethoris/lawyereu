@@ -8,6 +8,7 @@ import {
   WESZLO_PUBLISHER,
   type ActListQuery,
   type BillListQuery,
+  type NewEuActsQuery,
   type Page,
   type ProcessKey,
   type Repository,
@@ -25,6 +26,8 @@ import type {
   CodeSearchHit,
   CodeListItem,
   CodeToc,
+  EuCasePage,
+  EuCaseQuery,
   LawAct,
   LawActListItem,
   LawCaseLawPage,
@@ -36,11 +39,20 @@ import type {
   ProcessStage,
   Topic,
   WatchedItems,
+  WatchedLawInfo,
 } from '../types';
 import { fixtures, type Fixtures } from './fixtures';
 import { sortAmendments } from './mockAmendments';
 import { mockArticle, mockSearch, mockToc } from './mockCodes';
-import { mockLawAct, mockLawCaseLaw, mockLawText, mockSearchLaw, watchedLawInfo } from './mockLaw';
+import {
+  mockEuCases,
+  mockLawAct,
+  mockLawCaseLaw,
+  mockLawText,
+  mockNewEuActs,
+  mockSearchLaw,
+  watchedLawInfo,
+} from './mockLaw';
 
 const byPublishedDesc = (a: Act, b: Act): number =>
   (b.promulgation_date ?? '').localeCompare(a.promulgation_date ?? '') || b.year - a.year || b.position - a.position;
@@ -273,6 +285,22 @@ export class MockRepository implements Repository {
 
   listLawCaseLaw(eli: string, query?: LawCaseLawQuery): Promise<LawCaseLawPage> {
     return this.delay(mockLawCaseLaw(this.data, eli, query));
+  }
+
+  listEuCases(eli: string, query?: EuCaseQuery): Promise<EuCasePage> {
+    return this.delay(mockEuCases(this.data, eli, query));
+  }
+
+  listNewEuActs(query: NewEuActsQuery): Promise<LawActListItem[]> {
+    return this.delay(mockNewEuActs(this.data, query));
+  }
+
+  getLawTitles(elis: readonly string[]): Promise<(WatchedLawInfo & { eli: string })[]> {
+    const found = [...new Set(elis)].flatMap((eli) => {
+      const info = watchedLawInfo(mockLawAct(this.data, eli));
+      return info ? [{ eli, ...info }] : [];
+    });
+    return this.delay(found);
   }
 
   // --- Dane użytkownika w pamięci; zachowanie jak w bazie (klucze główne, kolejność, klucz obcy procesu). ---

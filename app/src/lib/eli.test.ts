@@ -1,7 +1,19 @@
 import { describe, expect, it } from 'vitest';
 
 import acts from '../data/mock/fixtures/acts.json';
-import { actPath, eliDisplay, eliFromRouteParam, eliPdfUrl, isapUrlFromEli, parseEli, processPath, sejmProcessPageUrl } from './eli';
+import {
+  actPath,
+  eliDisplay,
+  eliFromRouteParam,
+  eliPdfUrl,
+  eurLexUrl,
+  isapUrlFromEli,
+  isEuEli,
+  parseEli,
+  parseEuEli,
+  processPath,
+  sejmProcessPageUrl,
+} from './eli';
 
 describe('eliFromRouteParam', () => {
   it('segmenty trasy catch-all', () => {
@@ -44,6 +56,30 @@ describe('ścieżki i adresy', () => {
 
   it('strona procesu w Sejmie', () => {
     expect(sejmProcessPageUrl(10, '3159')).toBe('https://www.sejm.gov.pl/Sejm10.nsf/PrzebiegProc.xsp?nr=3159');
+  });
+});
+
+describe('akty UE (EU/<CELEX>)', () => {
+  it('rozpoznaje akt i wersję skonsolidowaną, także z parametru trasy', () => {
+    expect(parseEuEli('EU/32006R0561')).toEqual({ celex: '32006R0561', year: 2006, number: 561, kind: 'R', consolidated: null });
+    expect(parseEuEli('EU/02006R0561-20241231')).toMatchObject({ celex: '02006R0561-20241231', consolidated: '2024-12-31' });
+    expect(eliFromRouteParam(['EU', '32006R0561'])).toBe('EU/32006R0561');
+    expect(eliFromRouteParam('eu/32006r0561')).toBe('EU/32006R0561');
+    for (const bad of ['EU/561/2006', 'EU/32006R0561/x', 'EU/', 'DU/32006R0561', null]) expect(isEuEli(bad)).toBe(false);
+    expect(parseEli('EU/32006R0561')).toBeNull();
+  });
+
+  it('numer tak, jak się go powołuje; ekran w „Prawie”; linki do EUR-Lex', () => {
+    expect(eliDisplay('EU/32006R0561')).toBe('UE 561/2006');
+    expect(eliDisplay('EU/02006R0561-20241231')).toBe('UE 561/2006');
+    expect(eliDisplay('EU/32020R1055')).toBe('UE 2020/1055');
+    expect(eliDisplay('EU/32006L0126')).toBe('UE 2006/126');
+    expect(eliDisplay('EU/31985R3821')).toBe('UE 3821/85');
+    expect(eliDisplay('EU/31996L0053')).toBe('UE 96/53');
+    expect(actPath('EU/32006R0561')).toBe('/prawo/EU/32006R0561');
+    expect(isapUrlFromEli('EU/32020R1055')).toBeNull();
+    expect(eliPdfUrl('EU/32006R0561')).toBe('https://eur-lex.europa.eu/legal-content/PL/TXT/PDF/?uri=CELEX:32006R0561');
+    expect(eurLexUrl('62023CJ0164')).toBe('https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX:62023CJ0164');
   });
 });
 

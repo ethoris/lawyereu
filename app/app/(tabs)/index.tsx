@@ -4,13 +4,13 @@ import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, V
 
 import { useRepository } from '@/src/data/DataProvider';
 import { useAsync, type AsyncState } from '@/src/data/hooks';
-import type { Act, Process } from '@/src/data/types';
+import type { Act, LawActListItem, Process } from '@/src/data/types';
 import { useUserPrefs } from '@/src/data/UserPrefs';
 import { addDays, formatDatePl, warsawToday } from '@/src/lib/dates';
 import { actPath, eliDisplay, processPath } from '@/src/lib/eli';
 import { lawActPath } from '@/src/lib/law';
 import { codeByEli, codeScreenPath } from '@/src/lib/provisions';
-import { MY_TOPICS_DAYS, MY_TOPICS_LIMIT, processKey, topicFeed, type FeedItem } from '@/src/lib/myRadar';
+import { MY_EU_LIMIT, MY_TOPICS_DAYS, MY_TOPICS_LIMIT, processKey, topicFeed, type FeedItem } from '@/src/lib/myRadar';
 import {
   RADAR_CHANGED_BILLS_DAYS,
   RADAR_NEW_ACTS_DAYS,
@@ -23,6 +23,7 @@ import {
 import { ActCard } from '@/src/ui/ActCard';
 import { Card } from '@/src/ui/Card';
 import { CountdownBadge } from '@/src/ui/Countdown';
+import { LawCard } from '@/src/ui/LawCard';
 import { ProcessCard } from '@/src/ui/ProcessCard';
 import { Section } from '@/src/ui/Section';
 import { MockDataBanner } from '@/src/ui/States';
@@ -82,12 +83,21 @@ export default function RadarScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [repo, today, topicsKey, watchedKey]);
 
-  const refreshing = upcoming.refreshing || newActs.refreshing || changedBills.refreshing || topicNews.refreshing;
+  const euNews = useAsync(
+    () =>
+      prefs.topics.length === 0
+        ? Promise.resolve([])
+        : repo.listNewEuActs({ topics: prefs.topics, since: addDays(today, -MY_TOPICS_DAYS), limit: MY_EU_LIMIT }),
+    [repo, today, topicsKey],
+  );
+
+  const refreshing = upcoming.refreshing || newActs.refreshing || changedBills.refreshing || topicNews.refreshing || euNews.refreshing;
   const refreshAll = () => {
     upcoming.refresh();
     newActs.refresh();
     changedBills.refresh();
     topicNews.refresh();
+    euNews.refresh();
     prefs.reload();
   };
 
@@ -102,7 +112,7 @@ export default function RadarScreen() {
         Dziś jest {formatDatePl(today)}.
       </AppText>
 
-      <MyTopicsSection news={topicNews} today={today} />
+      <MyTopicsSection news={topicNews} euNews={euNews} today={today} />
 
       <Section
         title={`Wchodzą w życie w ciągu ${RADAR_UPCOMING_DAYS} dni`}
@@ -230,7 +240,15 @@ function MoreLink({ href, label }: { href: '/weszlo' | '/w-drodze' | '/tematy'; 
 type TopicNews = AsyncState<FeedItem<Act, Process>[]>;
 
 /** „Twoje tematy”: obserwowane akty i projekty + nowości z wybranych tematów (ostatnie 30 dni). */
-function MyTopicsSection({ news, today }: { news: TopicNews; today: string }) {
+function MyTopicsSection({
+  news,
+  euNews,
+  today,
+}: {
+  news: TopicNews;
+  euNews: AsyncState<LawActListItem[]>;
+  today: string;
+}) {
   const prefs = useUserPrefs();
   const repo = useRepository();
   const { colors } = useTheme();
@@ -319,6 +337,16 @@ function MyTopicsSection({ news, today }: { news: TopicNews; today: string }) {
                 )}
               </>
             )}
+          </SectionBody>
+        </View>
+      ) : null}
+      {prefs.topics.length > 0 ? (
+        <View style={styles.items}>
+          <AppText variant="label" muted>
+            {`Nowe akty UE w Twoich tematach – ostatnie ${MY_TOPICS_DAYS} dni`}
+          </AppText>
+          <SectionBody state={euNews} empty={`W ostatnich ${MY_TOPICS_DAYS} dniach brak nowych aktów UE w wybranych tematach.`}>
+            {(items) => items.map((a) => <LawCard key={a.eli} item={a} />)}
           </SectionBody>
         </View>
       ) : null}

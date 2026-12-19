@@ -1,6 +1,6 @@
 // „Prawo”: wyszukiwarka obowiązującego prawa z Dziennika Ustaw (RPC search_law). Bez zapytania: Konstytucja,
 // kodeksy (z liczbą nowelizacji po tekście jednolitym – RPC code_amendments, jedno zapytanie na kodeks) i najnowsze
-// ustawy. Filtry: typ aktu, temat (te same co w „Tematach”), „Pokaż też akty zmieniające”. Wyniki stronicowane.
+// ustawy. Prawo UE (EUR-Lex) ma osobny filtr, a w wynikach wyszukiwania jest razem z polskim. Filtry: typ aktu, temat (te same co w „Tematach”), „Pokaż też akty zmieniające”. Wyniki stronicowane.
 
 import { useMemo, useState } from 'react';
 import { ActivityIndicator, FlatList, RefreshControl, StyleSheet, View } from 'react-native';
@@ -78,8 +78,8 @@ export default function PrawoScreen() {
         <SearchField
           value={input}
           onChangeText={setInput}
-          placeholder="Szukaj w tytułach, np. ruchu drogowym"
-          accessibilityLabel="Szukaj aktów prawnych po tytule"
+          placeholder="Szukaj, np. ruchu drogowym albo 561/2006"
+          accessibilityLabel="Szukaj aktów prawnych po tytule albo numerze"
           style={styles.search}
         />
         <FilterChips
@@ -118,7 +118,7 @@ export default function PrawoScreen() {
                     ? `Wyniki${typing ? '…' : ''}`
                     : `${[topic ? topicNames.get(topic) : null, filter.key === 'all' && topic ? null : filter.label]
                         .filter(Boolean)
-                        .join(' · ')} – ustawy najpierw, od najnowszych`}
+                        .join(' · ')} – ${filter.key === 'ue' ? 'podstawowe najpierw' : 'ustawy najpierw'}, od najnowszych`}
               </AppText>
             </View>
           }
