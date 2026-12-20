@@ -23,8 +23,11 @@ const RTYPE = 'http://publications.europa.eu/resource/authority/resource-type/';
 const POL = 'http://publications.europa.eu/resource/authority/language/POL';
 const PREFIXES = 'PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>\n';
 
-/** Stronicowanie po CELEX (OFFSET powyżej ok. 11 500 zwraca HTTP 500). Koszt zapytania słabo zależy od rozmiaru strony. */
-export const EU_ACTS_PAGE = 2500;
+/**
+ * Stronicowanie po CELEX (OFFSET powyżej ok. 11 500 zwraca HTTP 500). Strony aktów są małe, bo przy obciążonym
+ * CELLAR strona 2500 aktów trwa ponad 90 s (limit 60 s), a 500 aktów ok. 12 s (pomiar 2026-12-20).
+ */
+export const EU_ACTS_PAGE = 500;
 export const EU_CONSOLIDATED_PAGE = 9000;
 
 export function euEli(celex: string): string {
