@@ -42,7 +42,8 @@
           "defaultChannel": "default",
           "color": "#1D4ED8"
         }
-      ]
+      ],
+      "@sentry/react-native"
     ],
     "extra": {
       "privacyPolicyUrl": "https://example.com/radar-przepisow/polityka-prywatnosci",

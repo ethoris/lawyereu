@@ -92,3 +92,9 @@ Zasada: zanim napiszesz klienta dla jakiegoś API, wyślij zwiadowcę po prawdzi
   czcionka, komunikat bez internetu. Czyszczenie tekstu 1.2.0: przypisy redakcyjne nie wpadają do przepisów (i odwrotnie);
   istniejące teksty z PDF odświeża `law:texts --eli=…` / `codes:sync`. **Nadal niesprawdzone**: powiadomienia push
   (Expo Go ich nie obsługuje – potrzebny development build), fizyczny telefon, iPhone.
+- [x] Supabase w chmurze – 2026-12-20. Projekt `radar-przepisow` (Frankfurt, plan darmowy): migracje, 5 funkcji, harmonogram,
+  anonimowe logowanie, pełne dane (prawo PL i UE, kodeksy, TSUE). Klucze w `.env.cloud` (poza repo), aplikacja: `app/.env`.
+  Opis: `docs/WDROZENIE.md` p. 2–3. **Niezrobione**: GitHub Actions (brak repo na GitHubie) – do tego czasu katalog prawa, teksty
+  i kodeksy odświeża się ręcznie; codziennie same działają „Weszło” i „W drodze”.
+- [x] Kontrola błędów (Sentry) – 2026-12-20, kod gotowy, **wyłączony do czasu wpisania DSN** (`docs/WDROZENIE.md` p. 5).
+  Aplikacja: `src/monitoring.ts` + `src/lib/errorReporting.ts`; serwer: `_shared/report.ts`.

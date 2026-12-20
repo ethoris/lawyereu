@@ -8,6 +8,7 @@
     "typecheck": "tsc --noEmit",
     "supabase": "supabase",
     "codes:sync": "node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/codes-sync.ts",
+    "sync:backfill": "node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/sync-backfill.ts",
     "queue:deferred": "node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/queue-deferred.ts",
     "saos:sync": "node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/saos-sync.ts",
     "codes:amendments": "node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/code-amendments.ts",

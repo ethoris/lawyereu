@@ -1,4 +1,7 @@
-import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
+// Pierwszy import: włącza zgłaszanie błędów, zanim wystartuje reszta aplikacji.
+import { Sentry } from '@/src/monitoring';
+
+import { DarkTheme, DefaultTheme, ErrorBoundary as RouterErrorBoundary, Stack, ThemeProvider } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import 'react-native-reanimated';
 
@@ -8,17 +11,15 @@ import { PushProvider } from '@/src/push/PushProvider';
 import { useNotificationObserver } from '@/src/push/useNotificationObserver';
 import { useTheme } from '@/src/ui/theme';
 
-export {
-  // Błędy renderowania łapie granica błędów Expo Router.
-  ErrorBoundary,
-} from 'expo-router';
+// Błędy renderowania łapie granica błędów Expo Router; opakowanie przekazuje je też do Sentry.
+export const ErrorBoundary = Sentry.wrapExpoRouterErrorBoundary(RouterErrorBoundary);
 
 export const unstable_settings = {
   // Po przeładowaniu na ekranie szczegółów zostaje przycisk „wstecz” do zakładek.
   anchor: '(tabs)',
 };
 
-export default function RootLayout() {
+function RootLayout() {
   const { colors, scheme } = useTheme();
   // Kliknięcie powiadomienia → ekran z data.url (także przy zimnym starcie).
   useNotificationObserver();
@@ -58,3 +59,5 @@ export default function RootLayout() {
     </DataProvider>
   );
 }
+
+export default Sentry.wrap(RootLayout);

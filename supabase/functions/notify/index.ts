@@ -8,6 +8,7 @@ import { readEnv } from '../_shared/env.ts';
 import { ExpoPushClient } from '../_shared/notify/expo.ts';
 import { runNotify } from '../_shared/notify/run.ts';
 import { SupabaseNotifyStore } from '../_shared/notify/supabase-store.ts';
+import { reportFailure } from '../_shared/report.ts';
 
 export default {
   fetch: withSupabase({ auth: 'secret' }, async (_req, ctx) => {
@@ -16,6 +17,7 @@ export default {
       expo: new ExpoPushClient({ accessToken: readEnv('EXPO_ACCESS_TOKEN') }),
       log: console.log,
     });
+    if (result.status !== 'ok') await reportFailure('notify', result.errors);
     return Response.json(result, { status: result.status === 'ok' ? 200 : 500 });
   }),
 };

@@ -51,6 +51,11 @@ data sprawdzenia. Plik jest źródłem prawdy – wiersze `official` są zastęp
 którego nie ma w bieżącej wersji kodeksu, jest pomijany. `--check-links` pomija adresy, które nie odpowiadają 200.
 W GitHub Actions: co tydzień po kodeksach (z `--check-links`).
 
+## `npm run sync:backfill -- [--job=acts|processes] [--days=N]`
+
+Pierwsze wypełnienie „Weszło” (akty zmienione w ostatnich 60 dniach) i „W drodze” (projekty całej kadencji) – to samo co
+funkcja `daily-sync`, ale z dalszym początkiem. Jednorazowo dla nowej bazy; można bezpiecznie powtórzyć.
+
 ## `npm run queue:deferred -- [--limit=20] [--dry-run]`
 
 Kończy akty, które kolejka `process-queue` odłożyła (`acts.text_status = 'deferred'`, PDF za duży na Edge

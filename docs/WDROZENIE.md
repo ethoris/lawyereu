@@ -23,14 +23,18 @@ Tekst nowych aktów (PDF → tekst) wyciąga `process-queue` – lokalnie wywoł
 
 ## 2. Projekt Supabase (chmura)
 
+**Zrobione 2026-12-20:** projekt `radar-przepisow` (ref `bvvlrwmorbqabwcgfmni`, Frankfurt), kroki 1–7. Adres, klucze i hasło
+bazy są w `.env.cloud` (poza repozytorium); hasło można zresetować w panelu: Project Settings → Database.
+Skrypty z p. 3 na chmurze (Git Bash): `set -a; . ./.env.cloud; set +a; npm run law:texts -- --deferred`.
+
 1. Utwórz projekt na supabase.com – region **eu-central-1 (Frankfurt)** (dane w UE).
 2. Połącz i wgraj schemat:
    ```bash
    npx supabase login
    npx supabase link --project-ref <project-ref>
-   npx supabase db push
+   npx supabase db push --remote --include-seed   # bez --remote CLI 3.x działa na lokalnej bazie; --include-seed = tematy
    ```
-   Tematy (`supabase/seed.sql`) wgraj raz przez SQL Editor (db push nie uruchamia seed).
+   Najpierw podgląd: dopisz `--dry-run`.
 3. Funkcje nie potrzebują własnych sekretów (adres i klucz projektu Supabase dostają automatycznie).
    Opcjonalnie `EXPO_ACCESS_TOKEN` dla `notify` (zob. komentarz w `supabase/functions/notify/index.ts`).
 4. Sekrety dla harmonogramu (SQL Editor, raz):
@@ -40,13 +44,16 @@ Tekst nowych aktów (PDF → tekst) wyciąga `process-queue` – lokalnie wywoł
    ```
 5. Funkcje:
    ```bash
-   npx supabase functions deploy
+   npx supabase functions deploy --use-api   # --use-api = bez Dockera
    ```
-6. Auth → Providers: włącz **Anonymous sign-ins** (aplikacja nie wymaga rejestracji).
+6. Auth → Providers: włącz **Anonymous sign-ins** (aplikacja nie wymaga rejestracji). Nie używaj `supabase config push`
+   z `supabase/config.jsonc` – to ustawienia lokalne, w chmurze wyłączyłyby m.in. potwierdzanie adresów e-mail.
 7. Sprawdzenie: w SQL Editor `select * from sync_runs order by id desc;` po pierwszym przebiegu (05:00 UTC)
    albo wywołaj `daily-sync` ręcznie jak w p. 1 (adres projektu zamiast localhost).
 
 ## 3. Kodeksy (offline)
+
+Najpierw projekty ustaw i ostatnie akty (daily-sync sięga na start tylko 3 dni wstecz): `npm run sync:backfill`.
 
 Teksty jednolite kodeksów są za duże na limit 2 s CPU Edge Functions – przetwarza je skrypt Node
 (opis w `scripts/README.md`). Pierwsze wypełnienie ręcznie:
@@ -77,7 +84,20 @@ codziennie, katalog prawa polskiego i UE oraz teksty codziennie). Sekrety repozy
 3. Powiadomienia push: Android – projekt Firebase i klucz FCM w EAS; iOS – konto Apple Developer, klucz APNs w EAS.
 4. Buildy: `npx eas build -p android` / `-p ios`, publikacja: `npx eas submit`.
 
-## 5. Przed publikacją w sklepach
+## 5. Kontrola błędów (Sentry) – opcjonalna, wyłączona bez DSN
+
+Kod jest gotowy: aplikacja zgłasza awarie i błędy serwera (`app/src/monitoring.ts`), a funkcje `daily-sync`, `process-queue`
+i `notify` – nieudane zadania (`_shared/report.ts`). Nie wysyłamy identyfikatora użytkownika, adresu IP ani wpisywanych fraz.
+
+1. Konto na sentry.io. Przy zakładaniu organizacji wybierz region danych **European Union** – później nie da się go zmienić.
+2. Projekt „React Native” → skopiuj DSN (jest publiczny, może być w aplikacji).
+3. Aplikacja: `EXPO_PUBLIC_SENTRY_DSN` w `app/.env` i w zmiennych EAS. Działa w zbudowanej aplikacji, nie w trybie deweloperskim.
+4. Serwer: `npx supabase secrets set SENTRY_DSN=<dsn> --remote`.
+5. Czytelne ślady błędów w buildach EAS: zmienne `SENTRY_ORG`, `SENTRY_PROJECT` i sekret `SENTRY_AUTH_TOKEN`. Bez nich ustaw
+   `SENTRY_DISABLE_AUTO_UPLOAD=true`, inaczej build zatrzyma się na wysyłaniu map źródeł.
+6. Security & Privacy w ustawieniach projektu: włącz „Prevent Storing of IP Addresses”. Alert e-mail o nowych błędach jest domyślny.
+
+## 6. Przed publikacją w sklepach
 
 - Polityka prywatności (`docs/polityka-prywatnosci.md`) – uzupełnić dane administratora i opublikować pod stałym adresem.
 - Ekran „O aplikacji” z zastrzeżeniami (`docs/teksty-zastrzezen.md`).
